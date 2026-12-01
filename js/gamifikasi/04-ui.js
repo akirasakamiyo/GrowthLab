@@ -191,12 +191,12 @@
       .fromTo(root, { scale: .12, opacity: 0, borderRadius: 40 }, { scale: 1, opacity: 1, borderRadius: 0, duration: .7, ease: "expo.out",
         onComplete: () => gs.set(root, { clearProps: "transform,transformOrigin,willChange,opacity,borderRadius" }) }, 0)
       .from(q(".gx3-k"), { y: 18, opacity: 0, duration: .5 }, .35)
-      .from(q(".gx3-lv"), { scale: .4, rotate: -14, opacity: 0, duration: .7, ease: "back.out(2)" }, .4)
+      .fromTo(q(".gx3-lv"), { scale: .4, rotate: -10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .7, ease: "back.out(2)", clearProps: "transform,opacity" }, .4)
       .from(q("h2"), { y: 46, opacity: 0, skewY: 4, duration: .7 }, .45)
       .from(q(".gx3-xp, .gx3-bar, .gx3-segl"), { y: 22, opacity: 0, duration: .55, stagger: .06 }, .55)
       .add(() => root.classList.add("go"), .5)
       .from(root.querySelectorAll(".gx3-extra > section"), { y: 40, opacity: 0, duration: .6, stagger: .08 }, .9)
-      .from(root.querySelector(".gx3-x"), { scale: 0, rotate: -90, duration: .5, ease: "back.out(2.4)" }, .7);
+      .fromTo(root.querySelector(".gx3-x"), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(2.4)", clearProps: "transform" }, .7);
   }
   /* titik asal lingkaran: tengah tombol yang terakhir diklik, atau tengah layar */
   let oxy = null, tl = null, shutting = false;
