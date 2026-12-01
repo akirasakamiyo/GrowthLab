@@ -347,7 +347,7 @@ function lesson(art,i,j){meta(art,i,j);
    ================================================================== */
 function home(){pdn();lanjut();diag();latih();kilat()}
 function pdn(){const b=q("#pdn");if(!b||b.dataset.ok)return;b.dataset.ok=1;
- b.innerHTML=[["#/tujuan","target","Tujuan belajar","Hal yang bakal kamu kuasai di tiap bab."],["#/petunjuk","guide","Petunjuk penggunaan","Cara pakai situs, arti tiap ikon, dan cara progresmu tersimpan."],["#/alur","route","Alur belajar","Urutan belajar dari materi sampai nilai akhir, plus cara nilainya dihitung."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
+ b.innerHTML=[["#/petunjuk","guide","Petunjuk penggunaan","Cara pakai situs, arti tiap ikon, dan cara progresmu tersimpan."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
   .map(([hf,ic,t,d],i)=>`<a class="stp pdc" href="${hf}"><span class="pd-top"><b>${pad(i+1)}</b>${ico(ic,"ico ibg")}</span><h3>${t}</h3><p>${d}</p><span class="go">Buka →</span></a>`).join("")}
 function lanjut(){const b=q("#lanjut");if(!b)return;let n=0,tot=0;try{n=done.size;tot=total}catch(e){}const all=tot&&n>=tot;let ni=0,nj=0;try{[ni,nj]=nextUp()}catch(e){}
  const d=GLX.load(),H=GLX.hitung(d),simN=GLD.SIM.filter(s=>d.sim[s.id]&&d.sim[s.id].best).length,ch=CH()[ni],L=ch.l[nj];
