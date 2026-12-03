@@ -10,7 +10,10 @@ const nextUp=()=>{for(let i=0;i<C.chapters.length;i++)for(let j=0;j<C.chapters[i
 const p2=n=>String(n).padStart(2,"0");
 /* pelajaran terkunci sampai semua pelajaran sebelumnya selesai (pelajaran yang sudah selesai tetap terbuka) */
 const FLAT=C.chapters.flatMap((c,i)=>c.l.map((_,j)=>i+"-"+j));
-const locked=(i,j)=>{const k=i+"-"+j;if(done.has(k))return false;const p=FLAT.indexOf(k);return p>0&&!FLAT.slice(0,p).every(x=>done.has(x))};
+/* BUKA_SEMUA (2026-12-03): selama uji coba dengan dosen, semua pelajaran dan latihan dibuka tanpa syarat.
+   Ubah ke false untuk mengaktifkan kembali kunci pelajaran dan latihan seperti semula. */
+const BUKA_SEMUA=true;
+const locked=(i,j)=>{if(BUKA_SEMUA)return false;const k=i+"-"+j;if(done.has(k))return false;const p=FLAT.indexOf(k);return p>0&&!FLAT.slice(0,p).every(x=>done.has(x))};
 /* Kunci latihan (2026-11-11): kuis, drag & drop, dan simulasi baru terbuka setelah SEMUA pelajaran bab yang relevan selesai.
    - Kuis Bab N        -> Bab N selesai
    - Kuis Gabungan     -> ketiga bab selesai
@@ -21,7 +24,7 @@ const chDone=i=>!!C.chapters[i]&&C.chapters[i].l.every((_,j)=>done.has(i+"-"+j))
 const chCount=i=>C.chapters[i]?C.chapters[i].l.filter((_,j)=>done.has(i+"-"+j)).length:0;
 const latNeed=(k,id)=>k==="kuis"?(id==="all"?C.chapters.map((_,i)=>i):[+String(id).replace(/\D/g,"")]):k==="dnd"?[((GLD.DND.find(x=>x.id===id)||{les:[0]}).les||[0])[0]]:[Math.max(0,GLD.SIM.findIndex(x=>x.id===id))];
 const babList=a=>a.length<2?"Bab "+(a[0]+1):a.length===2?`Bab ${a[0]+1} dan Bab ${a[1]+1}`:a.map((b,i)=>(i===a.length-1?"dan ":"")+"Bab "+(b+1)).join(", ").replace(", dan",", dan");
-const latLock=(k,id)=>{const need=latNeed(k,id),miss=need.filter(i=>!chDone(i));
+const latLock=(k,id)=>{const need=latNeed(k,id),miss=BUKA_SEMUA?[]:need.filter(i=>!chDone(i));
  return{ok:!miss.length,need,miss,msg:miss.length?`Selesaikan semua pelajaran ${babList(miss)} dulu untuk membuka ini.`:"",
   prog:miss.map(i=>({bab:i,n:chCount(i),of:C.chapters[i].l.length}))}};
 const nextHref=()=>{const[i,j]=nextUp();return"#/lesson/"+i+"-"+j};
