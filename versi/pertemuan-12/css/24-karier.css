@@ -167,3 +167,15 @@
   .gx3-mod{padding:18px 16px 20px}
 }
 @media(prefers-reduced-motion:reduce){.gx-v3 *,.gx-v3 *::before,.gx-v3 *::after{animation:none!important;transition:none!important}}
+
+/* ---------- 2026-12-01: panel tampil layar penuh di semua ukuran layar ----------
+   Kotak dialog memenuhi viewport tanpa ruang kosong di kiri dan kanan. Di layar lebar kartu
+   disusun tiga kolom (misi dan streak, profil dan XP, koleksi lencana) supaya isi padat dan rapi. */
+.gx-dlg:has(.gx-v3),body.sbx .gx-dlg:has(.gx-v3){padding:0}
+.gx-dlg-in.gx-v3,body.sbx .gx-dlg-in.gx-v3{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+.gx-v3 .gx3-hero{border-radius:0}
+@media(min-width:1280px){
+  .gx-v3 .gx3-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}
+  .gx-v3 .gx3-wide{grid-column:auto}
+  .gx-v3 .gx3-wide .gx3-badges{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+}

@@ -347,7 +347,7 @@ function lesson(art,i,j){meta(art,i,j);
    ================================================================== */
 function home(){pdn();lanjut();diag();latih();kilat()}
 function pdn(){const b=q("#pdn");if(!b||b.dataset.ok)return;b.dataset.ok=1;
- b.innerHTML=[["#/tujuan","target","Tujuan belajar","Hal yang bakal kamu kuasai di tiap bab."],["#/petunjuk","guide","Petunjuk penggunaan","Cara pakai situs, arti tiap ikon, dan cara progresmu tersimpan."],["#/alur","route","Alur belajar","Urutan belajar dari materi sampai nilai akhir, plus cara nilainya dihitung."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
+ b.innerHTML=[["#/petunjuk","guide","Petunjuk penggunaan","Cara pakai situs, arti tiap ikon, dan cara progresmu tersimpan."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
   .map(([hf,ic,t,d],i)=>`<a class="stp pdc" href="${hf}"><span class="pd-top"><b>${pad(i+1)}</b>${ico(ic,"ico ibg")}</span><h3>${t}</h3><p>${d}</p><span class="go">Buka →</span></a>`).join("")}
 function lanjut(){const b=q("#lanjut");if(!b)return;let n=0,tot=0;try{n=done.size;tot=total}catch(e){}const all=tot&&n>=tot;let ni=0,nj=0;try{[ni,nj]=nextUp()}catch(e){}
  const d=GLX.load(),H=GLX.hitung(d),simN=GLD.SIM.filter(s=>d.sim[s.id]&&d.sim[s.id].best).length,ch=CH()[ni],L=ch.l[nj];
@@ -413,18 +413,17 @@ function peta(){const d=GLX.load(),C=CH();const ok=k=>isDone(k)?" ok":"";
  const tx=h=>String(h||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
  const pv=(k,t,m,li)=>`<span class="pk-pv" role="tooltip"><small>${esc(k)}</small><b>${esc(t)}</b>${m?`<em>${esc(m)}</em>`:""}${li&&li.length?`<u>${li.map(x=>`<span>${esc(x)}</span>`).join("")}</u>`:""}</span>`;
  const lk=(i,j)=>window.GLK&&GLK.locked(i,j)?" lock":"";
- /* simpul pelajaran + cabang konsep kuncinya */
- const les=(i)=>C[i].l.map((l,j)=>{const k=i+"-"+j;return `<div class="pk-n${lk(i,j)}"><a class="pk-g${ok(k)}${lk(i,j)}" href="#/lesson/${k}"><i aria-hidden="true"></i>${esc(l.t)}${pv("Pelajaran "+(i+1)+"."+(j+1)+(ok(k)?", selesai":""),tx(l.judul)||l.t,tx(l.poin),(l.ind||[]).slice(0,3).map(tx))}</a>
-  <ul class="pk-ks" aria-label="Konsep kunci ${esc(l.t)}">${(PK[k]||[]).map(([r,c])=>`<li><span class="pk-r">${esc(r)}</span><span class="pk-k">${esc(c)}</span></li>`).join("")}</ul></div>`}).join("");
+ /* simpul pelajaran (cabang konsep kunci tidak ditampilkan lagi sejak 2026-12-01; data PK tetap disimpan) */
+ const les=(i)=>C[i].l.map((l,j)=>{const k=i+"-"+j;return `<div class="pk-n${lk(i,j)}"><a class="pk-g${ok(k)}${lk(i,j)}" href="#/lesson/${k}"><i aria-hidden="true"></i>${esc(l.t)}${pv("Pelajaran "+(i+1)+"."+(j+1)+(ok(k)?", selesai":""),tx(l.judul)||l.t,tx(l.poin),(l.ind||[]).slice(0,3).map(tx))}</a></div>`}).join("");
  const nd=(k,c)=>{const[a,b]=k.split("-").map(Number);return `<a class="pk-xn${lk(a,b)}" href="#/lesson/${k}"><small>Bab ${a+1} · ${esc(C[a].l[b].t)}</small>${esc(c)}</a>`};
- return `<div class="peta rv"><p class="pk-how">Cara membacanya: ikuti garis dari atas ke bawah. Setiap garis punya kata penghubung, jadi bisa dibaca sebagai kalimat. Contoh: <i>Recognise Your Strengths</i> <span class="pk-r">dikenali lewat</span> Metode S.I.G.N.</p>
+ return `<div class="peta rv"><p class="pk-how">Cara membacanya: ikuti garis dari atas ke bawah. Setiap garis punya kata penghubung, jadi bisa dibaca sebagai kalimat. Contoh: <i>Self Development for Job Seeker</i> <span class="pk-r">terdiri dari 3 bab</span>. Arahkan kursor ke bab atau pelajaran untuk melihat ringkasannya.</p>
  <a class="pk-root" href="#/course">Self Development for Job Seeker</a><span class="pk-r pk-r0">terdiri dari 3 bab</span>
  <div class="pk-cols">
   <div class="pk-col pk-m"><div class="pk-bab">${C.map((c,i)=>`<div class="pk-stack"><a class="pk-y" href="#/course/${i+1}">${esc(c.t)}${pv("Bab "+(i+1)+", "+c.l.length+" pelajaran",c.t,tx(c.d),c.l.map(x=>x.t))}</a><span class="pk-r pk-r1">membahas ${c.l.length} pelajaran</span><div class="pk-ls">${les(i)}</div></div>`).join("")}</div></div>
  </div>
  <div class="pk-x"><h3>Hubungan antarbab</h3><p>Konsep di satu bab dipakai lagi di bab lain. Baca dari kiri ke kanan.</p>
   <ul>${PKX.map(([a,ca,r,b,cb])=>`<li>${nd(a,ca)}<span class="pk-xr"><span class="pk-r">${esc(r)}</span></span>${nd(b,cb)}</li>`).join("")}</ul></div>
- <p class="pk-leg"><span class="pk-y">Kuning</span> = bab, <span class="pk-g">Abu-abu</span> = pelajaran, <span class="pk-k">Bergaris tepi</span> = konsep kunci, <span class="pk-r">teks miring</span> = kata penghubung, <span class="pk-g ok"><i aria-hidden="true"></i>Bertanda centang</span> = sudah selesai, <span class="pk-g lock">Bergembok</span> = belum terbuka</p></div>`}
+ <p class="pk-leg"><span class="pk-y">Kuning</span> = bab, <span class="pk-g">Abu-abu</span> = pelajaran, <span class="pk-r">teks miring</span> = kata penghubung, <span class="pk-g ok"><i aria-hidden="true"></i>Bertanda centang</span> = sudah selesai, <span class="pk-g lock">Bergembok</span> = belum terbuka</p></div>`}
 function glos(){const L=GLD.GLOS.slice().sort((a,b)=>a.t.localeCompare(b.t,"id"));
  return `<div class="sbar rv"><input id="gq" type="search" placeholder="Cari istilah, misalnya: burnout, STAR, bias…" aria-label="Cari istilah"><div class="chips" id="gch" role="group" aria-label="Saring bab"><button class="chip" aria-pressed="true" data-b="-1">Semua</button>${CH().map((c,i)=>`<button class="chip" aria-pressed="false" data-b="${i}">${esc(c.t)}</button>`).join("")}</div></div>
  <p class="mono gl-n" id="gn" aria-live="polite"></p><div class="gl" id="glist">${L.map(g=>`<div class="gl-i" data-b="${g.b}" data-s="${esc((g.t+" "+g.a).toLowerCase())}"><dt><i>${esc(g.t)}</i></dt><dd>${esc(g.a)}</dd><a href="#/lesson/${g.b}-${g.l}">${esc(lesT(g.b,g.l))} →</a></div>`).join("")}</div><p id="gnone" hidden><span class="labi-empty"><span class="labi think" aria-hidden="true"></span><span>Labi belum nemu istilah itu. Coba ejaan lain, atau tanya Labi lewat tombol Bingung? Tanya.</span></span></p>`}

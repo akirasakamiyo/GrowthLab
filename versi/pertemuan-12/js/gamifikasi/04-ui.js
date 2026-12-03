@@ -177,11 +177,33 @@
     const rm = RM();
     root.querySelectorAll("[data-cu]").forEach(el => { const to = +el.dataset.cu; if (rm || !to) return; const t0 = performance.now();
       (function f(t) { const k = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = nf(v); if (k < 1) requestAnimationFrame(f) })(t0) });
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("go")));
+    const gs = window.gsap;
+    if (rm || !gs) { requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("go"))); return }
+    /* 2026-12-01: animasi buka bergaya motion. Panel mekar dari tombol yang diklik (skala dan geser,
+       hanya transform dan opacity supaya ringan di GPU; clip-path terbukti membuat frame macet), lalu isi
+       kepala panel masuk bertahap. Kelas .go (transisi CSS kartu, tangga, tabung) dipasang saat panel
+       hampir penuh supaya kartu ikut mengalir setelahnya. */
+    const ov = root.parentElement, [ox, oy] = org();
+    const hero = root.querySelector(".gx3-hero"), q = s => hero ? hero.querySelectorAll(s) : [];
+    gs.set(root, { transformOrigin: `${ox}px ${oy}px`, willChange: "transform,opacity" });
+    tl = gs.timeline({ defaults: { ease: "power3.out" } })
+      .fromTo(ov, { opacity: 0 }, { opacity: 1, duration: .35, ease: "power1.out" }, 0)
+      .fromTo(root, { scale: .12, opacity: 0, borderRadius: 40 }, { scale: 1, opacity: 1, borderRadius: 0, duration: .7, ease: "expo.out",
+        onComplete: () => gs.set(root, { clearProps: "transform,transformOrigin,willChange,opacity,borderRadius" }) }, 0)
+      .from(q(".gx3-k"), { y: 18, opacity: 0, duration: .5 }, .35)
+      .fromTo(q(".gx3-lv"), { scale: .4, rotate: -10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: .7, ease: "back.out(2)", clearProps: "transform,opacity" }, .4)
+      .from(q("h2"), { y: 46, opacity: 0, skewY: 4, duration: .7 }, .45)
+      .from(q(".gx3-xp, .gx3-bar, .gx3-segl"), { y: 22, opacity: 0, duration: .55, stagger: .06 }, .55)
+      .add(() => root.classList.add("go"), .5)
+      .from(root.querySelectorAll(".gx3-extra > section"), { y: 40, opacity: 0, duration: .6, stagger: .08 }, .9)
+      .fromTo(root.querySelector(".gx3-x"), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: .5, ease: "back.out(2.4)", clearProps: "transform" }, .7);
   }
+  /* titik asal lingkaran: tengah tombol yang terakhir diklik, atau tengah layar */
+  let oxy = null, tl = null, shutting = false;
+  const org = () => oxy && oxy[0] >= 0 && oxy[0] <= innerWidth && oxy[1] >= 0 && oxy[1] <= innerHeight ? oxy : [innerWidth / 2, innerHeight / 2];
   let dlg = null, back = null;
   function open() {
-    close(); back = document.activeElement;
+    close(true); back = document.activeElement;
     const I = G.info(), C = G.CFG;
     const recent = G.state().ledger.filter(e => e.xp > 0).slice(-6).reverse();
     dlg = document.createElement("div");
@@ -213,13 +235,28 @@
     try { window.__lenis && window.__lenis.stop() } catch (e) {}
     animate(dlg.querySelector(".gx-dlg-in"));
   }
-  function close() {
-    if (!dlg) return; dlg.remove(); dlg = null;
+  function close(now) {
+    if (!dlg) return;
+    const gs = window.gsap, root = dlg.querySelector(".gx-dlg-in");
+    if (now !== true && gs && !RM() && root) {
+      /* animasi tutup: lingkaran mengecil kembali ke tombol asal */
+      if (shutting) return; shutting = true;
+      if (tl) tl.kill();
+      const [ox, oy] = org(), d = dlg, done = () => { shutting = false; if (dlg === d) close(true) };
+      setTimeout(done, 900); /* pengaman: panel tetap tertutup walau animasi tidak sempat berjalan */
+      gs.timeline({ onComplete: done })
+        .to(root.children, { opacity: 0, y: -12, duration: .2, stagger: .02, ease: "power1.in" }, 0)
+        .to(root, { transformOrigin: `${ox}px ${oy}px`, scale: .12, opacity: 0, duration: .45, ease: "power3.in" }, .05)
+        .to(d, { opacity: 0, duration: .3, ease: "power1.in" }, .35);
+      return;
+    }
+    if (tl) { tl.kill(); tl = null }
+    dlg.remove(); dlg = null; shutting = false;
     document.documentElement.classList.remove("gx-lock");
     try { window.__lenis && window.__lenis.start() } catch (e) {}
     if (back && back.focus) back.focus();
   }
-  document.addEventListener("click", e => { const b = e.target.closest("[data-gx-open],#gx-chip"); if (b) { e.preventDefault(); open() } });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-gx-open],#gx-chip"); if (b) { e.preventDefault(); const r = b.getBoundingClientRect(); oxy = [r.left + r.width / 2, r.top + r.height / 2]; open() } });
   G.open = open;
 
   /* ---------- petunjuk bertahap di kuis per bab (Fase 3) ---------- */

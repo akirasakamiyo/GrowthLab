@@ -14,8 +14,8 @@ const zt=$("#ztop"),zt1=$("#ztop .zt1");let inApp=0;
 addEventListener("hashchange",()=>{inApp++;requestAnimationFrame(place)});
 const parent=()=>{const h=location.hash.replace(/^#\/?/,""),[v,x]=h.split("/");
  if(v==="lesson"){const b=+(String(x||"0").split("-")[0])||0;return "#/course/"+(b+1)}
- if(v==="course"&&x)return "#/course";if(v==="latihan"&&x)return "#/latihan";if(v==="komunitas"&&x)return "#/komunitas";
- if(["tujuan","alur","peta","glosarium","referensi"].includes(v))return "#/petunjuk";return "#/"};
+ if(v==="course"&&x)return "#/course";if(v==="latihan"&&x)return "#/latihan";
+ if(["peta","glosarium","referensi"].includes(v))return "#/petunjuk";return "#/"};
 function topUI(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,scrollY/max);zt1.style.strokeDashoffset=(144.5*(1-p)).toFixed(1);place()}
 zt.onclick=()=>{if(inApp>0){inApp-=2;history.back()}else location.hash=parent()};
 /* posisi: tepat di kiri tombol "Bingung? Tanya", sejajar tengahnya */
