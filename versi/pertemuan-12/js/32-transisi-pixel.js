@@ -44,7 +44,7 @@ window.GLTR = (() => {
       if (v === "course" && a && C && C.chapters[+a - 1]) return [`Bab ${a}`, C.chapters[+a - 1].t];
     } catch (_) {}
     const sb = document.querySelector(`.sbn-nav a[data-sk][href="#/${v}"]`);
-    const N = { "": "Beranda", course: "Materi", "e-learning": "Katalog", latihan: "Latihan", tentang: "Tentang", referensi: "Referensi" };
+    const N = { "": "Beranda", course: "Materi", "e-learning": "Katalog", latihan: "Latihan", komunitas: "Belajar bareng", tentang: "Tentang", referensi: "Referensi" };
     return ["Menuju", N[v] || (sb && sb.dataset.tip) || "GrowthLab"];
   };
 

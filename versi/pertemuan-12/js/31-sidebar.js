@@ -40,9 +40,9 @@
   /* [kunci, label, alamat, warna] */
   const UTAMA = [["home", "Beranda", "#/", "#ff7a3d"], ["katalog", "Katalog", "#/e-learning", "#7c5cff"], ["course", "Materi", "#/course", "#2b55ff"], ["latihan", "Latihan", "#/latihan", "#14b8a6"], ["nilai", "Nilai akhir", "#/latihan", "#f5a524"]];
   const GRUP = [
-    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["peta", "Peta konsep", "", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
+    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["tujuan", "Tujuan belajar", "", "#14b8a6"], ["alur", "Alur belajar", "", "#7c5cff"], ["peta", "Peta konsep", "", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"], ["laporan", "Laporan", "", "#2b55ff", "Laporan pengembangan"]]],
     /* 2026-11-17: identitas pengembang dipindah ke grup Panduan (masukan dosen: panduan memuat identitas pengembang) */
-    ["lain", "Lainnya", "#7c5cff", [["pengaturan", "Pengaturan", "", "#ff7a3d"]]]
+    ["lain", "Lainnya", "#7c5cff", [["komunitas", "Belajar bareng", "", "#14b8a6"], ["pengaturan", "Pengaturan", "", "#ff7a3d"]]]
   ];
   const ic = (k, c) => `<span class="sbn-ic" style="--c:${c}">${I[k]}</span>`;
   /* elemen ke-5 (opsional) = nama lengkap untuk tooltip dan pembaca layar bila label tampil dipendekkan */
