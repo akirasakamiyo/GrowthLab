@@ -50,3 +50,6 @@
 @media(max-width:1279px){
   main :is(p,li,dd,blockquote,figcaption),main .lead{max-width:none!important}
 }
+
+/* ---------- 6) Beranda: coretan stabilo kuning di bawah "lamar kerja." dihapus atas permintaan pengguna ---------- */
+.hero h1 em{background:none!important}
