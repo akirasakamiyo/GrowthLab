@@ -45,3 +45,8 @@
 
 /* ---------- 4) Pengaturan di layar sempit: teks "Simpan perubahan" tidak lagi terpotong di tepi tombol ---------- */
 @media(max-width:700px){.gst-act .btn{padding:13px 8px;letter-spacing:.03em}}
+
+/* ---------- 5) HP dan tablet: paragraf memakai seluruh lebar wadahnya (tanpa batas lebar baris) agar tidak menyisakan ruang kosong di kanan ---------- */
+@media(max-width:1279px){
+  main :is(p,li,dd,blockquote,figcaption),main .lead{max-width:none!important}
+}
