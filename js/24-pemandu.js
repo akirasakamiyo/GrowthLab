@@ -46,17 +46,19 @@
     B.classList.add("on");
   }
   /* posisi mengikuti elemen target saat digulir */
+  /* kelas hanya diubah bila nilainya berbeda: classList.toggle/remove selalu memicu mutasi atribut walau tidak berubah, dan place() berjalan tiap frame */
+  const cls = (el, c, on) => { if (el.classList.contains(c) !== on) el.classList.toggle(c, on) };
   function place() {
     raf = requestAnimationFrame(place);
-    if (!B.classList.contains("on") || !tgtEl) { P.classList.remove("on"); return }
+    if (!B.classList.contains("on") || !tgtEl) { cls(P, "on", false); return }
     const r = tgtEl.getBoundingClientRect(), bw = B.offsetWidth, bh = B.offsetHeight, top0 = 92;
     const off = r.bottom < top0 + 20 || r.top > innerHeight - 40;
-    B.classList.toggle("off", off); P.classList.toggle("on", off); P.classList.toggle("up", r.bottom < top0 + 20);
+    cls(B, "off", off); cls(P, "on", off); cls(P, "up", r.bottom < top0 + 20);
     if (off) return;
     const above = r.top - bh - 54 > top0;
     const x = Math.min(Math.max(12, r.left + Math.min(24, r.width * .1)), innerWidth - bw - 12);
     const y = above ? r.top - bh - 50 : Math.min(r.bottom + 50, innerHeight - bh - 12);
-    B.style.transform = `translate(${x}px,${y}px)`; B.classList.toggle("below", !above);
+    B.style.transform = `translate(${x}px,${y}px)`; cls(B, "below", !above);
     B.style.setProperty("--ax", Math.min(Math.max(22, r.left + 30 - x), bw - 30) + "px");
   }
   B.addEventListener("click", e => {

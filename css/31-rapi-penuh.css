@@ -42,3 +42,6 @@
 .gst .btn:disabled{opacity:.7}
 :where(html[data-theme=dark]) .les>.mono,:where(html[data-theme=dark]) .les .mono{color:#ff9b73}
 .gl-v-now{background:#0f766e!important}
+
+/* ---------- 4) Pengaturan di layar sempit: teks "Simpan perubahan" tidak lagi terpotong di tepi tombol ---------- */
+@media(max-width:700px){.gst-act .btn{padding:13px 8px;letter-spacing:.03em}}
