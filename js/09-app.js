@@ -12,7 +12,7 @@ const p2=n=>String(n).padStart(2,"0");
 const FLAT=C.chapters.flatMap((c,i)=>c.l.map((_,j)=>i+"-"+j));
 /* BUKA_SEMUA (2026-12-03): selama uji coba dengan dosen, semua pelajaran dan latihan dibuka tanpa syarat.
    Ubah ke false untuk mengaktifkan kembali kunci pelajaran dan latihan seperti semula. */
-const BUKA_SEMUA=true;
+const BUKA_SEMUA=false;
 const locked=(i,j)=>{if(BUKA_SEMUA)return false;const k=i+"-"+j;if(done.has(k))return false;const p=FLAT.indexOf(k);return p>0&&!FLAT.slice(0,p).every(x=>done.has(x))};
 /* Kunci latihan (2026-11-11): kuis, drag & drop, dan simulasi baru terbuka setelah SEMUA pelajaran bab yang relevan selesai.
    - Kuis Bab N        -> Bab N selesai
