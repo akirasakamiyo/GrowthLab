@@ -33,7 +33,7 @@ window.GLSET = (() => {
     <button type="button" class="gst-sw" role="switch" aria-checked="${on}" aria-labelledby="${id}-l" aria-describedby="${id}-d" data-p="${k}"><i aria-hidden="true"></i></button></div>`;
   const seg = (k, val, label, desc, opts) => `<div class="gst-row gst-row-col"><div class="gst-l"><b id="st-${k}-l">${label}</b><p>${desc}</p></div>
     <div class="gst-seg" role="radiogroup" aria-labelledby="st-${k}-l">${opts.map(([v, t, ic]) => `<button type="button" role="radio" aria-checked="${v === val}" tabindex="${v === val ? 0 : -1}" data-p="${k}" data-val="${v}">${ic || ""}<span>${t}</span></button>`).join("")}</div></div>`;
-  const sec = (k, t, n, desc, body) => `<section class="gst-s" id="st-${k}" aria-labelledby="st-${k}-h"><header class="gst-sh"><span class="gst-n" aria-hidden="true">${String(n).padStart(2, "0")}</span><div><h2 id="st-${k}-h">${t}</h2><p>${desc}</p></div></header>${body}</section>`;
+  const sec = (k, t, n, desc, body) => `<section class="gst-s" id="st-${k}" aria-labelledby="st-${k}-h"><header class="gst-sh"><div><h2 id="st-${k}-h">${t}</h2><p>${desc}</p></div></header>${body}</section>`;
 
   function stats() {
     const L = typeof done !== "undefined" ? done.size : 0, T = typeof total !== "undefined" ? total : 0;
@@ -52,7 +52,7 @@ window.GLSET = (() => {
       <header class="gst-top"><span class="gst-k">Pengaturan</span><h1>Atur GrowthLab-mu</h1>
         <p>Profil, tampilan, aksesibilitas, dan suara. Semua pilihan tersimpan di browser ini dan langsung berlaku.</p></header>
       <div class="gst-g">
-        <nav class="gst-nav" aria-label="Bagian pengaturan">${SECS.map(([k, t], i) => `<button type="button" data-st="st-${k}" ${i ? "" : 'aria-current="true"'}><span>${String(i + 1).padStart(2, "0")}</span>${t}</button>`).join("")}</nav>
+        <nav class="gst-nav" aria-label="Bagian pengaturan">${SECS.map(([k, t], i) => `<button type="button" data-st="st-${k}" ${i ? "" : 'aria-current="true"'}>${t}</button>`).join("")}</nav>
         <div class="gst-c">
         ${sec("profil", "Profil", 1, "Nama dipakai untuk sapaan di Beranda, sertifikat, dan rapor Nilai akhir.", `
           <form class="gst-name" id="st-form" novalidate>
