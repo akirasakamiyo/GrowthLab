@@ -43,90 +43,110 @@
   /* ---------- sertifikat (PNG dari canvas, tanpa pustaka) ---------- */
   const allDone = () => { const s = new Set(G.storage.get("mer-done") || []); return GLD.COURSE.chapters.every((ch, i) => ch.l.every((_, j) => s.has(i + "-" + j))) };
   const nameOf = () => { const u = G.storage.get("gl-ui") || {}; return (u.nama || "").trim() };
-  /* sertifikat bergaya formal (revisi 2026-11-06): bingkai guilloche, serif klasik, nama huruf sambung,
-     segel emas berpita, dua tanda tangan pengembang. Font serif & script diambil dari font bawaan perangkat. */
-  G.certificate = name => {
+  /* sertifikat bergaya GrowthLab (revisi 2026-12-08): latar navy berbintang piksel, judul Anton kapital,
+     nama dengan coretan stabilo kuning, label Space Mono oranye, kartu berbingkai tebal dengan bayangan tegas,
+     logo dan maskot Labi. Font diambil dari vendor/fonts (dimuat dulu oleh G.certFile sebelum menggambar). */
+  const CERT_IMG = { logo: "assets/ikon/ikon-512.png", labi: "assets/maskot/labi.png" };
+  const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src });
+  G.certificate = (name, img = {}) => {
     const W = 2400, H = 1697, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const x = cv.getContext("2d"), I = G.info(), H2 = typeof GLX !== "undefined" ? GLX.hitung() : {};
-    const SERIF = '"Bodoni 72","Didot","Baskerville","Libre Baskerville","Georgia","Times New Roman",serif';
-    const SCRIPT = '"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT","Lucida Handwriting",cursive';
-    const SANS = "'DM Sans',Inter,Arial,sans-serif";
-    const NAVY = "#14224d", GOLD = "#b8912f", GOLD2 = "#e3c06a", INK = "#2a2f45";
-    const font = (st, w, sz, f) => { x.font = `${st} ${w} ${sz}px ${f}` };
-    /* teks berjarak huruf, rata tengah (canvas letterSpacing belum merata di semua browser) */
-    const spaced = (t, cx, y, sp) => { const ws = [...t].map(c => x.measureText(c).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (t.length - 1); let px = cx - tw / 2; x.textAlign = "left"; [...t].forEach((c, k) => { x.fillText(c, px, y); px += ws[k] + sp }); x.textAlign = "center" };
-    const fit = (t, max, st, w, sz, f) => { font(st, w, sz, f); while (x.measureText(t).width > max && sz > 20) { sz -= 4; font(st, w, sz, f) } return sz };
-    const wrap = (t, cx, y, max, lh) => { const out = []; let ln = ""; t.split(" ").forEach(w => { const tst = ln ? ln + " " + w : w; if (x.measureText(tst).width > max && ln) { out.push(ln); ln = w } else ln = tst }); out.push(ln); out.forEach((l, k) => x.fillText(l, cx, y + k * lh)); return out.length };
+    const DISP = "Anton,'Bricolage Grotesque',Impact,sans-serif", SANS = "'DM Sans',Inter,Arial,sans-serif", MONO = "'Space Mono',ui-monospace,monospace";
+    const SIG = '"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT",cursive';
+    const NAVY = "#14185e", NAVY2 = "#0b0e3a", CARD = "#1a1f47", SUN = "#ffd23f", ORG = "#ff8a5b", TEAL = "#5eead4", TXT = "#eef0ff", MUT = "#b9bee8", LINE = "rgba(233,235,255,.6)";
+    const font = (w, sz, f, st = "") => { x.font = `${st} ${w} ${sz}px ${f}`.trim() };
+    const spaced = (t, px, y, sp, align = "left") => { const ws = [...t].map(c => x.measureText(c).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (t.length - 1); let cx = align === "center" ? px - tw / 2 : align === "right" ? px - tw : px; x.textAlign = "left"; [...t].forEach((c, k) => { x.fillText(c, cx, y); cx += ws[k] + sp }); return tw };
+    const fit = (t, max, w, sz, f) => { font(w, sz, f); while (x.measureText(t).width > max && sz > 30) { sz -= 4; font(w, sz, f) } return sz };
+    const wrap = (t, px, y, max, lh) => { const out = []; let ln = ""; t.split(" ").forEach(w => { const tst = ln ? ln + " " + w : w; if (x.measureText(tst).width > max && ln) { out.push(ln); ln = w } else ln = tst }); out.push(ln); out.forEach((l, k) => x.fillText(l, px, y + k * lh)); return out.length };
+    const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h) };
+    /* kartu bergaya situs: bingkai tebal + bayangan tegas ke kanan bawah */
+    const card = (a, b, w, h, r, fill, stroke, sh) => { x.fillStyle = sh; rr(a + 14, b + 14, w, h, r); x.fill(); x.fillStyle = fill; rr(a, b, w, h, r); x.fill(); x.lineWidth = 4; x.strokeStyle = stroke; rr(a, b, w, h, r); x.stroke() };
+    /* bintang piksel bentuk plus seperti latar Beranda */
+    const star = (cx, cy, s, c) => { x.fillStyle = c; x.fillRect(cx - s / 2, cy - s * 1.5, s, s * 3); x.fillRect(cx - s * 1.5, cy - s / 2, s * 3, s) };
+    /* coretan stabilo kuning seperti di judul situs */
+    const swoosh = (a, y, w) => { x.save(); x.strokeStyle = SUN; x.lineCap = "round"; x.lineWidth = 30; x.globalAlpha = .95; x.beginPath(); x.moveTo(a, y + 6); x.bezierCurveTo(a + w * .2, y - 8, a + w * .4, y + 14, a + w * .6, y + 2); x.bezierCurveTo(a + w * .8, y - 8, a + w * .92, y + 4, a + w, y); x.stroke(); x.restore() };
 
-    /* kertas */
-    const bg = x.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, W * .7); bg.addColorStop(0, "#fffdf6"); bg.addColorStop(1, "#f3ead2");
+    /* latar navy dengan cahaya lembut */
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#2a2fa0"); bg.addColorStop(.55, NAVY); bg.addColorStop(1, NAVY2);
     x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    /* pola guilloche untuk pita bingkai */
-    const tile = document.createElement("canvas"); tile.width = 72; tile.height = 72; const t = tile.getContext("2d");
-    t.fillStyle = NAVY; t.fillRect(0, 0, 72, 72); t.strokeStyle = "rgba(227,192,106,.55)"; t.lineWidth = 1.2;
-    for (let k = 0; k < 6; k++) { t.beginPath(); for (let px = 0; px <= 72; px += 2) { const py = 36 + Math.sin(px / 72 * Math.PI * 2 + k * Math.PI / 3) * 26; px ? t.lineTo(px, py) : t.moveTo(px, py) } t.stroke() }
-    for (let k = 0; k < 6; k++) { t.beginPath(); for (let py = 0; py <= 72; py += 2) { const px = 36 + Math.sin(py / 72 * Math.PI * 2 + k * Math.PI / 3) * 26; py ? t.lineTo(px, py) : t.moveTo(px, py) } t.stroke() }
-    const O = 46, B = 64;
-    x.fillStyle = x.createPattern(tile, "repeat");
-    x.beginPath(); x.rect(O, O, W - 2 * O, H - 2 * O); x.rect(O + B, O + B, W - 2 * (O + B), H - 2 * (O + B)); x.fill("evenodd");
-    const line = (o, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.strokeRect(o, o, W - 2 * o, H - 2 * o) };
-    line(O, 6, GOLD); line(O + B, 6, GOLD); line(O + B + 18, 2, GOLD); line(O + B + 26, 1, GOLD2);
-    /* roset di sudut */
-    const roset = (cx, cy, r) => { x.save(); x.translate(cx, cy); x.strokeStyle = GOLD; x.lineWidth = 2;
-      for (let k = 0; k < 12; k++) { x.rotate(Math.PI / 6); x.beginPath(); x.ellipse(r * .5, 0, r * .5, r * .18, 0, 0, Math.PI * 2); x.stroke() }
-      x.fillStyle = GOLD; x.beginPath(); x.arc(0, 0, r * .16, 0, Math.PI * 2); x.fill(); x.restore() };
-    const ci = O + B + 70;[[ci, ci], [W - ci, ci], [ci, H - ci], [W - ci, H - ci]].forEach(([a, b]) => roset(a, b, 46));
+    const glow = x.createRadialGradient(W * .82, H * .9, 20, W * .82, H * .9, 900); glow.addColorStop(0, "rgba(255,138,91,.35)"); glow.addColorStop(1, "rgba(255,138,91,0)");
+    x.fillStyle = glow; x.fillRect(0, 0, W, H);
+    [[140, 120, 10, SUN], [620, 70, 8, TEAL], [1180, 120, 8, "#a5b4fc"], [1760, 64, 10, SUN], [2280, 150, 8, TEAL], [60, 820, 8, "#a5b4fc"], [2340, 760, 10, SUN], [300, 1640, 8, TEAL], [1300, 1650, 10, SUN], [2100, 1630, 8, "#a5b4fc"]].forEach(s => star(...s));
 
-    /* kepala */
-    x.textAlign = "center"; x.fillStyle = GOLD; font("", 700, 26, SANS); spaced("GROWTHLAB  ·  SELF DEVELOPMENT FOR JOB SEEKER", W / 2, 268, 7);
-    x.fillStyle = NAVY; font("", 400, 150, SERIF); spaced("SERTIFIKAT", W / 2, 432, 26);
-    x.fillStyle = GOLD; font("", 400, 46, SERIF); spaced("PENYELESAIAN PROGRAM", W / 2, 510, 14);
-    /* hiasan pemisah */
-    const orn = (cx, cy, w) => { x.strokeStyle = GOLD; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx - w, cy); x.lineTo(cx - 26, cy); x.moveTo(cx + 26, cy); x.lineTo(cx + w, cy); x.stroke();
-      x.fillStyle = GOLD; x.beginPath(); x.moveTo(cx, cy - 14); x.lineTo(cx + 18, cy); x.lineTo(cx, cy + 14); x.lineTo(cx - 18, cy); x.closePath(); x.fill();
-      [-1, 1].forEach(s => { x.beginPath(); x.arc(cx + s * (w + 10), cy, 5, 0, Math.PI * 2); x.fill() }) };
-    orn(W / 2, 560, 300);
-    x.fillStyle = "#5b6077"; font("italic", 400, 42, SERIF); x.fillText("Dengan bangga diberikan kepada", W / 2, 650);
-    /* nama */
-    const nm = name || "Peserta GrowthLab";
-    x.fillStyle = NAVY; fit(nm, W - 900, "", 400, 150, SCRIPT); x.fillText(nm, W / 2, 800);
-    const nw = Math.max(620, x.measureText(nm).width / 2 + 60); x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath(); x.moveTo(W / 2 - nw, 838); x.lineTo(W / 2 + nw, 838); x.stroke();
+    /* kartu utama */
+    const M = 96, CW = W - 2 * M - 14, CH = H - 2 * M - 14;
+    card(M, M, CW, CH, 44, CARD, LINE, "rgba(5,7,30,.75)");
+    const L = M + 110, R = M + CW - 110;
+
+    /* kepala: logo + merek, pil kuning di kanan */
+    if (img.logo) { x.save(); rr(L, M + 84, 112, 112, 26); x.clip(); x.drawImage(img.logo, L, M + 84, 112, 112); x.restore(); x.lineWidth = 4; x.strokeStyle = LINE; rr(L, M + 84, 112, 112, 26); x.stroke() }
+    x.fillStyle = TXT; font(400, 76, DISP); x.textAlign = "left"; spaced("GROWTHLAB", L + 140, M + 168, 3);
+    x.fillStyle = MUT; font(700, 22, MONO); spaced("SELF DEVELOPMENT FOR JOB SEEKER", L + 142, M + 196, 4);
+    x.save(); x.translate(R - 290, M + 140); x.rotate(-.025); card(-14, -46, 310, 92, 14, SUN, NAVY2, "rgba(5,7,30,.6)");
+    x.fillStyle = NAVY; font(700, 26, MONO); spaced("SERTIFIKAT", 141, -8, 6, "center"); font(700, 20, MONO); spaced("PENYELESAIAN", 141, 26, 6, "center"); x.restore();
+
+    /* judul dan nama */
+    const top = M + 360;
+    x.fillStyle = ORG; font(700, 28, MONO); spaced("DENGAN BANGGA DIBERIKAN KEPADA", L, top, 8);
+    const nm = (name || "Peserta GrowthLab").toUpperCase(), colW = 1240;
+    const nsz = fit(nm, colW, 400, 200, DISP); const nw = x.measureText(nm).width;
+    swoosh(L - 6, top + 40 + nsz * .9, Math.min(colW, nw + 20));
+    x.fillStyle = "#ffffff"; font(400, nsz, DISP); x.textAlign = "left"; x.fillText(nm, L, top + 30 + nsz * .86);
+
     /* isi */
-    const nb = GLD.COURSE.chapters.length, nl = GLD.COURSE.chapters.reduce((n, c) => n + c.l.length, 0), K = H2 && H2.ki != null ? GLD.KATEGORI[H2.ki][0] : null;
-    const ak = H2 && H2.akhir != null ? String(Math.round(H2.akhir * 10) / 10).replace(".", ",") : null;
-    x.fillStyle = INK; font("italic", 400, 38, SERIF);
-    wrap(`atas keberhasilannya menyelesaikan program pembelajaran mandiri Self Development for Job Seeker yang meliputi ${nb} bab dan ${nl} pelajaran soft skill: ${GLD.COURSE.chapters.map(c => c.t).join(", ").replace(/, ([^,]*)$/, ", dan $1")}${K && ak ? `, dengan predikat “${K}” dan nilai akhir ${ak}` : ""}.`, W / 2, 920, 1500, 56);
-    x.fillStyle = GOLD; font("", 700, 24, SANS);
-    spaced(`LEVEL ${I.level} · ${I.tier.toUpperCase()}     ✦     ${I.xp.toLocaleString("id-ID")} XP     ✦     ${G.badgeList().filter(b => b.got).length} DARI ${C.badges.length} BADGE`, W / 2, 1102, 4);
+    const nb = GLD.COURSE.chapters.length, nl = GLD.COURSE.chapters.reduce((n, c) => n + c.l.length, 0);
+    x.fillStyle = TXT; font(500, 40, SANS);
+    const by = top + 120 + nsz;
+    wrap(`Telah menyelesaikan program belajar mandiri Self Development for Job Seeker: ${nb} bab, ${nl} pelajaran soft skill, latihan soal, dan simulasi kasus kerja.`, L, by, colW, 62);
+    /* tiga kartu bab seperti kartu materi di situs */
+    const gap = 32, bw = (colW - gap * (nb - 1)) / nb, bt = by + 170;
+    GLD.COURSE.chapters.forEach((c, i) => { const bx = L + i * (bw + gap);
+      card(bx, bt, bw, 200, 24, "#232a6b", LINE, "rgba(5,7,30,.7)");
+      x.fillStyle = ORG; font(700, 20, MONO); spaced("BAB " + String(i + 1).padStart(2, "0"), bx + 34, bt + 52, 4);
+      x.fillStyle = "#ffffff"; fit(c.t, bw - 68, 800, 36, "'Bricolage Grotesque'," + SANS); x.textAlign = "left"; x.fillText(c.t, bx + 34, bt + 112);
+      x.fillStyle = TEAL; font(700, 20, MONO); spaced(`✓ ${c.l.length} PELAJARAN`, bx + 34, bt + 172, 3) });
 
-    /* segel emas berpita */
-    x.save(); x.translate(W / 2, 1272); x.scale(.82, .82); const sx = 0, sy = 0;
-    [[-1, "#1f3a7a"], [1, "#a8321f"]].forEach(([s, col]) => { x.fillStyle = col; x.beginPath(); x.moveTo(sx + s * 20, sy + 40); x.lineTo(sx + s * 110, sy + 210); x.lineTo(sx + s * 72, sy + 186); x.lineTo(sx + s * 50, sy + 232); x.lineTo(sx + s * -30, sy + 70); x.closePath(); x.fill() });
-    const sg = x.createRadialGradient(sx - 40, sy - 40, 10, sx, sy, 150); sg.addColorStop(0, "#fbe7a6"); sg.addColorStop(.55, "#d9b14f"); sg.addColorStop(1, "#9c7420");
-    x.fillStyle = sg; x.beginPath(); for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2, r = k % 2 ? 128 : 142; x.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r) } x.closePath(); x.fill();
-    x.strokeStyle = "#8a6518"; x.lineWidth = 2; x.beginPath(); x.arc(sx, sy, 112, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(sx, sy, 78, 0, Math.PI * 2); x.stroke();
-    /* tulisan melingkar */
-    x.fillStyle = "#5a3f08"; font("", 700, 19, SANS);
-    const ring = "GROWTHLAB  ✦  SELF DEVELOPMENT  ✦  " + new Date().getFullYear() + "  ✦  ";
-    const step = Math.PI * 2 / ring.length; [...ring].forEach((c, k) => { x.save(); x.translate(sx, sy); x.rotate(-Math.PI / 2 + k * step); x.translate(0, -88); x.fillText(c, 0, 0); x.restore() });
-    x.fillStyle = "#5a3f08"; font("", 400, 70, SERIF); x.fillText("GL", sx, sy + 24);
-    x.restore();
+    /* panel profil kesiapan kerja di kanan */
+    const PX = R - 600, PY = M + 300, PW = 600, PH = 760;
+    card(PX, PY, PW, PH, 32, "#232a6b", LINE, "rgba(5,7,30,.7)");
+    x.fillStyle = ORG; font(700, 24, MONO); spaced("PROFIL KESIAPAN KERJA", PX + 52, PY + 76, 5);
+    const ak = H2 && H2.akhir != null ? Math.round(H2.akhir) : null, K = H2 && H2.ki != null ? GLD.KATEGORI[H2.ki][0] : null;
+    /* cincin nilai seperti cincin progres di Ringkasan kursus */
+    const rcx = PX + 170, rcy = PY + 250, rad = 104;
+    x.lineWidth = 22; x.strokeStyle = "rgba(233,235,255,.16)"; x.beginPath(); x.arc(rcx, rcy, rad, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = SUN; x.lineCap = "round"; x.beginPath(); x.arc(rcx, rcy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ((ak != null ? ak : 100) / 100)); x.stroke(); x.lineCap = "butt";
+    x.fillStyle = "#ffffff"; x.textAlign = "center"; font(400, ak != null ? 92 : 64, DISP); x.fillText(ak != null ? String(ak) : "100%", rcx, rcy + (ak != null ? 32 : 22));
+    x.textAlign = "left"; x.fillStyle = MUT; font(700, 20, MONO); spaced(ak != null ? "NILAI AKHIR" : "PELAJARAN", PX + 318, PY + 222, 3);
+    x.fillStyle = TXT; font(800, 38, "'Bricolage Grotesque'," + SANS); wrap(K || "Semua selesai", PX + 318, PY + 270, 240, 44);
+    const rows = [["LEVEL", `${I.level} · ${I.tier}`], ["PENGALAMAN", `${I.xp.toLocaleString("id-ID")} XP`], ["LENCANA", `${G.badgeList().filter(b => b.got).length} dari ${C.badges.length}`]];
+    rows.forEach(([k, v], i) => { const yy = PY + 450 + i * 110; x.strokeStyle = "rgba(233,235,255,.22)"; x.lineWidth = 2; x.setLineDash([8, 8]); x.beginPath(); x.moveTo(PX + 52, yy - 50); x.lineTo(PX + PW - 52, yy - 50); x.stroke(); x.setLineDash([]);
+      x.fillStyle = ORG; font(700, 20, MONO); spaced(k, PX + 52, yy, 4); x.fillStyle = "#ffffff"; font(700, 34, SANS); x.textAlign = "right"; x.fillText(v, PX + PW - 52, yy + 6); x.textAlign = "left" });
+    /* maskot Labi (piksel, frame pertama) menyembul di sudut panel */
+    if (img.labi) { x.imageSmoothingEnabled = false; x.drawImage(img.labi, 0, 0, 48, 48, PX + 24, PY - 168, 192, 192); x.imageSmoothingEnabled = true }
 
     /* tanda tangan */
-    const sig = (cx, nmS) => { x.fillStyle = NAVY; fit(nmS, 520, "", 400, 70, SCRIPT); x.fillText(nmS, cx, 1360);
-      x.strokeStyle = INK; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 290, 1384); x.lineTo(cx + 290, 1384); x.stroke();
-      x.fillStyle = INK; font("", 700, 24, SANS); spaced(nmS.toUpperCase(), cx, 1426, 3); x.fillStyle = "#6b6f86"; font("italic", 400, 28, SERIF); x.fillText("Pengembang GrowthLab", cx, 1466) };
-    sig(560, "Rifa Haqi Putra Wibowo"); sig(W - 560, "Thumpal Alvin");
-    /* kaki */
+    const sy = M + CH - 250;
+    [["Rifa Haqi Putra Wibowo", L], ["Thumpal Alvin", L + 640]].forEach(([n, px]) => {
+      x.fillStyle = "#ffffff"; fit(n, 540, 400, 66, SIG); x.textAlign = "left"; x.fillText(n, px, sy);
+      x.strokeStyle = LINE; x.lineWidth = 3; x.beginPath(); x.moveTo(px, sy + 26); x.lineTo(px + 540, sy + 26); x.stroke();
+      x.fillStyle = TXT; font(700, 26, SANS); x.fillText(n, px, sy + 70); x.fillStyle = ORG; font(700, 18, MONO); spaced("PENGEMBANG GROWTHLAB", px, sy + 104, 4) });
+
+    /* nomor dan tanggal */
     const tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-    let h = 0; for (const c of nm + tgl) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    let h = 0; for (const c of (name || "") + tgl) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     const no = `GL-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${(h % 65536).toString(16).toUpperCase().padStart(4, "0")}`;
-    x.fillStyle = "#6b6f86"; font("", 400, 24, SANS); x.fillText(`Diterbitkan ${tgl}   ·   No. ${no}   ·   Teknologi Pendidikan FIP Universitas Negeri Jakarta`, W / 2, H - O - B - 74);
-    x.fillStyle = "#9a9db0"; font("italic", 400, 22, SERIF); x.fillText("Sertifikat ini adalah umpan balik belajar mandiri, bukan sertifikat resmi.", W / 2, H - O - B - 42);
+    x.fillStyle = MUT; font(700, 20, MONO); spaced("DITERBITKAN", R, sy - 20, 4, "right"); spaced("NOMOR", R, sy + 64, 4, "right");
+    x.fillStyle = "#ffffff"; font(700, 34, SANS); x.textAlign = "right"; x.fillText(tgl, R, sy + 22); x.fillText(no, R, sy + 106); x.textAlign = "left";
+    /* kaki */
+    x.fillStyle = MUT; font(500, 22, SANS, "italic"); x.textAlign = "center";
+    x.fillText("Teknologi Pendidikan FIP Universitas Negeri Jakarta  ·  Sertifikat ini adalah umpan balik belajar mandiri, bukan sertifikat resmi.", M + CW / 2, M + CH - 60);
     return cv;
   };
-  G.certFile = name => {
-    const cv = G.certificate(name), fn = `sertifikat-growthlab-${(name || "peserta").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
+  G.certFile = async name => {
+    /* font situs dan gambar dimuat dulu agar canvas tidak jatuh ke font cadangan */
+    const fonts = document.fonts ? Promise.all(["400 100px Anton", "500 40px 'DM Sans'", "700 40px 'DM Sans'", "italic 500 22px 'DM Sans'", "700 24px 'Space Mono'", "800 38px 'Bricolage Grotesque'"].map(f => document.fonts.load(f).catch(() => null))) : Promise.resolve();
+    const [, logo, labi] = await Promise.all([fonts, loadImg(CERT_IMG.logo), loadImg(CERT_IMG.labi)]);
+    const cv = G.certificate(name, { logo, labi }), fn = `sertifikat-growthlab-${(name || "peserta").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.png`;
     if (cv.toBlob) cv.toBlob(b => download(fn, b), "image/png");
     else download(fn, new Blob([Uint8Array.from(atob(cv.toDataURL("image/png").split(",")[1]), c => c.charCodeAt(0))], { type: "image/png" }));
   };
