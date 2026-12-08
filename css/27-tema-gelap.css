@@ -970,21 +970,21 @@
 :where(html[data-theme=dark]) .gph-dots i.now{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
 :where(html[data-theme=dark]) .gph-x{background:rgba(26,31,71,0.6)}
 :where(html[data-theme=dark]) .gph-pill{box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
-:where(html[data-theme=dark]) .gph-arr{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
+:where(html[data-theme=dark]) .gph-arr{background:#16124a;color:#ffd23f}
 :where(html[data-theme=dark]) .gph{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 28px -16px rgba(0,0,0,.55)}
 :where(html[data-theme=dark]) .gph-tape{background:rgba(26,31,71,0.75)}
-:where(html[data-theme=dark]) .gph b{color:#eef0ff}
-:where(html.gl-hc[data-theme=dark]) .gph b{color:#fff}
-:where(html[data-theme=dark]) .gph em{color:#eef0ff}
-:where(html.gl-hc[data-theme=dark]) .gph em{color:#fff}
-:where(html[data-theme=dark]) .gph-x{color:#eef0ff}
-:where(html.gl-hc[data-theme=dark]) .gph-x{color:#fff}
-:where(html[data-theme=dark]) .gph-skip{color:#eef0ff}
-:where(html.gl-hc[data-theme=dark]) .gph-skip{color:#fff}
+:where(html[data-theme=dark]) .gph b{color:#16124a}
+:where(html.gl-hc[data-theme=dark]) .gph b{color:#0b0930}
+:where(html[data-theme=dark]) .gph em{color:#3a3570}
+:where(html.gl-hc[data-theme=dark]) .gph em{color:#16124a}
+:where(html[data-theme=dark]) .gph-x{color:#16124a}
+:where(html.gl-hc[data-theme=dark]) .gph-x{color:#0b0930}
+:where(html[data-theme=dark]) .gph-skip{color:#16124a}
+:where(html.gl-hc[data-theme=dark]) .gph-skip{color:#0b0930}
 :where(html[data-theme=dark]) .gph-tgt{outline-color:rgba(233,235,255,.6)}
 :where(html[data-theme=dark]) .gph-pill{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
-:where(html[data-theme=dark]) .gph-pill b{color:#eef0ff}
-:where(html.gl-hc[data-theme=dark]) .gph-pill b{color:#fff}
+:where(html[data-theme=dark]) .gph-pill b{color:#16124a}
+:where(html.gl-hc[data-theme=dark]) .gph-pill b{color:#0b0930}
 /* css/17-unslop.css */
 :where(html[data-theme=dark]) body[data-view=course],:where(html[data-theme=dark]) body[data-view=lesson],:where(html[data-theme=dark]) body[data-view=page]{--bg:#0e1230}
 :where(html[data-theme=dark]) .lk2,:where(html[data-theme=dark]) .bab-n{color:#cc775b}
