@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Alur Kerja Tim dan AI</title>
+<link href="../../vendor/fonts/fonts.css" rel="stylesheet">
+<style>
+/* Flowchart alur pengembangan GrowthLab (model Hannafin dan Peck), dirender ke PNG oleh docs/laporan/render.js */
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",sans-serif;background:#fff;color:#14185e;width:1600px;padding:48px 56px}
+h1{font:400 44px/1 Anton,sans-serif;letter-spacing:.02em}
+.sub{font:500 18px/1.4 "DM Sans";color:#56638a;margin:10px 0 30px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:stretch;margin-bottom:18px}
+.ph{border-radius:16px;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.ph b{font:400 30px/1 Anton,sans-serif;letter-spacing:.02em}.ph span{font:700 13px/1.3 "Space Mono",monospace;letter-spacing:.08em;margin-bottom:8px;opacity:.9}
+.ph small{font:500 15px/1.4 "DM Sans";margin-top:8px;opacity:.95}
+.a{background:#14185e}.d{background:#1f6f8b}.p{background:#c4431a}.e{background:#7a5a00}
+.steps{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:2px solid #d6dbef;border-radius:16px;padding:16px}
+.s{border:2px solid #14185e;border-radius:10px;padding:10px 12px;background:#fff;max-width:250px;font:600 15px/1.35 "DM Sans"}
+.s i{display:block;font:700 11px/1.2 "Space Mono",monospace;color:#c4431a;font-style:normal;letter-spacing:.06em;margin-bottom:4px}
+.s.k{background:#fff6d6}.s.dm{border-style:dashed;background:#f4f6fc}
+.ar{font:700 22px/1 "DM Sans";color:#14185e}
+.loop{margin:4px 0 18px 252px;border:2px dashed #c4431a;border-radius:12px;padding:10px 14px;font:600 15px/1.4 "DM Sans";color:#7a2a0e;background:#fff4ee}
+.legend{display:flex;gap:22px;margin-top:22px;font:500 14px "DM Sans";color:#56638a}.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:16px;border:2px solid #14185e;border-radius:4px;display:inline-block}
+</style></head><body>
+<h1>ALUR KERJA TIM DENGAN AI</h1>
+<p class="sub">Siklus yang diulang untuk setiap fitur dan revisi. Keputusan isi dan desain ada di tim; AI membantu menulis kode, menguji, dan merapikan bahasa.</p>
+<div class="steps" style="border:0;padding:0">
+<div class="s k"><i>1 · TIM</i>Menentukan kebutuhan dari dokumen desain, masukan dosen, atau temuan sendiri</div><span class="ar">→</span>
+<div class="s"><i>2 · BRAINSTORM</i>Tim berdiskusi dengan AI tentang pilihan bentuk fitur dan tampilan</div><span class="ar">→</span>
+<div class="s"><i>3 · PROMPT</i>Tim menulis permintaan ke Claude Code, sering disertai tangkapan layar</div><span class="ar">→</span>
+<div class="s"><i>4 · CLAUDE CODE</i>Membaca kode, mengubah file, menjalankan uji otomatis</div><span class="ar">→</span>
+<div class="s k"><i>5 · TIM</i>Mengecek hasil di browser laptop dan HP</div><span class="ar">→</span>
+<div class="s"><i>6a · BELUM SESUAI</i>Prompt revisi, kembali ke langkah 3, atau batalkan (revert)</div><span class="ar">/</span>
+<div class="s"><i>6b · SESUAI</i>Commit Git dan terbit di GitHub Pages</div>
+</div>
+<div class="loop" style="margin:22px 0 0">Contoh pembatalan karena tidak sesuai: kursor custom (10 Okt), diagram alur peta konsep (28 Okt), navbar liquid glass (28 Okt), ilustrasi dan transisi impasto (12 Nov).</div>
+</body></html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Laporan Pengembangan GrowthLab</title>
+<style>
+body{font-family:Arial,sans-serif;font-size:11pt;line-height:1.5;color:#1a1a1a}
+h1{font-size:18pt;text-align:center;margin-bottom:4pt}
+h2{font-size:14pt;margin-top:20pt;color:#14185e}
+h3{font-size:12pt;margin-top:14pt;color:#14185e}
+table{border-collapse:collapse;width:100%;margin:8pt 0}
+th,td{border:1px solid #888;padding:5pt 6pt;vertical-align:top;font-size:10pt;text-align:left}
+th{background:#e8eaf6}
+.isi{background:#fff2a8;font-weight:bold}
+.c{text-align:center}
+.cap{font-size:9.5pt;color:#555;text-align:center;font-style:italic}
+</style></head><body>
+
+<h1>LAPORAN PENGEMBANGAN MULTIMEDIA PEMBELAJARAN</h1>
+<p class="c"><b>GrowthLab: Self Development for Job Seeker</b><br>
+Model pengembangan Hannafin dan Peck<br>
+Kelompok 8: Rifa Haqi Putra Wibowo (1101624089) dan Thumpal Alvin (1101624069)<br>
+Mata kuliah Pengembangan Multimedia Pendidikan, dosen pengampu Kunto Imbar Nursetyo, S.Pd., M.Pd.<br>
+Program Studi Teknologi Pendidikan, FIP, Universitas Negeri Jakarta, 2026</p>
+<p class="c">Produk: https://akirasakamiyo.github.io/GrowthLab/<br>
+Versi pembanding Pertemuan 12: https://akirasakamiyo.github.io/GrowthLab/versi/pertemuan-12/</p>
+
+<p><span class="isi">Catatan untuk tim: bagian yang diberi warna kuning masih perlu diisi atau dikonfirmasi oleh tim sebelum laporan dikumpulkan. Semua bagian lain disusun dari bukti proses yang tercatat, yaitu riwayat Git (234 perubahan, 9 Oktober sampai 8 Desember 2026), catatan pengembangan (CATATAN.md), storyboard, dan riwayat sesi Claude Code.</span></p>
+
+<h2>BAB I. PENDAHULUAN</h2>
+<h3>1.1 Latar belakang</h3>
+<p>Lulusan SMK memiliki tingkat pengangguran terbuka tertinggi dibandingkan jenjang pendidikan lain (BPS, Februari 2025: sekitar 8 persen). Selain keterampilan teknis, dunia kerja menuntut kemampuan mengelola diri, mengelola emosi, dan berpikir jernih saat mengambil keputusan. Kemampuan ini jarang dilatih secara khusus sebelum siswa melamar kerja. GrowthLab dikembangkan sebagai media pembelajaran interaktif berbasis web untuk melatih soft skill tersebut secara mandiri.</p>
+<h3>1.2 Model pengembangan</h3>
+<p>Pengembangan mengikuti model Hannafin dan Peck yang terdiri atas empat tahap: (1) Analisis, (2) Desain, (3) Pengembangan dan Implementasi, serta (4) Evaluasi dan Revisi. Ciri utama model ini adalah evaluasi dan revisi yang dilakukan di setiap tahap, bukan hanya di akhir. Karena itu, setiap tahap di laporan ini dilengkapi dengan evaluasi dan revisi yang benar-benar terjadi. Alur lengkapnya digambarkan pada Gambar 1.</p>
+<p class="c"><img src="__FLOW__" width="640" alt="Flowchart alur pengembangan GrowthLab"></p>
+<p class="cap">Gambar 1. Alur pengembangan GrowthLab berdasarkan model Hannafin dan Peck</p>
+
+<h2>BAB II. TAHAP ANALISIS</h2>
+<h3>2.1 Analisis masalah dan sasaran</h3>
+<table>
+<tr><th style="width:24%">Aspek</th><th>Hasil analisis</th></tr>
+<tr><td>Masalah</td><td>Tingkat pengangguran terbuka lulusan SMK paling tinggi. Selain keterampilan teknis, pemberi kerja mencari kemampuan mengelola diri, mengelola emosi, dan berpikir kritis.</td></tr>
+<tr><td>Sasaran</td><td>Peserta didik SMK kelas XII dan lulusan baru (fresh graduate) yang sedang atau akan mencari kerja.</td></tr>
+<tr><td>Kebutuhan belajar</td><td>Materi soft skill yang ringkas, latihan yang langsung memberi umpan balik, dan kesempatan berlatih mengambil keputusan dalam situasi kerja tanpa risiko.</td></tr>
+<tr><td>Kondisi belajar</td><td>Belajar mandiri melalui ponsel atau laptop, tanpa akun, dan tetap dapat dipakai ketika koneksi internet terbatas.</td></tr>
+<tr><td>Keluaran</td><td>Dokumen rancangan tim: GBIM (Garis Besar Isi Media), rubrik penilaian, Jabaran Materi, dan draf materi.</td></tr>
+</table>
+<p><span class="isi">[DIISI TIM: cara analisis kebutuhan dilakukan, misalnya observasi, wawancara, studi pustaka, atau diskusi kelas, beserta tanggalnya.]</span></p>
+<h3>2.2 Evaluasi dan revisi tahap analisis</h3>
+<p>Dokumen rancangan diperiksa silang sebelum dipakai untuk membangun produk. Ditemukan beberapa ketidaksesuaian, lalu diputuskan sebagai berikut:</p>
+<table>
+<tr><th style="width:40%">Temuan</th><th>Keputusan</th></tr>
+<tr><td>Batas lulus pilihan ganda ditulis 70 di rubrik, tetapi 76 di tabel kategori.</td><td>Dipakai 70 secara konsisten sebagai konstanta di produk.</td></tr>
+<tr><td>Urutan pelajaran Bab 2 berbeda antara GBIM dan peta konsep.</td><td>Awalnya mengikuti peta konsep, kemudian disesuaikan dengan Jabaran Materi resmi (20 Oktober).</td></tr>
+<tr><td>Metode STAR dan locus of control disebut di rubrik, tetapi tidak ada di Jabaran Materi.</td><td>STAR dimasukkan ke Reflective Thinking, soal kuis, dan simulasi 3. Locus of control dijelaskan di Change Your Thinking.</td></tr>
+<tr><td>Penyajian di GBIM menyebut video dan animasi.</td><td>Ditambahkan video pengenalan dan tutorial di beberapa halaman.</td></tr>
+</table>
+
+<h2>BAB III. TAHAP DESAIN</h2>
+<h3>3.1 Proses perancangan secara kronologis</h3>
+<table>
+<tr><th style="width:5%">No</th><th style="width:22%">Langkah</th><th>Uraian</th></tr>
+<tr><td>1</td><td>Ide awal</td><td>Media berbentuk situs web interaktif bernama GrowthLab, dengan gagasan "belajar lewat mencoba". Simbolnya labu Erlenmeyer bertunas. <span class="isi">[DIISI TIM: asal-usul ide dan nama, siapa yang mengusulkan, kapan.]</span></td></tr>
+<tr><td>2</td><td>Struktur isi</td><td>Materi dibagi menjadi 3 bab (Self-Management, Emotional Intelligence, Thinking Skill) dengan 15 pelajaran. Judul pelajaran mengikuti Jabaran Materi.</td></tr>
+<tr><td>3</td><td>Tujuan pembelajaran</td><td>15 tujuan berformat ABCD, satu untuk setiap pelajaran, beserta tabel kesesuaian tujuan, materi, dan alat evaluasi.</td></tr>
+<tr><td>4</td><td>Strategi evaluasi</td><td>Nilai akhir = Pilihan Ganda × 30% + Simulasi × 70%, batas lulus pilihan ganda 70. Kategori: Sangat Siap Kerja (86 sampai 100), Siap Kerja (71 sampai 85), Cukup Siap (56 sampai 70), Belum Siap Kerja (di bawah 56).</td></tr>
+<tr><td>5</td><td>Alur belajar</td><td>Materi, aktivitas Coba sendiri, Uji pemahaman dan Cek cepat, Tandai selesai, kemudian Latihan (kuis, drag and drop, simulasi) dan Nilai akhir. Latihan setiap bab terbuka setelah semua pelajaran bab itu selesai.</td></tr>
+<tr><td>6</td><td>Storyboard</td><td>Skenario pembelajaran disusun mengikuti peristiwa belajar Gagné (pendahuluan, inti, latihan, penutup), dilengkapi peta navigasi dan rancangan 16 layar. Dokumen: docs/STORYBOARD.md dan STORYBOARD.pdf (17 halaman).</td></tr>
+<tr><td>7</td><td>Desain visual</td><td>Warna navy, kuning, dan oranye; huruf Anton untuk judul, Bricolage Grotesque dan DM Sans untuk teks; maskot piksel Labi sebagai pemandu.</td></tr>
+</table>
+<h3>3.2 Evaluasi dan revisi tahap desain</h3>
+<table>
+<tr><th style="width:24%">Sumber dan waktu</th><th style="width:34%">Masukan</th><th>Revisi pada rancangan</th></tr>
+<tr><td>Pertemuan 6 (7 Oktober)</td><td>Hasil akhir harus dapat dipakai tanpa internet dan tanpa layanan eksternal.</td><td>Semua pustaka, huruf, dan gambar disimpan di dalam produk. Asisten tanya-jawab dibuat menjawab dari materi tanpa layanan AI luar.</td></tr>
+<tr><td>Jabaran Materi resmi (20 Oktober)</td><td>Materi harus sesuai Jabaran Materi.</td><td>Enam pelajaran ditulis ulang, urutan Bab 2 diubah, glosarium dan aktivitas disesuaikan.</td></tr>
+<tr><td>Presentasi (21 Oktober)</td><td>Produk dipublikasikan lewat GitHub dan konten memenuhi layar.</td><td>Publikasi dipindah ke GitHub Pages; tata letak dibuat selebar layar.</td></tr>
+<tr><td>Pertemuan 11 (11 November)</td><td>Materi ditampilkan sebelum aktivitas; bahasa lebih natural; panduan lengkap.</td><td>Urutan halaman pelajaran diubah, seluruh teks ditinjau ulang, menu Panduan dilengkapi peta konsep, referensi, glosarium, FAQ, dan identitas pengembang.</td></tr>
+<tr><td>Arahan dosen (24 November)</td><td>Paket offline dan SCORM tidak digunakan.</td><td>Diganti aplikasi web yang dapat dipasang (PWA) dan tetap bisa dibuka tanpa internet.</td></tr>
+</table>
+
+<h2>BAB IV. TAHAP PENGEMBANGAN DAN IMPLEMENTASI</h2>
+<h3>4.1 Tools yang digunakan</h3>
+<table>
+<tr><th style="width:26%">Tools</th><th>Kegunaan</th></tr>
+<tr><td>HTML, CSS, JavaScript</td><td>Bahasa pembuatan produk. Situs statis tanpa server dan tanpa akun; progres disimpan di browser peserta.</td></tr>
+<tr><td>Claude Code (Anthropic)</td><td>Asisten AI untuk menulis dan mengubah kode, menguji, dan merapikan bahasa (rincian di Bab VI).</td></tr>
+<tr><td>Git dan GitHub</td><td>Mencatat setiap perubahan beserta tanggalnya (234 perubahan) dan menyimpan kode di cabang "kode".</td></tr>
+<tr><td>GitHub Pages</td><td>Menerbitkan produk secara daring (sejak 21 Oktober).</td></tr>
+<tr><td>Playwright</td><td>Uji otomatis di Chrome dan Safari (WebKit), layar laptop dan HP: alur belajar, kunci latihan, simulasi, PWA, dan pemeriksaan umum.</td></tr>
+<tr><td>GSAP</td><td>Animasi antarmuka, misalnya panel Perjalanan karier.</td></tr>
+<tr><td>FFmpeg dan Playwright</td><td>Merender video promo, tutorial, dan video pengenalan dari komposisi HTML; musik dibuat dengan skrip Python.</td></tr>
+<tr><td>Figma AI (gpt-image)</td><td>Membuat 9 gambar latar simulasi (9 Oktober). Pada 17 November diganti latar pixel art buatan kode.</td></tr>
+<tr><td><span class="isi">[DIISI TIM]</span></td><td><span class="isi">[Tools lain yang dipakai tim, misalnya Canva, Google Docs, Gemini, atau aplikasi perekam layar.]</span></td></tr>
+</table>
+<h3>4.2 Proses pembuatan dan pengembangan fitur</h3>
+<table>
+<tr><th style="width:16%">Waktu</th><th style="width:24%">Tahap</th><th>Hasil</th></tr>
+<tr><td>7 sampai 8 Okt</td><td>Prototipe awal</td><td>Situs satu file HTML (versi 4 sampai 6) berisi 15 pelajaran dari draf materi dan 19 aktivitas Coba sendiri.</td></tr>
+<tr><td>8 sampai 9 Okt</td><td>Latihan dan simulasi</td><td>Kuis bergaya permainan, drag and drop, dan tiga simulasi kasus kerja bercabang dengan animasi 2D. Riwayat Git mulai dicatat.</td></tr>
+<tr><td>20 sampai 21 Okt</td><td>Penyesuaian materi dan publikasi</td><td>Materi disesuaikan Jabaran Materi; pustaka disimpan lokal; terbit di GitHub Pages.</td></tr>
+<tr><td>22 sampai 28 Okt</td><td>Struktur dan gamifikasi</td><td>Kode dipecah menjadi modul (index.html, css/, js/). Gamifikasi lima fase: XP dan level, 12 lencana, streak mingguan, misi, profil kesiapan kerja, sertifikat. Pelajaran terbuka berurutan.</td></tr>
+<tr><td>6 sampai 14 Nov</td><td>Pengalaman belajar</td><td>Pemandu pelajaran, 60 soal uji pemahaman dan 90 soal cek cepat, maskot Labi, video, halaman Referensi, navigasi sidebar ala LMS.</td></tr>
+<tr><td>17 sampai 21 Nov</td><td>Simulasi dan tampilan</td><td>Simulasi dirombak menjadi pixel art (6 tokoh, 9 latar). Tampilan Nilai akhir diperkaya.</td></tr>
+<tr><td>22 sampai 24 Nov</td><td>Revisi dosen dan penyempurnaan</td><td>15 soal kuis dan 2 set drag and drop tambahan, storyboard, PWA, tema gelap, halaman Pengaturan, beranda dashboard.</td></tr>
+<tr><td>24 sampai 25 Nov</td><td>Versi Pertemuan 12</td><td>Produk dibekukan di alamat terpisah sebagai pembanding.</td></tr>
+<tr><td>1 sampai 8 Des</td><td>Uji coba dan perapian</td><td>Semua latihan dibuka sementara untuk uji coba dengan dosen, lalu dikunci kembali. Tata letak HP dan tablet, kontras warna, dan sertifikat dirapikan.</td></tr>
+</table>
+<p>Isi produk saat ini: 3 bab, 15 pelajaran, 21 aktivitas Coba sendiri, 48 soal kuis, 60 soal uji pemahaman, 90 soal cek cepat, 8 set drag and drop, 3 simulasi kasus (masing-masing 5 situasi), 87 istilah glosarium, 12 lencana, dan sertifikat penyelesaian.</p>
+<h3>4.3 Fitur umpan balik (preview benar atau salah)</h3>
+<p>Setiap aktivitas latihan langsung menunjukkan apakah jawaban peserta benar atau salah, disertai penjelasannya: Uji pemahaman (penjelasan per pilihan), Cek cepat (benar atau salah), kuis (pembahasan di akhir), drag and drop (penanda benar atau salah per kartu), dan simulasi (umpan balik di setiap pilihan beserta dampaknya pada cerita).</p>
+<h3>4.4 Implementasi</h3>
+<p>Produk diterbitkan di GitHub Pages dan dapat dipasang sebagai aplikasi di laptop maupun HP. Setiap tahap pengumpulan dibekukan sebagai versi terpisah agar perkembangannya dapat dibandingkan.</p>
+<h3>4.5 Evaluasi dan revisi selama pengembangan</h3>
+<p>Setiap perubahan diuji otomatis lalu dicek tim di browser. Beberapa fitur dibatalkan karena hasilnya tidak sesuai:</p>
+<table>
+<tr><th style="width:22%">Waktu</th><th style="width:34%">Fitur</th><th>Alasan pembatalan atau revisi</th></tr>
+<tr><td>10 Okt</td><td>Kursor custom</td><td>Dibatalkan setelah dicoba, kembali ke kursor bawaan.</td></tr>
+<tr><td>28 Okt</td><td>Diagram alur di peta konsep</td><td>Dibatalkan, kembali ke peta konsep sebelumnya.</td></tr>
+<tr><td>28 Okt</td><td>Navbar liquid glass</td><td>Dibatalkan, kembali ke navbar sebelumnya.</td></tr>
+<tr><td>7 Nov</td><td>Efek getar kapur dan pustaka 3D</td><td>Dihapus karena berat di Safari (hemat sekitar 700 KB).</td></tr>
+<tr><td>12 Nov</td><td>Ilustrasi dan transisi lukisan impasto</td><td>Dibatalkan, kembali ke versi sebelumnya.</td></tr>
+<tr><td>24 Nov</td><td>Dashboard dosen dan kirim data</td><td>Dihapus seluruhnya karena tidak diperlukan.</td></tr>
+<tr><td>8 Des</td><td>Pemeriksaan menyeluruh</td><td>Kontras teks, tombol, tata letak HP dan tablet diperiksa otomatis di 17 halaman; temuan diperbaiki.</td></tr>
+</table>
+<p><span class="isi">[DIISI TIM: masukan yang diterima saat uji coba dengan dosen pada 3 Desember, jika ada.]</span></p>
+
+<h2>BAB V. TAHAP EVALUASI DAN REVISI</h2>
+<h3>5.1 Validasi ahli media</h3>
+<p>Penilai: <span class="isi">[nama ahli media]</span>. Instrumen: <span class="isi">[lampirkan instrumen]</span>. Waktu: <span class="isi">[tanggal]</span>.</p>
+<p>Hasil: <span class="isi">[skor per aspek, rata-rata, kategori kelayakan, dan saran]</span>. Revisi: <span class="isi">[daftar revisi dari saran ahli]</span>. Versi setelah revisi dibekukan sebagai "after-ahli-media".</p>
+<h3>5.2 Uji coba pengguna (one-to-one)</h3>
+<p>Uji coba satu per satu kepada minimal 5 responden dari kelompok sasaran, menggunakan angket pengalaman dan kelayakan multimedia, disertai dokumentasi.</p>
+<table>
+<tr><th>No</th><th>Responden</th><th>Tanggal</th><th>Skor angket</th><th>Komentar</th></tr>
+<tr><td>1</td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td></tr>
+<tr><td>2</td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td></tr>
+<tr><td>3</td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td></tr>
+<tr><td>4</td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td></tr>
+<tr><td>5</td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td><td class="isi"> </td></tr>
+</table>
+<p>Kesimpulan dan revisi: <span class="isi">[diisi setelah uji]</span>. Dokumentasi: <span class="isi">[foto atau tangkapan layar setiap sesi]</span>.</p>
+
+<h2>BAB VI. PENGGUNAAN TOOLS DAN AI</h2>
+<h3>6.1 Tools AI dan fungsinya</h3>
+<table>
+<tr><th style="width:22%">AI</th><th>Fungsi</th></tr>
+<tr><td>Claude Code (Claude dari Anthropic)</td><td>Menulis dan mengubah kode situs, membuat uji otomatis dan menjalankannya, memeriksa kontras dan tata letak, merapikan bahasa materi dan antarmuka agar natural, menyusun dokumentasi (README, catatan, storyboard), merender video, dan menerbitkan ke GitHub Pages.</td></tr>
+<tr><td>Figma AI (model gpt-image)</td><td>Membuat 9 gambar latar simulasi tanpa orang dan tanpa tulisan (9 Oktober). Kemudian diganti pixel art.</td></tr>
+<tr><td class="isi">Gemini</td><td class="isi">[DIISI TIM: dipakai untuk apa, misalnya mencari ide, menyusun draf materi, atau mengecek referensi.]</td></tr>
+<tr><td class="isi">[AI lain]</td><td class="isi">[DIISI TIM, misalnya ChatGPT atau AI gambar untuk lukisan kartu bab.]</td></tr>
+</table>
+<h3>6.2 Jumlah dan frekuensi prompting</h3>
+<p>Berdasarkan riwayat sesi Claude Code di laptop Rifa, tercatat sekitar 361 prompt selama 31 hari kerja (8 Oktober sampai 8 Desember 2026): sekitar 97 prompt pada Oktober, 250 pada November, dan 14 pada Desember. Satu prompt bisa menghasilkan beberapa perubahan sekaligus, sehingga jumlah perubahan di Git (234) tidak sama dengan jumlah prompt. Angka ini belum termasuk prompt di perangkat lain atau di AI lain. <span class="isi">[DIISI TIM: perkiraan jumlah prompt di Gemini atau AI lain.]</span></p>
+<h3>6.3 Brainstorming dan penggunaan AI secara bergantian</h3>
+<p>Siklus kerja dengan AI digambarkan pada Gambar 2. Tim menentukan kebutuhan dari dokumen desain, masukan dosen, atau temuan sendiri. Kebutuhan itu didiskusikan dengan AI untuk mencari bentuk fitur dan tampilan, lalu ditulis sebagai permintaan ke Claude Code, sering disertai tangkapan layar bagian yang ingin diubah. Claude Code mengerjakan perubahan dan mengujinya, kemudian tim mengecek hasilnya di browser. Jika belum sesuai, tim memberi prompt revisi atau membatalkan perubahan; jika sesuai, perubahan dicatat dan diterbitkan.</p>
+<p class="c"><img src="__AI__" width="640" alt="Alur kerja tim dengan AI"></p>
+<p class="cap">Gambar 2. Alur kerja tim dengan AI</p>
+<p><span class="isi">[DIISI TIM: contoh nyata penggunaan AI secara bergantian, misalnya ide dicari di Gemini lalu dikerjakan di Claude, beserta alasannya.]</span></p>
+<h3>6.4 Sejauh mana AI digunakan dan bagian yang dikerjakan mandiri</h3>
+<table>
+<tr><th style="width:30%">Bagian</th><th style="width:35%">Dikerjakan tim</th><th>Dibantu AI</th></tr>
+<tr><td>Analisis kebutuhan, GBIM, rubrik, Jabaran Materi</td><td class="isi">[konfirmasi]</td><td class="isi">[konfirmasi]</td></tr>
+<tr><td>Isi materi dan soal</td><td>Draf materi dan soal awal dari dokumen tim; keputusan isi dan pemeriksaan akhir.</td><td>Penulisan ulang agar bahasa natural, penambahan soal sesuai indikator atas permintaan tim.</td></tr>
+<tr><td>Desain tampilan</td><td>Menentukan arah gaya, memilih atau menolak hasil, memberi revisi dengan tangkapan layar.</td><td>Menerjemahkan arahan menjadi kode tampilan dan animasi.</td></tr>
+<tr><td>Kode dan pengujian</td><td>Mengecek hasil di browser laptop dan HP.</td><td>Menulis kode, membuat dan menjalankan uji otomatis.</td></tr>
+<tr><td>Uji ahli dan pengguna</td><td>Seluruhnya oleh tim.</td><td>Membantu menyusun instrumen dan mengolah data, jika dipakai.</td></tr>
+</table>
+
+<h2>BAB VII. KAJIAN REFERENSI</h2>
+<p>Referensi utama adalah dokumen rancangan tim (GBIM, rubrik, Jabaran Materi) dan kolom pustaka pada Jabaran Materi. Setiap pelajaran punya satu rujukan utama yang dicantumkan di halaman Referensi produk. Sebelas pelajaran merujuk buku dan jurnal, antara lain Buckingham (kekuatan diri), Greenberger dan Padesky (segitiga kognitif), Dweck (mindset), Goleman (kecerdasan emosional), dan Maslach dan Leiter (burnout). Kasus simulasi disusun dari situasi kerja nyata yang bersumber. Kajian referensi dipakai untuk menentukan isi pelajaran, indikator soal, dan alur simulasi. <span class="isi">[DIISI TIM: cara tim mengkaji referensi sampai menjadi alur pengembangan, misalnya membandingkan model, memilih Hannafin dan Peck, dan alasannya.]</span></p>
+
+<h2>BAB VIII. PENUTUP</h2>
+<p>GrowthLab dikembangkan melalui empat tahap Hannafin dan Peck dengan evaluasi dan revisi di setiap tahap. Produk akhir dijadwalkan selesai pada 9 Desember 2026 dan selanjutnya diarahkan untuk didaftarkan sebagai Hak Kekayaan Intelektual (HKI) melalui LPPM UNJ.</p>
+</body></html>
