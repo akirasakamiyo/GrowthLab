@@ -1,0 +1,44 @@
+/* 2026-12-08: perapian ruang kosong.
+   1) Ringkasan kursus: judul di kiri, video di kanan, panel progres menjadi baris sendiri selebar halaman.
+   2) Materi pelajaran: teks memakai seluruh lebar kartu pelajaran dan ukuran huruf dasarnya diperbesar.
+   Ukuran memakai rem agar tetap ikut pengaturan "huruf besar" (html.gl-big). */
+
+/* ---------- 1) Ringkasan kursus ---------- */
+[data-v="course"] .chead{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;align-items:center!important;gap:28px 48px!important}
+[data-v="course"] .chead p{max-width:none!important}
+[data-v="course"] #cart{margin-bottom:0!important}
+[data-v="course"] .chead>.panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-areas:"pr card" "meta card";align-items:center;gap:14px 44px}
+[data-v="course"] .chead>.panel>.pr{grid-area:pr}
+[data-v="course"] .chead>.panel>#cmeta{grid-area:meta}
+[data-v="course"] .chead>.panel>#gx-card{grid-area:card;margin-top:0;padding-top:0;border-top:0!important;padding-left:40px;border-left:1px dashed var(--line,rgba(14,26,58,.15))}
+:where(html[data-theme=dark]) [data-v="course"] .chead>.panel>#gx-card{border-left-color:rgba(233,235,255,.26)}
+@media(max-width:900px){
+  [data-v="course"] .chead{grid-template-columns:1fr!important}
+  [data-v="course"] .chead>.panel{grid-template-columns:1fr;grid-template-areas:"pr" "meta" "card"}
+  [data-v="course"] .chead>.panel>#gx-card{padding-left:0;border-left:0!important;margin-top:4px;padding-top:16px;border-top:1px dashed var(--line,rgba(14,26,58,.15))!important}
+}
+
+/* ---------- 2) Materi pelajaran ---------- */
+#lart :is(p,ul,ol){max-width:none!important}
+#lart>p.st,#lart .ex p,#lart .tf-i p,#lart .lab-b p,#lart .lab-set-i,#lart .call{font-size:1.25rem;line-height:1.7}
+#lart li{font-size:1.2rem;line-height:1.65}
+#lart>p.intro{font-size:1.6rem;line-height:1.5}
+#lart>p.ljud{font-size:1.35rem}
+#lart>p.lmeta{font-size:1rem}
+#lart .uj-q{font-size:1.18rem}
+#lart .uj-q2,#lart .lab-d,#lart .uj-opt span{font-size:1.05rem}
+#lart .toc-l .chip,#lart .lab-chips .chip{font-size:.95rem}
+@media(max-width:700px){
+  #lart>p.st,#lart .ex p,#lart .tf-i p,#lart .lab-b p,#lart .lab-set-i,#lart .call{font-size:1.12rem}
+  #lart li{font-size:1.08rem}
+  #lart>p.intro{font-size:1.3rem}
+}
+
+/* ---------- 3) Kontras: item terkunci dan tombol nonaktif tetap terbaca ---------- */
+.les.lock{opacity:.9}
+.pk-xn.lock{opacity:.85}
+.side button.lock,#slist button.lock{opacity:.8}
+.btn.is-lock{opacity:.95}
+.gst .btn:disabled{opacity:.7}
+:where(html[data-theme=dark]) .les>.mono,:where(html[data-theme=dark]) .les .mono{color:#ff9b73}
+.gl-v-now{background:#0f766e!important}
