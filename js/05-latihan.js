@@ -318,6 +318,12 @@ function quizKey(e){if(!ovOn()||!QZ||e.ctrlKey||e.metaKey||e.altKey)return;const
    DRAG & DROP, "group sort" (kelompokkan) & "rank order" (urutkan)
    ================================================================== */
 let DD=null,DR=null,supp=false,DTI=0;
+/* 2026-12-09: drag & drop bergaya game. Memilih level langsung membuka permainan layar penuh (seperti kuis dan simulasi);
+   peta level tetap di panel Latihan. DD.full menandai mode layar penuh. */
+function ddFull(on){const p=q("#ltp");if(!p)return;on=!!on&&cur==="dnd";if(p.classList.contains("dd-full")===on)return;
+ p.classList.toggle("dd-full",on);document.documentElement.classList.toggle("gx-lock",on);
+ try{const l=window.__lenis;l&&(on?l.stop():l.start())}catch(_){}p.scrollTop=0}
+function ddOpen(id){const lx=LK("dnd",id);ddStart(id);DD.full=lx.ok}
 function ddStart(id){const S=GLD.DND.find(s=>s.id===id)||GLD.DND[0],ord=S.mode==="order";let seq=mix(S.items.map((_,i)=>i));
  if(ord)for(let t=0;t<8&&seq.every((v,j)=>S.items[v].k===String(j+1));t++)seq=mix(seq);
  DD={S,ord,bins:ord?[]:S.bins,cap:ord?0:(S.cap||0),order:seq,seq:ord?seq.slice():null,place:{},sel:null,checked:false,rv:false,res:"",moves:0,t0:0,t1:0,rot:S.items.map(()=>0),tries:0}}
@@ -333,8 +339,10 @@ function ddHTML(){const d=load(),S=DD.S,b=d.dnd[S.id],n=S.items.length,pool=DD.o
  const sets=`<div class="gd-lv"><div class="gd-lvh"><b>Pilih level</b><span class="gd-tot">${IC.star}<b>${tot}</b>/${mx} bintang</span><span class="gd-lvbar" aria-hidden="true"><i style="--p:${tot/mx}"></i></span></div>
   <div class="gd-lvg" role="group" aria-label="Pilih level">${GLD.DND.map((x,i)=>{const o=d.dnd[x.id],st=(o&&o.stars)||0;const lx=LK("dnd",x.id);return `<button type="button" class="gd-set${st?" done":""}${lx.ok?"":" is-lock"}" data-dd="set" data-id="${x.id}" aria-pressed="${x.id===S.id}" aria-label="Level ${i+1}: ${esc(x.t)}, ${lx.ok?st+" dari 3 bintang":"terkunci"}"><span class="gd-lvn">${i+1}</span><span class="gd-lvt">${esc(x.t)}</span>${lx.ok?`<span class="gd-stars" aria-hidden="true">${stars(st)}</span>`:`<span class="gd-stars gd-lkic" aria-hidden="true">${IC.lock}<small>Terkunci</small></span>`}</button>`}).join("")}</div></div>`;
  const lkS=LK("dnd",S.id);
+ if(!DD.full&&lkS.ok)return `<div class="gd gd-map">${sets}<p class="gd-maph">${IC.play}<span>Pilih level untuk mulai bermain. Permainan terbuka di layar penuh.</span></p></div>`;
  if(!lkS.ok)return `<div class="gd is-lockwrap" data-mode="${S.mode}">${sets}<div class="gd-lockp" role="status"><span class="gd-lkbig" aria-hidden="true">${IC.lock}</span><div><h3>Level ${GLD.DND.indexOf(S)+1} masih terkunci</h3><p>${esc(lkS.msg)}</p><p class="gd-lkprog">${esc(lkProg(lkS))}</p>${lkGo()}</div></div></div>`;
  const li=GLD.DND.indexOf(S)+1,okT=DD.checked&&DD.perfect,t1=okT&&DD.tries===1,t2=okT&&ddEl()<=tgt;
+ const top=`<div class="gd-top"><button type="button" class="gd-exit" data-dd="exit" aria-label="Keluar ke pilihan level">${IC.x}<span>Keluar</span></button><div class="gd-lvbadge"><small>Level</small><b>${li}</b><small>dari ${GLD.DND.length}</small></div><ol class="gd-path" aria-label="Kemajuan level">${GLD.DND.map((x,i)=>{const o=d.dnd[x.id],st=(o&&o.stars)||0;return `<li class="${x.id===S.id?"cur":st?"done":""}" title="Level ${i+1}: ${esc(x.t)}"><span>${i+1}</span>${st?`<i>${st}${IC.star}</i>`:""}</li>`}).join("")}</ol><span class="gd-tot">${IC.star}<b>${tot}</b>/${mx}</span></div>`;
  const head=`<div class="gd-head"><div class="gd-ht"><span class="gd-kick">Level ${li}, ${DD.ord?"susun urutan":"kelompokkan"} ${n} kartu</span><h3>${esc(S.t)}</h3><p>${S.p} <span class="lx-src">Materi: ${lesA(S.les[0],S.les[1])}</span></p></div>
   <div class="gd-hud"><div class="gd-st"><b id="gdpl">${DD.checked?ben+"/"+n:DD.ord?DD.moves:placed+"/"+n}</b><small>${DD.checked?"benar":DD.ord?"langkah":"ditempatkan"}</small></div><div class="gd-st"><b id="gdtm">${dur(ddEl())}</b><small>waktu</small></div><div class="gd-st"><b>${b?b.best.benar+"/"+b.best.n:"–"}</b><small>terbaik${b&&b.bestT?", "+dur(b.bestT):""}</small></div>${sndCtl()}</div></div>
   <ul class="gd-goal" aria-label="Syarat bintang"><li class="${okT?"on":""}">${IC.star}Semua benar</li><li class="${t1?"on":""}">${IC.star}Benar di percobaan pertama</li><li class="${t2?"on":""}">${IC.star}Selesai di bawah ${dur(tgt)}</li></ul>
@@ -343,11 +351,11 @@ function ddHTML(){const d=load(),S=DD.S,b=d.dnd[S.id],n=S.items.length,pool=DD.o
   :`<p class="gd-hint">Seret kartu ke kotak yang tepat, atau klik kartu lalu klik kotaknya.${DD.cap?" Tiap kotak muat satu kartu.":""}</p>
   <div class="gd-board"><div class="gd-pool dz" data-z="pool"><button type="button" class="gd-tgt" data-z="pool"><span>Tumpukan kartu</span><small>${pool.length?pool.length+" kartu tersisa":"Semua kartu sudah ditempatkan"}${DD.sel!=null&&DD.place[DD.sel]!=null?", ketuk untuk mengembalikan":""}</small></button><div class="gd-deck">${pool.map(ddCard).join("")||`<p class="gd-empty">${IC.check}<span>Semua kartu sudah di kotak. Tekan <b>Periksa jawaban</b>!</span></p>`}</div></div>
   <div class="gd-bins" style="--n2:${Math.min(DD.bins.length,2)}">${DD.bins.map((bn,j)=>{const inn=DD.order.filter(i=>DD.place[i]===bn.k);return `<div class="gd-bin dz" data-z="${esc(bn.k)}" style="--h:${j}"><button type="button" class="gd-tgt" data-z="${esc(bn.k)}"><span>${esc(bn.t)}</span><em class="gd-cnt">${inn.length}${DD.cap?"/"+DD.cap:""}</em><small>${DD.sel!=null?"Ketuk untuk menaruh di sini":inn.length?"":"Seret kartu ke sini"}</small></button><div class="gd-list">${inn.map(ddCard).join("")}</div></div>`}).join("")}</div></div>`;
- const row=`<div class="gd-row"><button type="button" class="btn p gd-check${(DD.ord||!pool.length)&&!DD.checked?" ready":""}" data-dd="check"${DD.shown?" disabled":""}>Periksa jawaban</button><button type="button" class="btn" data-dd="reset">${IC.redo} Acak ulang</button>${DD.checked&&!DD.perfect&&!DD.ord?`<button type="button" class="btn" data-dd="back">Kembalikan yang salah</button>`:""}${DD.checked&&!DD.perfect?`<button type="button" class="chip" data-dd="show">Tunjukkan jawaban</button>`:""}<span class="dres gd-res" aria-live="polite">${DD.res||""}</span></div>${DD.rv&&DD.sc?`<div class="gd-card-res${DD.perfect?" win":""}"><div class="gd-rs-st">${[0,1,2].map(j=>`<i class="${j<DD.sc.stars?"on":""}" style="--j:${j}">${IC.star}</i>`).join("")}</div><div class="gd-rs-tx"><b>${DD.perfect?["Lumayan!","Keren!","Sempurna!"][DD.sc.stars-1]:"Belum semua benar"}</b><span>Skor <b class="gd-sc" data-v="${DD.sc.pts}">${nf(DD.sc.pts)}</b>${DD.sc.combo>1?`, kombo terbaik ×${DD.sc.combo}`:""}</span></div>${DD.perfect&&li<GLD.DND.length?`<button type="button" class="btn p" data-dd="next">Level ${li+1} ${IC.arrow}</button>`:""}</div>`:""}<p class="sr" id="dlive" aria-live="assertive"></p>`;
- return `<div class="gd${DD.sel!=null?" picking":""}" data-mode="${S.mode}">${sets}${head}${body}${row}</div>`}
+ const row=`<div class="gd-row"><button type="button" class="btn p gd-check${(DD.ord||!pool.length)&&!DD.checked?" ready":""}" data-dd="check"${DD.shown?" disabled":""}>Periksa jawaban</button><button type="button" class="btn" data-dd="reset">${IC.redo} Acak ulang</button>${DD.checked&&!DD.perfect&&!DD.ord?`<button type="button" class="btn" data-dd="back">Kembalikan yang salah</button>`:""}${DD.checked&&!DD.perfect?`<button type="button" class="chip" data-dd="show">Tunjukkan jawaban</button>`:""}<span class="dres gd-res" aria-live="polite">${DD.res||""}</span></div>${DD.rv&&DD.sc?`<div class="gd-card-res${DD.perfect?" win":""}"><div class="gd-rs-st">${[0,1,2].map(j=>`<i class="${j<DD.sc.stars?"on":""}" style="--j:${j}">${IC.star}</i>`).join("")}</div><div class="gd-rs-tx"><b>${DD.perfect?["Lumayan!","Keren!","Sempurna!"][DD.sc.stars-1]:"Belum semua benar"}</b><span>Skor <b class="gd-sc" data-v="${DD.sc.pts}">${nf(DD.sc.pts)}</b>${DD.sc.combo>1?`, kombo terbaik ×${DD.sc.combo}`:""}</span></div><div class="gd-rs-bt">${DD.perfect&&li<GLD.DND.length?`<button type="button" class="btn p" data-dd="next">Level ${li+1} ${IC.arrow}</button>`:""}<button type="button" class="btn" data-dd="reset">${IC.redo} Main lagi</button><button type="button" class="btn" data-dd="exit">Pilih level</button></div></div>`:""}<p class="sr" id="dlive" aria-live="assertive"></p>`;
+ return `<div class="gd gd-game${DD.sel!=null?" picking":""}" data-mode="${S.mode}">${top}${head}${body}${row}</div>`}
 function drawDD(fi,o={}){const p=q("#ltp");if(!p||cur!=="dnd")return;const fl=o.flip&&!rmq(),old={};
  if(fl)qa(".gd-card",p).forEach(e=>{old[e.dataset.i]=e.getBoundingClientRect()});if(o.from)old[o.from.i]=o.from.r;
- p.innerHTML=ddHTML();
+ ddFull(DD.full);p.innerHTML=ddHTML();
  if(fl)qa(".gd-card",p).forEach(e=>{const i=+e.dataset.i,r=old[i];if(!r)return;const nr=e.getBoundingClientRect(),dx=r.left-nr.left,dy=r.top-nr.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
   const me=o.from&&o.from.i===i,rot=DD.ord||DD.place[i]!=null?0:DD.rot[i];
   e.animate([{transform:`translate(${dx}px,${dy}px) rotate(${me?o.from.rot||0:rot}deg) scale(${me?1.06:1})`},{transform:`rotate(${rot}deg)`}],{duration:me?360:460,easing:"cubic-bezier(.2,.9,.3,1.12)"})});
@@ -398,7 +406,8 @@ function dragBegin(){const r=DR.el.getBoundingClientRect(),g=DR.el.cloneNode(tru
  if(DD.sel!=null){DD.sel=null;qa(".gd-card.sel").forEach(c=>c.classList.remove("sel"))}try{window.__lenis&&window.__lenis.stop()}catch(_){}SND.play("pick");ddTimerGo();requestAnimationFrame(dragLoop)}
 function dragLoop(){if(!DR||!DR.on)return;const k=rmq()?1:.36,tx=DR.cx-DR.dx,ty=DR.cy-DR.dy,nx=DR.px+(tx-DR.px)*k,ny=DR.py+(ty-DR.py)*k,vx=nx-DR.px;DR.px=nx;DR.py=ny;
  DR.rot+=(clamp(vx*1.2,-14,14)-DR.rot)*.2;DR.s+=(1.06-DR.s)*.25;DR.g.style.transform=`translate(${nx}px,${ny}px) rotate(${rmq()?0:DR.rot}deg) scale(${rmq()?1:DR.s})`;
- const y=DR.cy,E=80;if(y<E)scrollBy(0,-Math.ceil((E-y)/5));else if(y>innerHeight-E)scrollBy(0,Math.ceil((y-innerHeight+E)/5));if(DD.ord&&(y<E||y>innerHeight-E))rankOver();
+ /* gulir otomatis di tepi layar; di layar penuh yang digulir adalah panel #ltp, bukan halaman */
+ const y=DR.cy,E=80,sc=DD.full?q("#ltp"):null,by=v=>sc?sc.scrollTop+=v:scrollBy(0,v);if(y<E)by(-Math.ceil((E-y)/5));else if(y>innerHeight-E)by(Math.ceil((y-innerHeight+E)/5));if(DD.ord&&(y<E||y>innerHeight-E))rankOver();
  requestAnimationFrame(dragLoop)}
 function rankOver(){const L=q(".gd-rank");if(!L||!DR)return;const all=qa(".gd-card",L),cs=all.filter(c=>c!==DR.el);let ref=null;for(const c of cs){const r=c.getBoundingClientRect();if(DR.cy<r.top+r.height/2){ref=c;break}}
  if(ref===DR.el.nextElementSibling||(!ref&&!DR.el.nextElementSibling))return;
@@ -414,7 +423,7 @@ function ddUp(e){if(!DR||e.pointerId!==DR.id)return;const d=DR;DR=null;clearTime
  if(!cancel&&d.z){const r=d.g.getBoundingClientRect();d.g.remove();ddPlace(d.i,d.z.dataset.z,{r,rot:d.rot});return}
  landGhost(d.g,d.el,()=>d.el.classList.remove("gd-ph"));SND.play("back")}
 function ddClick(e){const b=e.target.closest("[data-dd]");
- if(b){const a=b.dataset.dd;if(a==="set"){SND.play("tap");ddStart(b.dataset.id);drawDD();enter(q(".gd"),40);deal()}else if(a==="reset"){ddStart(DD.S.id);drawDD();SND.play("whoosh");deal();say("Kartu diacak ulang.")}else if(a==="check")ddCheck();else if(a==="back")ddBackWrong();else if(a==="show")ddShow();else if(a==="next"){const k=GLD.DND.indexOf(DD.S)+1;if(GLD.DND[k]){SND.play("tap");ddStart(GLD.DND[k].id);drawDD();enter(q(".gd"),40);deal()}}return}
+ if(b){const a=b.dataset.dd;if(a==="set"){SND.play("tap");ddOpen(b.dataset.id);drawDD();enter(q(".gd"),40);deal()}else if(a==="exit"){SND.play("tap");ddTimerStop();DD.full=false;drawDD();enter(q(".gd"),40);const f=q(`.gd-set[data-id="${DD.S.id}"]`);f&&f.focus({preventScroll:true})}else if(a==="reset"){const fu=DD.full;ddStart(DD.S.id);DD.full=fu;drawDD();SND.play("whoosh");deal();say("Kartu diacak ulang.")}else if(a==="check")ddCheck();else if(a==="back")ddBackWrong();else if(a==="show")ddShow();else if(a==="next"){const k=GLD.DND.indexOf(DD.S)+1;if(GLD.DND[k]){SND.play("tap");ddOpen(GLD.DND[k].id);drawDD();enter(q(".gd"),40);deal()}}return}
  if(DD.shown)return;
  const mv=e.target.closest("[data-mv]");if(mv){const c=mv.closest(".gd-card"),i=+c.dataset.i;rankMove(i,DD.seq.indexOf(i)+(+mv.dataset.mv),false);return}
  if(supp)return;
@@ -498,7 +507,7 @@ const TABS=[["kuis","Kuis"],["dnd","Drag & Drop"],["sim","Simulasi"]];let cur="k
 function scrollTop(){const t=q(".lx-tabs");if(t){const y=t.getBoundingClientRect().top+scrollY-(innerWidth>760?56:90);/* 2026-11-14: di desktop tidak ada navbar atas lagi (sidebar) */if(Math.abs(scrollY-y)>40)try{window.__lenis?window.__lenis.scrollTo(y,{immediate:rmq(),force:true}):scrollTo(0,y)}catch(_){scrollTo(0,y)}}}
 function tab(t,user){const prev=cur;cur=TABS.some(x=>x[0]===t)?t:"kuis";qa(".lx-tabs [role=tab]").forEach(b=>{const on=b.dataset.t===cur;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
  const p=q("#ltp");if(!p)return;p.setAttribute("aria-labelledby","lt-"+cur);p.dataset.cur=cur;
- if(prev!==cur||!user){if(cur!=="sim")GLSV.stop();if(cur!=="dnd")ddTimerStop()}
+ if(prev!==cur||!user){if(cur!=="sim")GLSV.stop();if(cur!=="dnd"){ddTimerStop();ddFull(false);if(DD)DD.full=false}}
  if(cur==="kuis")drawQuiz();else if(cur==="dnd"){if(!DD)ddStart((GLD.DND.find(x=>LK("dnd",x.id).ok)||GLD.DND[0]).id);drawDD();if(DD.t0&&!DD.t1)ddTimerGo();deal()}else{GLSV.draw(!!user);const st=GLSV.state();if(st&&st.ph!=="hasil")SND.music("amb")}
  if(user){SND.play("tap");bump(q("#lt-"+cur),1.05)}enter(p,50)}
 const tabsHTML=()=>`<div class="lx-tabs" role="tablist" aria-label="Jenis latihan">${TABS.map(([k,t],i)=>`<button role="tab" id="lt-${k}" data-t="${k}" aria-controls="ltp">${t}<small>${k==="kuis"?GLD.QUIZ.length+" soal, masuk nilai 30%":k==="dnd"?GLD.DND.length+" set, buat latihan saja":GLD.SIM.length+" skenario, masuk nilai 70%"}</small></button>`).join("")}</div><div id="ltp" class="lx-panel" role="tabpanel" tabindex="-1"></div>`;
@@ -510,13 +519,13 @@ function mount(t,sub){const p=q("#ltp");if(!p)return;
  p.onpointerdown=e=>{if(cur==="dnd")ddDown(e)};p.onkeydown=e=>{if(cur==="dnd")ddKey(e)};p.oncontextmenu=e=>{if(cur==="dnd"&&e.target.closest(".gd-card"))e.preventDefault()};
  if(!p._tm){p._tm=1;p.addEventListener("touchmove",e=>{if(DR&&DR.touch&&(DR.armed||DR.on)&&e.cancelable)e.preventDefault()},{passive:false})}
  if(!wired){wired=true;addEventListener("pointermove",e=>{if(DR)ddMove(e)},{passive:false});addEventListener("pointerup",ddUp);addEventListener("pointercancel",ddUp);
-  addEventListener("keydown",e=>{quizKey(e);if(cur==="sim")GLSV.key(e)});
+  addEventListener("keydown",e=>{quizKey(e);if(cur==="sim")GLSV.key(e);if(cur==="dnd"&&DD&&DD.full&&e.key==="Escape"&&!DR){e.preventDefault();ddTimerStop();DD.full=false;drawDD()}});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-snd]");if(!b)return;const k=b.dataset.snd,v=!SND.P[k];SND.wake();SND.set(k,v);qa(`[data-snd="${k}"]`).forEach(x=>x.setAttribute("aria-pressed",v));if(v)SND.play("tap")});
   document.addEventListener("visibilitychange",()=>{if(QZ&&QZ.phase==="q"&&!q("#gqcf"))QZ.paused=document.hidden});
-  addEventListener("hashchange",()=>{if(/^#\/latihan/.test(location.hash))return;if(ovOn())ovClose(true);SND.music(null);GLSV.stop();ddTimerStop()})}
+  addEventListener("hashchange",()=>{if(/^#\/latihan/.test(location.hash))return;if(ovOn())ovClose(true);SND.music(null);GLSV.stop();ddTimerStop();ddFull(false);if(DD)DD.full=false})}
  const n=q("#nilai");if(n)n.onclick=nilaiClick;
  tab(t||cur);nilai();
- if(sub){if(cur==="kuis"&&MODES().some(m=>m[0]===sub)&&!(running()&&QZ.m===sub))lobby(sub);else if(cur==="dnd"&&GLD.DND.some(s=>s.id===sub)){ddStart(sub);drawDD();deal()}else if(cur==="sim"&&GLD.SIM.some(s=>s.id===sub)){const st=GLSV.state();if(!(st&&st.cid===sub))GLSV.open(sub)}}
+ if(sub){if(cur==="kuis"&&MODES().some(m=>m[0]===sub)&&!(running()&&QZ.m===sub))lobby(sub);else if(cur==="dnd"&&GLD.DND.some(s=>s.id===sub)){ddOpen(sub);drawDD();deal()}else if(cur==="sim"&&GLD.SIM.some(s=>s.id===sub)){const st=GLSV.state();if(!(st&&st.cid===sub))GLSV.open(sub)}}
  if(t)setTimeout(scrollTop,750)}
 return{mount,tabsHTML,hitung,load,nQuiz:GLD.QUIZ.length,nSim:GLD.SIM.length,esc,
  ui:{SND,IC,A,enter,countUp,sndCtl,fmt,lesA,chapT,say,bump,pad,mix,rmq,scrollTop,nilai:c=>nilai(c)}};

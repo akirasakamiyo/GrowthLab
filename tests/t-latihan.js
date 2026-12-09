@@ -102,14 +102,17 @@ const ok = (c, m) => { if (!c) { fails++; log("GAGAL:", m) } else log("ok:", m) 
   await hscroll("drag & drop");
   const sets = await page.evaluate(() => GLD.DND.map(s => s.id));
   for (const id of sets) {
+    /* 2026-12-09: level dimainkan di layar penuh; keluar dulu ke peta level sebelum memilih level berikutnya */
+    if (await page.$(".gd-exit")) { await page.click(".gd-exit"); await sl(rm ? 50 : 400) }
     await page.click(`[data-dd="set"][data-id="${id}"]`);
+    ok(await page.evaluate(() => document.querySelector("#ltp").classList.contains("dd-full")), "level " + id + " terbuka layar penuh");
     await sl(rm ? 50 : 700);
     const info = await page.evaluate(id => { const S = GLD.DND.find(s => s.id === id); return { mode: S.mode, items: S.items.map(x => [x.t, x.k]) } }, id);
     if (info.mode === "bin") {
       for (const [t, k] of info.items) {
         const card = page.locator(".gd-card", { hasText: t }).first();
         if (id === "stres" && which === "chrome" && !rm && +W >= 1000 && t === info.items[0][0]) { // seret dengan mouse
-          await page.evaluate(k => { const e = document.querySelector(`.gd-bin[data-z="${k}"]`), y = e.getBoundingClientRect().top + scrollY - 120 /* 2026-11-17: dari 260, karena daftar level DnD kini 8 set sehingga kartu terdorong ke bawah layar */; window.__lenis ? __lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y) }, k); await sl(300);
+          await page.evaluate(k => { const e = document.querySelector(`.gd-bin[data-z="${k}"]`), p = document.querySelector("#ltp"); /* 2026-12-09: papan ada di panel layar penuh yang digulir sendiri */ p.scrollTop += e.getBoundingClientRect().top - 120 }, k); await sl(300);
           const a = await card.boundingBox(), b = await page.locator(`.gd-bin[data-z="${k}"]`).boundingBox();
           log("seret dari", Math.round(a.x), Math.round(a.y), "ke", Math.round(b.x + 60), Math.round(b.y + 60));
           await page.mouse.move(a.x + 30, a.y + a.height / 2); await page.mouse.down();
@@ -144,6 +147,9 @@ const ok = (c, m) => { if (!c) { fails++; log("GAGAL:", m) } else log("ok:", m) 
   const dn = await page.evaluate(() => Object.entries(JSON.parse(localStorage.getItem("gl-latihan")).dnd).map(([k, v]) => k + ":" + v.best.benar + "/" + v.best.n).join(" "));
   log("dnd tersimpan", dn);
 
+  /* keluar dari layar penuh drag & drop: Escape kembali ke peta level */
+  await page.keyboard.press("Escape"); await sl(400);
+  ok(!(await page.evaluate(() => document.querySelector("#ltp").classList.contains("dd-full"))) && !!(await page.$(".gd-maph")), "Escape menutup layar penuh drag & drop");
   /* simulasi diuji terpisah di t-sim.js */
   // pindah halaman: overlay & suara berhenti
   await page.click('#lt-kuis'); if (await page.$('[data-qz="home"]')) await page.click('[data-qz="home"]'); await page.click('[data-qz="open"][data-m="b0"]');
