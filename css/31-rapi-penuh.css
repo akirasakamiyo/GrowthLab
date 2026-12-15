@@ -53,3 +53,8 @@
 
 /* ---------- 6) Beranda: coretan stabilo kuning di bawah "lamar kerja." dihapus atas permintaan pengguna ---------- */
 .hero h1 em{background:none!important}
+
+/* ---------- 7) Tujuan belajar di bawah Peta konsep: satu tujuan ABCD menyeluruh + cakupan per bab ---------- */
+.tj-one{font-size:clamp(1.12rem,1.6vw,1.35rem)!important;line-height:2!important;max-width:none!important;margin:18px 0 26px}
+.tj-sm>div p{margin:0;font-size:.98rem;line-height:1.6;max-width:none}
+.tj-sm>div p a{color:inherit;text-underline-offset:3px}
