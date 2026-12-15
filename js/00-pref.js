@@ -7,7 +7,7 @@
    ================================================================== */
 (() => {
   const KEY = "gl-pref";
-  const DEF = { theme: "system", anim: true, motion: false, text: "normal", contrast: false, volume: 80, muted: false, autoplay: true, transcript: false };
+  const DEF = { theme: "light", /* 2026-12-15: tampilan awal terang (sebelumnya ikuti perangkat) */ anim: true, motion: false, text: "normal", contrast: false, volume: 80, muted: false, autoplay: true, transcript: false };
   const read = () => { try { const d = JSON.parse(localStorage.getItem(KEY) || "{}"); return d && typeof d === "object" && !Array.isArray(d) ? d : {} } catch (e) { return {} } };
   /* data rusak atau dari versi lain: ambil hanya nilai yang valid, sisanya bawaan */
   const clean = d => {
