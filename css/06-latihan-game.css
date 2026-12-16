@@ -288,3 +288,31 @@ html[data-theme=dark] #ltp[data-cur=dnd].dd-full{background:radial-gradient(1100
 .gd-rs-bt{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
 @media(max-width:760px){.gd-top{gap:10px}.gd-path{order:3;flex-basis:100%}.gd-exit span{display:none}.gd-exit{padding:9px}.gd-rs-bt{margin-left:0;width:100%}.gd-rs-bt .btn{flex:1 1 auto;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.gd-path li.cur{transform:none}}
+
+/* ---------- 2026-12-16: kartu tab Latihan lebih menarik (ikon berwarna, keterangan, status kemajuan) ---------- */
+.lx-tabs2{gap:16px}
+.lx-tabs2 .lt-kuis{--tc:#2b55ff}.lx-tabs2 .lt-dnd{--tc:#0f8a80}.lx-tabs2 .lt-sim{--tc:#d9481f}
+.lx-tabs2 [role=tab]{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center;justify-items:stretch;padding:20px 20px 18px;font:inherit;text-transform:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+.lx-tabs2 [role=tab]::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--tc);opacity:.08;pointer-events:none;transition:transform .4s,opacity .3s}
+.lx-tabs2 [role=tab]:hover{transform:translate(-2px,-3px)}
+.lx-tabs2 [role=tab]:hover::before{transform:scale(1.35);opacity:.13}
+.lt-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--tc);color:#fff;border:2px solid var(--ink,#0a1a6b);box-shadow:3px 3px 0 var(--ink,#0a1a6b);transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
+.lt-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lx-tabs2 [role=tab]:hover .lt-ic{transform:rotate(-6deg) scale(1.06)}
+.lt-tx{display:grid;gap:6px;min-width:0}
+.lt-h{font:400 clamp(1.45rem,2.4vw,2.05rem)/1 var(--serif,Anton,sans-serif);text-transform:uppercase;letter-spacing:.01em}
+.lx-tabs2 [role=tab] .lt-tx small{font:600 .82rem/1.4 var(--sans,"DM Sans",sans-serif)}
+.lt-st{grid-column:1/-1;display:grid;gap:7px}
+.lt-st b{font:700 .74rem/1 "Space Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.lt-st i{position:relative;display:block;height:8px;border-radius:99px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.lt-st i::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);min-width:8px;border-radius:inherit;background:var(--tc);transition:width .6s}
+.lx-tabs2 [role=tab][aria-selected=true]{background:var(--ink,#0a1a6b);color:#fff}
+.lx-tabs2 [role=tab][aria-selected=true]::before{opacity:.28}
+.lx-tabs2 [role=tab][aria-selected=true] .lt-ic{border-color:#fff;box-shadow:3px 3px 0 #ffd23f}
+.lx-tabs2 [role=tab][aria-selected=true] .lt-st i{background:rgba(255,255,255,.18)}
+.lx-tabs2 [role=tab][aria-selected=true] .lt-st i::after{background:#ffd23f}
+html[data-theme=dark] .lx-tabs2 .lt-ic{border-color:rgba(233,235,255,.6);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-theme=dark] .lx-tabs2 [role=tab][aria-selected=true]{background:#2b3170}
+@media(max-width:900px){.lx-tabs2{grid-template-columns:1fr;gap:12px}.lx-tabs2 [role=tab]{grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);padding:14px 16px}.lt-st{grid-column:auto}.lt-ic{width:48px;height:48px}.lt-ic svg{width:24px;height:24px}.lx-tabs2 [role=tab] .lt-tx small{display:none}}
+@media(max-width:520px){.lx-tabs2 [role=tab]{grid-template-columns:auto minmax(0,1fr)}.lt-st{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.lx-tabs2 [role=tab],.lx-tabs2 [role=tab]::before,.lt-ic,.lt-st i::after{transition:none}.lx-tabs2 [role=tab]:hover,.lx-tabs2 [role=tab]:hover .lt-ic{transform:none}}

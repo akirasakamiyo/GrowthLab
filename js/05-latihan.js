@@ -492,7 +492,7 @@ function cetak(){const d=load(),H=hitung(d),K=H.ki!=null?GLD.KATEGORI[H.ki]:null
  <p class="ck-foot">Kartu ini adalah umpan balik belajar mandiri dari media pembelajaran GrowthLab, bukan sertifikat resmi.</p>`;
  document.body.append(c);const fin=()=>{c.remove();removeEventListener("afterprint",fin)};addEventListener("afterprint",fin);try{window.print()}catch(_){}}
 function nmFill(){const i=q("#nlname");if(i)try{i.value=JSON.parse(localStorage.getItem("gl-ui")||"{}").nama||""}catch(_){}}
-function nilai(celebrate){const box=q("#nilai");if(box){box.innerHTML=nilaiHTML();nmFill();nilaiFx(box)}
+function nilai(celebrate){tabsStat();const box=q("#nilai");if(box){box.innerHTML=nilaiHTML();nmFill();nilaiFx(box)}
  /* bagian Nilai akhir disembunyikan sampai semua latihan selesai */
  const sec=q("#nilai-sec");if(sec)sec.hidden=!syarat(load()).ok;
  const d=load(),H=hitung(d);if(H.akhir==null||!syarat(d).ok)return;const v=r1(H.akhir);
@@ -505,12 +505,22 @@ function nilaiClick(e){const b=e.target.closest("[data-n]");if(b&&b.dataset.n===
    ================================================================== */
 const TABS=[["kuis","Kuis"],["dnd","Drag & Drop"],["sim","Simulasi"]];let cur="kuis";
 function scrollTop(){const t=q(".lx-tabs");if(t){const y=t.getBoundingClientRect().top+scrollY-(innerWidth>760?56:90);/* 2026-11-14: di desktop tidak ada navbar atas lagi (sidebar) */if(Math.abs(scrollY-y)>40)try{window.__lenis?window.__lenis.scrollTo(y,{immediate:rmq(),force:true}):scrollTo(0,y)}catch(_){scrollTo(0,y)}}}
-function tab(t,user){const prev=cur;cur=TABS.some(x=>x[0]===t)?t:"kuis";qa(".lx-tabs [role=tab]").forEach(b=>{const on=b.dataset.t===cur;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+function tab(t,user){const prev=cur;cur=TABS.some(x=>x[0]===t)?t:"kuis";qa(".lx-tabs [role=tab]").forEach(b=>{const on=b.dataset.t===cur;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});tabsStat();
  const p=q("#ltp");if(!p)return;p.setAttribute("aria-labelledby","lt-"+cur);p.dataset.cur=cur;
  if(prev!==cur||!user){if(cur!=="sim")GLSV.stop();if(cur!=="dnd"){ddTimerStop();ddFull(false);if(DD)DD.full=false}}
  if(cur==="kuis")drawQuiz();else if(cur==="dnd"){if(!DD)ddStart((GLD.DND.find(x=>LK("dnd",x.id).ok)||GLD.DND[0]).id);drawDD();if(DD.t0&&!DD.t1)ddTimerGo();deal()}else{GLSV.draw(!!user);const st=GLSV.state();if(st&&st.ph!=="hasil")SND.music("amb")}
  if(user){SND.play("tap");bump(q("#lt-"+cur),1.05)}enter(p,50)}
-const tabsHTML=()=>`<div class="lx-tabs" role="tablist" aria-label="Jenis latihan">${TABS.map(([k,t],i)=>`<button role="tab" id="lt-${k}" data-t="${k}" aria-controls="ltp">${t}<small>${k==="kuis"?GLD.QUIZ.length+" soal, masuk nilai 30%":k==="dnd"?GLD.DND.length+" set, buat latihan saja":GLD.SIM.length+" skenario, masuk nilai 70%"}</small></button>`).join("")}</div><div id="ltp" class="lx-panel" role="tabpanel" tabindex="-1"></div>`;
+/* 2026-12-16: kartu tab latihan dibuat lebih menarik: ikon berwarna per jenis, keterangan, dan status kemajuan masing-masing */
+const TABI={kuis:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.2v.1"/></svg>',
+ dnd:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="9" height="12" rx="2"/><path d="M15 8h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-1"/><path d="M6.5 8h2M6.5 11h2"/></svg>',
+ sim:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M13.6 17.4c.6-2 1.8-3.1 3.4-3.1 1.9 0 3.2 1.6 3.6 4.2"/></svg>'};
+function tabStat(k,d){if(k==="kuis"){const b=d.kuis.best.all;return b?[`Skor terbaik ${fmt(b.score)}`,b.score/100]:["Belum dimainkan",0]}
+ if(k==="dnd"){const t=GLD.DND.reduce((a,x)=>a+((d.dnd[x.id]||{}).stars||0),0),m=GLD.DND.length*3;return [`${t}/${m} bintang`,t/m]}
+ const n=hitung(d).asp.filter(a=>a.v!=null).length;return [`${n}/${GLD.SIM.length} kasus selesai`,n/GLD.SIM.length]}
+const TABD={kuis:"Pilihan ganda bergaya game. Masuk nilai akhir 30%.",dnd:"Seret kartu ke kotak yang tepat. Buat latihan.",sim:"Pilih langkahmu di kasus kerja. Masuk nilai akhir 70%."};
+/* status kemajuan di kartu tab diperbarui setiap pindah tab */
+function tabsStat(){let d;try{d=load()}catch(_){return}qa(".lx-tabs [role=tab]").forEach(b=>{const e=b.querySelector(".lt-st");if(!e)return;const st=tabStat(b.dataset.t,d);e.querySelector("b").textContent=st[0];e.querySelector("i").style.setProperty("--p",Math.max(0,Math.min(1,st[1])))})}
+const tabsHTML=()=>{let d;try{d=load()}catch(_){d=null}return `<div class="lx-tabs lx-tabs2" role="tablist" aria-label="Jenis latihan">${TABS.map(([k,t])=>{const st=d?tabStat(k,d):["",0];return `<button role="tab" id="lt-${k}" data-t="${k}" aria-controls="ltp" class="lt-${k}"><span class="lt-ic">${TABI[k]}</span><span class="lt-tx"><span class="lt-h">${t}</span><small>${k==="kuis"?GLD.QUIZ.length+" soal":k==="dnd"?GLD.DND.length+" level":GLD.SIM.length+" skenario"} · ${TABD[k]}</small></span><span class="lt-st"><b>${st[0]}</b><i style="--p:${Math.max(0,Math.min(1,st[1]))}"></i></span></button>`}).join("")}</div><div id="ltp" class="lx-panel" role="tabpanel" tabindex="-1"></div>`};
 let wired=false;
 function mount(t,sub){const p=q("#ltp");if(!p)return;
  const tb=q(".lx-tabs");tb.onclick=e=>{const b=e.target.closest("[role=tab]");if(b&&b.dataset.t!==cur)tab(b.dataset.t,true)};
