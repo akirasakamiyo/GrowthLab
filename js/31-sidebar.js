@@ -42,8 +42,9 @@
   const GRUP = [
     ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["peta", "Peta konsep", "", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
     /* 2026-11-17: identitas pengembang dipindah ke grup Panduan (masukan dosen: panduan memuat identitas pengembang) */
-    ["lain", "Lainnya", "#7c5cff", [["pengaturan", "Pengaturan", "", "#ff7a3d"]]]
+    /* 2026-12-16: grup Lainnya dihapus; Pengaturan jadi ikon langsung (lihat AKHIR) */
   ];
+  const AKHIR = [["pengaturan", "Pengaturan", "#/pengaturan", "#ff7a3d"]];
   const ic = (k, c) => `<span class="sbn-ic" style="--c:${c}">${I[k]}</span>`;
   /* elemen ke-5 (opsional) = nama lengkap untuk tooltip dan pembaca layar bila label tampil dipendekkan */
   const item = ([k, t, h, c, full = t]) => `<a href="${h || "#/" + k}" data-sk="${k}" data-tip="${full}" aria-label="${full}">${ic(k, c)}<span class="sbn-t">${t}</span>${k === "course" ? '<b class="sbn-n" id="sbn-n"></b>' : ""}</a>`;
@@ -56,7 +57,7 @@
   side.className = "sbn"; side.id = "sbn"; side.setAttribute("aria-label", "Navigasi utama");
   side.innerHTML = `<div class="sbn-top"><a class="sbn-brand" href="#/" data-tip="GrowthLab, ke beranda" aria-label="GrowthLab, ke beranda"><span class="logo" aria-hidden="true">${logo}</span><b>GrowthLab</b></a>
       <button type="button" class="sbn-tg" id="sbn-tg" aria-label="Ciutkan sidebar" aria-pressed="false" data-tip="Ciutkan sidebar">${I.panel}</button></div>
-    <div class="sbn-nav">${UTAMA.map(item).join("")}<i class="sbn-sep" aria-hidden="true"></i>${GRUP.map(grup).join("")}</div>
+    <div class="sbn-nav">${UTAMA.map(item).join("")}<i class="sbn-sep" aria-hidden="true"></i>${GRUP.map(grup).join("")}${AKHIR.map(item).join("")}</div>
     <button type="button" class="sbn-me" data-gx-open data-tip="Perjalanan karier" aria-label="Buka perjalanan karier: level, badge, dan sertifikat">
       <span class="sbn-tali" aria-hidden="true"></span><span class="sbn-foil" aria-hidden="true"></span>
       <span class="sbn-ph" aria-hidden="true"><span class="labi idle"></span></span><b class="sbn-lvb" id="sbn-lvb" aria-hidden="true">Lv 1</b>

@@ -81,6 +81,8 @@ const bind=()=>document.querySelectorAll(".promo video:not([data-pb])").forEach(
   close=()=>{close=null;removeEventListener("keydown",k,true);document.removeEventListener("fullscreenchange",fsc);document.removeEventListener("webkitfullscreenchange",fsc);
    if(fsEl())try{const r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);r&&r.catch&&r.catch(()=>{})}catch(_){}
    ph.replaceWith(v);ov.remove();document.documentElement.classList.remove("vfs-lock");const q=v.play();q&&q.catch(()=>{});f.focus()};
+  /* 2026-12-16: pindah halaman (misalnya tombol Back browser) selalu menutup layar penuh, supaya lapisan video tidak tertinggal menutupi halaman lain */
+  const hc=()=>{removeEventListener("hashchange",hc);close&&close()};addEventListener("hashchange",hc);
   addEventListener("keydown",k,true);ov.querySelector(".vfs-x").onclick=()=>close&&close();ov.querySelector(".vfs-x").focus();
   try{const r=ov.requestFullscreen?ov.requestFullscreen():ov.webkitRequestFullscreen?ov.webkitRequestFullscreen():null;r&&r.catch&&r.catch(()=>{})}catch(_){}
   document.addEventListener("fullscreenchange",fsc);document.addEventListener("webkitfullscreenchange",fsc)};
