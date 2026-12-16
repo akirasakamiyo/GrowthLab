@@ -134,7 +134,10 @@ function debugHTML(){const V2=GLS.validateAll(),T=GLS.tests(),bad=T.filter(t=>!t
 
 /* ---------- gambar & navigasi ---------- */
 /* layar penuh seperti kuis: aktif selama kasus dibuka (intro, main, hasil), mati di daftar kasus */
-function full(on){const p=q("#ltp");if(!p)return;on=!!on&&p.dataset.cur==="sim";if(p.classList.contains("sv-full")===on)return;
+function full(on){GLLTP.home(!!on);const p=q("#ltp");if(!p)return;on=!!on&&p.dataset.cur==="sim";if(p.classList.contains("sv-full")===on)return;GLLTP.lift(p,on);
+ /* 2026-12-16: selama layar penuh, panel dipindah langsung ke <body> supaya tidak terpotong atau tertutup bagian halaman lain
+    (di sebagian browser leluhur yang ber-overflow/transform membuat position:fixed tidak menutupi layar); dikembalikan saat keluar */
+
  p.classList.toggle("sv-full",on);document.documentElement.classList.toggle("gx-lock",on);
  try{const l=window.__lenis;l&&(on?l.stop():l.start())}catch(_){}p.scrollTop=0}
 function draw(fx){const p=panel();if(!p)return;FX.clear();if(TW)TW.kill();full(!!V);
