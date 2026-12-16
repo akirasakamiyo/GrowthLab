@@ -73,12 +73,58 @@ const glosKB=q=>{if(!HASD||!GLD.GLOS)return null;let best=null;
 const lesKB=q=>{let best=null;C.chapters.forEach((c,i)=>c.l.forEach((l,j)=>{const keys=[l.t.toLowerCase(),...(l.kw||[])];
  const w=keys.filter(k=>k&&q.includes(k)).reduce((a,k)=>a+k.length,0);
  if(w&&(!best||w>best.w)){const lock=window.GLK&&GLK.locked(i,j);
-  best={t:`Itu dibahas di Bab ${i+1} (${c.t}), pelajaran “${l.t}”. Intinya: ${l.poin}${lock?" Pelajaran ini masih terkunci; selesaikan dulu pelajaran sebelumnya.":""}`,a:["Buka pelajaran","#/lesson/"+i+"-"+j],w:w+6}}}));return best};
+  best={t:`Itu dibahas di Bab ${i+1} (${c.t}), pelajaran “${l.t}”. Intinya: ${l.poin}${lock?" Pelajaran ini masih terkunci; selesaikan dulu pelajaran sebelumnya.":""}`,a:["Buka pelajaran","#/lesson/"+i+"-"+j],w:w+6,les:[i,j]}}}));return best};
+/* 2026-12-16: pencarian teks penuh (offline) supaya Labi bisa menjawab pertanyaan apa pun tentang isi GrowthLab.
+   Semua uraian pelajaran (pengantar, tiap bagian, konsep, contoh, poin utama), penjelasan soal kuis, FAQ, dan glosarium
+   dipecah jadi potongan, lalu diberi skor BM25 dengan kata dasar bahasa Indonesia sederhana. Jawaban = kalimat paling
+   relevan dari potongan terbaik, plus tautan ke sumbernya. */
+const STOP=new Set("yang dan di ke dari ini itu untuk dengan pada adalah ada atau juga dalam akan bisa tidak sudah saya aku kamu kita kami mereka dia ia apa apakah bagaimana gimana kenapa mengapa siapa kapan dimana mana berapa jadi kalau kalo jika agar supaya karena oleh sebagai seperti lebih paling sangat tapi tetapi namun lalu kemudian saat ketika setelah sebelum bila maka pun lah kah dong sih nih deh ya yg gak ga nggak tak belum masih harus perlu boleh mau ingin tolong jelaskan jelasin sebutkan maksud arti pengertian tentang soal hal cara buat bikin the a an of to is are and or what how why in on for".split(" "));
+const stem=w=>{if(w.length<5)return w;w=w.replace(/(lah|kah|tah|pun)$/,"").replace(/(nya|ku|mu)$/,"");
+ for(const p of ["meng","meny","mem","men","me","peng","peny","pem","pen","per","pe","ber","be","ter","di","ke","se"])if(w.startsWith(p)&&w.length-p.length>=4){w=w.slice(p.length);break}
+ w=w.replace(/(kan|an|i)$/,m=>w.length-m.length>=4?"":m);return w};
+/* padanan kata yang sering dipakai pengguna tetapi berbeda dengan istilah di materi */
+const SYN={interview:"wawancara",gugup:"cemas",nervous:"cemas",grogi:"cemas",anxiety:"cemas",panik:"cemas",stress:"stres",capek:"lelah",cape:"lelah",lelah:"lelah",kerjaan:"kerja",pekerjaan:"kerja",bos:"atasan",boss:"atasan",feedback:"umpan",gagal:"gagal",marah:"emosi",sedih:"emosi",bahagia:"bahagia",senang:"bahagia",ide:"ide",kreatif:"kreatif",empati:"empati",cv:"cv",lamaran:"lamar",melamar:"lamar"};
+const toks0=s=>(s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").match(/[a-z0-9]+(?:\.[a-z0-9]+)*/g)||[]).filter(w=>w.length>1&&!STOP.has(w));
+const toks=s=>toks0(s).map(w=>stem(SYN[w]||w));
+const plain=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+let IDX=null;
+const mkIdx=()=>{const D=[];const push=(text,src,a,lock,boost)=>{text=plain(text);if(text.length>20)D.push({text,src,a,lock,b:boost||1})};
+ C.chapters.forEach((c,i)=>c.l.forEach((l,j)=>{const a=["Buka pelajaran",`#/lesson/${i}-${j}`],lk=[i,j],nm=`pelajaran “${l.t}” (Bab ${i+1})`;
+  push(plain(l.judul)+". "+l.poin,nm,a,lk,1.2);push(l.intro,nm,a,lk);
+  (l.bagian||[]).forEach(g=>push(plain(g.h)+". "+g.isi,nm+", bagian “"+plain(g.h)+"”",a,lk));
+  l.konsep&&push(l.konsep.isi,nm,a,lk,1.1);l.contoh&&push(l.contoh.isi,nm+", contoh kasus",a,lk)}));
+ if(HASD){GLD.QUIZ.forEach(x=>{const ok=x.o[x.a],les=C.chapters[x.b]&&C.chapters[x.b].l[x.l];push(`${x.q} Jawaban yang tepat: ${ok}. ${x.e||""}`,les?`pembahasan soal tentang “${les.t}”`:"pembahasan soal kuis",les?["Buka pelajaran",`#/lesson/${x.b}-${x.l}`]:["Ke Latihan","#/latihan"],les?[x.b,x.l]:null,.8)});
+  (GLD.GLOS||[]).forEach(g=>{const les=C.chapters[g.b]&&C.chapters[g.b].l[g.l];push(`${g.t}: ${g.a}`,"glosarium",les?["Buka pelajaran",`#/lesson/${g.b}-${g.l}`]:["Buka glosarium","#/glosarium"],les?[g.b,g.l]:null,1.2)})}
+ try{if(typeof FAQ!=="undefined")FAQ.forEach(([qq,aa])=>push(`${qq} ${aa}`,"FAQ",["Buka FAQ","#/faq"],null,1.1))}catch(_){}
+ const df=new Map();let tl=0;D.forEach(d=>{d.tk=toks(d.text);tl+=d.tk.length;d.tf=new Map();d.tk.forEach(t=>d.tf.set(t,(d.tf.get(t)||0)+1));d.tf.forEach((_,t)=>df.set(t,(df.get(t)||0)+1))});
+ return{D,df,avg:tl/Math.max(1,D.length),N:D.length}};
+const search=raw=>{IDX=IDX||mkIdx();const{D,df,avg,N}=IDX,qa=[...new Set(toks(raw))],qt=qa.filter(t=>df.has(t));if(!qt.length)return null;
+ const idf=t=>Math.log(1+(N-df.get(t)+.5)/(df.get(t)+.5));let best=null;
+ for(const d of D){let sc=0,hit=0;for(const t of qt){const f=d.tf.get(t);if(!f)continue;hit++;sc+=idf(t)*f*2.2/(f+1.2*(.25+.75*d.tk.length/avg))}
+  sc*=d.b*(1+.35*(hit-1));if(sc>0&&(!best||sc>best.sc))best={d,sc,hit}}
+ if(!best)return null;
+ /* kalimat paling relevan dari potongan terbaik (maksimal dua kalimat berurutan) */
+ /* dipecah hanya di akhir kalimat yang diikuti huruf besar, jadi “Mengapa?” di tengah kalimat tidak memotong */
+ const ss=best.d.text.split(/(?<=[.!?]["”’)]?)\s+(?=[A-Z“"(])/).filter(x=>x.trim());let bi=0,bs=-1;ss.forEach((x,i)=>{const tk=new Set(toks(x));const v=qt.reduce((a,t)=>a+(tk.has(t)?idf(t):0),0);if(v>bs){bs=v;bi=i}});
+ /* kalimat pendek seperti judul bagian dilewati bila ada kalimat lain yang sama relevannya */
+ ss.forEach((x,i)=>{if(x.trim().length>=50&&ss[bi].trim().length<50){const tk=new Set(toks(x));const v=qt.reduce((a,t)=>a+(tk.has(t)?idf(t):0),0);if(v>=bs*.7){bs=v;bi=i}}});
+ let ans=ss[bi].trim();if(ans.length<140&&ss[bi+1])ans+=" "+ss[bi+1].trim();if(ans.length>420)ans=ans.slice(0,410).replace(/\s+\S*$/,"")+"…";
+ return{...best,ans,qn:qa.length}};
+const fromSearch=(raw,r)=>{const lock=r.d.lock&&window.GLK&&GLK.locked(r.d.lock[0],r.d.lock[1]);
+ return{t:`Menurut ${r.d.src}: ${r.ans}${lock?" (Pelajaran ini masih terkunci; selesaikan dulu pelajaran sebelumnya.)":""}`,a:r.d.a}};
 const local=raw=>{const q=norm(raw);let best=null;KB=KB||mkKB();
  for(const e of KB){const w=e.k.filter(k=>q.includes(k)).reduce((a,k)=>a+k.length,0);if(w&&(!best||w>best.w))best={t:e.t,a:e.a,w}}
  /* pertanyaan materi yang spesifik (pelajaran/istilah) mengalahkan jawaban umum */
  for(const x of [lesKB(q),glosKB(q)])if(x&&(!best||x.w>best.w))best=x;
- return best||{t:"Maaf, aku belum punya jawaban untuk itu. Coba tanyakan soal materi atau istilah tertentu, latihan, nilai akhir, XP dan badge, sertifikat, atau cara memakai GrowthLab.",a:["Buka FAQ","#/faq"]}};
+ /* jawaban umum dengan kata kunci lemah (satu kata pendek seperti "bab" atau "materi") kalah dari hasil pencarian isi */
+ const r0=search(raw),r=r0&&(r0.hit>=2||r0.qn<=1||r0.hit/r0.qn>=.6)?r0:null; /* hasil yang hanya cocok satu kata dari banyak kata dianggap tidak relevan */
+ /* pelajarannya sudah ketemu lewat kata kunci: tambahkan kalimat paling relevan dari pelajaran itu supaya jawabannya spesifik */
+ if(best&&best.les&&r&&r.d.lock&&r.d.lock[0]===best.les[0]&&r.d.lock[1]===best.les[1]&&r.hit>=2){const [i,j]=best.les,c=C.chapters[i],lock=window.GLK&&GLK.locked(i,j);
+  return{t:`Dibahas di Bab ${i+1} (${c.t}), pelajaran “${c.l[j].t}”. ${r.ans}${lock?" (Pelajaran ini masih terkunci; selesaikan dulu pelajaran sebelumnya.)":""}`,a:best.a}}
+ if(r&&(!best||(best.w<10&&r.hit>=2)||(best.w<6&&r.sc>3)))return fromSearch(raw,r);
+ if(best)return best;
+ if(r)return fromSearch(raw,r);
+ return{t:"Hmm, aku belum menemukan jawabannya di materi GrowthLab. Coba pakai kata lain, atau tanyakan istilah, pelajaran, latihan, nilai akhir, XP, sertifikat, atau cara memakai GrowthLab.",a:["Buka FAQ","#/faq"]}};
 function add(role,o){const d=document.createElement("div");d.className="cb "+role;const t=document.createElement("span");t.textContent=o.t;d.append(t);
  if(o.a){const a=document.createElement("a");a.className="btn";a.href=o.a[1];a.textContent=o.a[0];a.onclick=()=>{if(innerWidth<=520)setOpen(false)};d.append(document.createElement("br"),a)}
  cm.append(d);cm.scrollTop=cm.scrollHeight;return d}
