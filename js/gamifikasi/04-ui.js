@@ -252,8 +252,11 @@
     }
     if (tl) { tl.kill(); tl = null }
     dlg.remove(); dlg = null; shutting = false;
-    document.documentElement.classList.remove("gx-lock");
-    try { window.__lenis && window.__lenis.start() } catch (e) {}
+    /* 2026-12-16: kunci gulir tetap dipegang bila simulasi atau drag & drop sedang layar penuh */
+    if (!document.querySelector("#ltp.sv-full,#ltp.dd-full")) {
+      document.documentElement.classList.remove("gx-lock");
+      try { window.__lenis && window.__lenis.start() } catch (e) {}
+    }
     if (back && back.focus) back.focus();
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-gx-open],#gx-chip"); if (b) { e.preventDefault(); const r = b.getBoundingClientRect(); oxy = [r.left + r.width / 2, r.top + r.height / 2]; open() } });

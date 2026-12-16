@@ -320,7 +320,14 @@ function quizKey(e){if(!ovOn()||!QZ||e.ctrlKey||e.metaKey||e.altKey)return;const
 let DD=null,DR=null,supp=false,DTI=0;
 /* 2026-12-09: drag & drop bergaya game. Memilih level langsung membuka permainan layar penuh (seperti kuis dan simulasi);
    peta level tetap di panel Latihan. DD.full menandai mode layar penuh. */
-function ddFull(on){const p=q("#ltp");if(!p)return;on=!!on&&cur==="dnd";if(p.classList.contains("dd-full")===on)return;
+/* panel latihan dipindah langsung ke <body> selama layar penuh supaya tidak terpotong atau tertutup bagian halaman lain
+   (leluhur ber-overflow/transform di sebagian browser membuat position:fixed tidak menutupi layar); dipakai juga oleh simulasi */
+window.GLLTP={lift(p,on){if(on&&!p._ph){p._ph=document.createComment("ltp");p.before(p._ph);document.body.appendChild(p)}else if(!on&&p._ph){if(p._ph.isConnected)p._ph.replaceWith(p);else p.remove();p._ph=null}},
+ /* panel lama yang tertinggal di <body> (misalnya halaman sudah diganti) dikembalikan atau dibuang */
+ home(keep){document.querySelectorAll("body>#ltp").forEach(x=>{if(keep&&x._ph&&x._ph.isConnected)return;if(x._ph&&x._ph.isConnected)x._ph.replaceWith(x);else x.remove();x._ph=null;x.classList.remove("sv-full","dd-full");document.documentElement.classList.remove("gx-lock");try{window.__lenis&&__lenis.start()}catch(_){}})}};
+function ddFull(on){GLLTP.home(!!on);const p=q("#ltp");if(!p)return;on=!!on&&cur==="dnd";if(p.classList.contains("dd-full")===on)return;GLLTP.lift(p,on);
+ /* panel dipindah ke <body> selama layar penuh (sama seperti simulasi, js/06-sim-view.js) supaya tidak terpotong leluhurnya */
+
  p.classList.toggle("dd-full",on);document.documentElement.classList.toggle("gx-lock",on);
  try{const l=window.__lenis;l&&(on?l.stop():l.start())}catch(_){}p.scrollTop=0}
 function ddOpen(id){const lx=LK("dnd",id);ddStart(id);DD.full=lx.ok}
