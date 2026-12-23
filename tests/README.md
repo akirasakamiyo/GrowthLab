@@ -15,6 +15,7 @@ Butuh Node.js. Untuk tes browser, pasang Playwright sekali: `npm i playwright@1.
 | `t-warna.js` | Mode warna di Pengaturan: pratinjau, simpan, batal, reset, kontras WCAG, dan jarak warna benar/salah setelah simulasi buta warna |
 | `node tests/t-gerak.js chrome 1280 800` | Sistem gerak: lama transisi, isi masuk, tiga mode gerakan, `prefers-reduced-motion`, gulir, frame lambat |
 | `node tests/t-belajar.js chrome 1280 800` | Alur Tujuan sampai Progres: pemetaan tujuan ke soal, lima status capaian dari kuis sungguhan, ulasan setelah kuis, data rusak dan data lama, tata letak |
+| `node tests/t-media.js chrome 1280 800` | Aksesibilitas multimedia: versi teks dan kontrol setiap video, video gagal dimuat lalu pulih, alternatif teks gambar, dan nama tombol di 31 halaman |
 | `node tests/t-touch.js` | Gestur sentuh drag-and-drop |
 | `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
 

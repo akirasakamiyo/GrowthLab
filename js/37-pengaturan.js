@@ -93,8 +93,8 @@ window.GLSET = (() => {
               <input type="range" id="st-vol" min="0" max="100" step="5" value="${P.volume}" aria-labelledby="st-vol-l" aria-valuetext="${P.volume} persen" style="--v:${P.volume}%" ${P.muted ? 'class="off"' : ""}>
               <output id="st-vol-o" for="st-vol">${P.muted ? "Bisu" : P.volume + "%"}</output></div></div>
           ${typeof GLX !== "undefined" && GLX.ui ? sw("sfx", !!GLX.ui.SND.P.sfx, "Efek suara Latihan", "Bunyi klik, benar, dan salah saat kuis dan drag &amp; drop.") + sw("music", !!GLX.ui.SND.P.music, "Musik Latihan", "Musik latar pelan selama kuis dan simulasi.") : ""}
-          ${sw("autoplay", P.autoplay, "Putar video otomatis", "Video tanpa suara di Beranda dan halaman panduan diputar saat terlihat. Kalau dimatikan, video diam sampai kamu menekan tombol suaranya.")}
-          ${sw("transcript", P.transcript, "Buka versi teks video", "Versi teks video tutorial di halaman Petunjuk langsung terbuka tanpa perlu diklik.")}`)}
+          ${sw("autoplay", P.autoplay, "Putar video otomatis", "Video tanpa suara di Beranda dan halaman panduan diputar saat terlihat. Kalau dimatikan, video diam sampai kamu menekan tombol putar.")}
+          ${sw("transcript", P.transcript, "Buka versi teks video", "Versi teks langsung terbuka di bawah setiap video, kecuali di Beranda. Semua video tidak punya narasi, jadi versi teks menggantikan subtitle.")}`)}
         ${sec("progres", "Progres belajar", 5, "Ringkasan dari data yang tersimpan di browser ini.", `
           <dl class="gst-dl">
             ${row("Pelajaran selesai", `${S.L}/${S.T}`, `${pct}%`)}

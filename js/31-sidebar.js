@@ -87,7 +87,7 @@
   addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "\\" && DESK.matches) { e.preventDefault(); setMin(!body.classList.contains("sbn-min")) } });
 
   /* ---------- grup lipat (mode lebar) / menu melayang (mode rel) ---------- */
-  const buka = JSON.parse(st.get("gl-sb-grup") || "{}");
+  let buka = {}; try { buka = Object(JSON.parse(st.get("gl-sb-grup") || "{}")) } catch (_) {}   /* data rusak: anggap belum ada pilihan */
   const setGrup = (g, o, simpan = true) => {
     const el = side.querySelector(`[data-g="${g}"]`); el.classList.toggle("open", o); el.querySelector(".sbn-gh").setAttribute("aria-expanded", o);
     if (simpan) { buka[g] = o; st.set("gl-sb-grup", JSON.stringify(buka)) }

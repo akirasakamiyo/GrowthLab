@@ -636,8 +636,13 @@
 :where(html[data-theme=dark]) .promo{background:#2b3170;box-shadow:0 34px 60px -34px rgba(0,0,0,.55)}
 :where(html[data-theme=dark]) .promo-snd:focus-visible{outline:3px solid #ffd23f}
 :where(html.gl-hc[data-theme=light]) .promo-snd:focus-visible{outline:3px solid #ffd23f}
-:where(html[data-theme=dark]) .tut-tr{background:#1a1f47;color:#eef0ff;border:2px solid rgba(233,235,255,.6)}
-:where(html.gl-hc[data-theme=light]) .tut-tr{border:2px solid #0a1a6b}
+:where(html[data-theme=dark]) .vteks{background:#1a1f47;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .vteks{color:#fff}
+:where(html[data-theme=dark]) .vteks>p{color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .vteks>p{color:#fff}
+:where(html[data-theme=dark]) .vteks li>button{background:#141838;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .vteks li>button{color:#fff}
+:where(html[data-theme=dark]) .vteks li>button:hover{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
 :where(html[data-theme=dark]) .ab{color:#eef0ff}
 :where(html.gl-hc[data-theme=dark]) .ab{color:#fff}
 :where(html[data-theme=dark]) .ab::before{color:#eef0ff}
