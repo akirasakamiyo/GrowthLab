@@ -61,6 +61,13 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
     const pw = await p.evaluate(() => { const d = document.getElementById("st-pwa-d"); return d && d.textContent });
     ok(pw && /tanpa internet/.test(pw), "Pengaturan: baris Pasang sebagai aplikasi: " + (pw || "").slice(0, 70));
     ok(!(await p.evaluate(() => document.body.textContent.includes("SCORM"))), "tidak ada sisa teks SCORM di Pengaturan");
+    const of1 = await p.evaluate(() => document.getElementById("st-off").textContent); ok(/^Siap\. Semua \d+ file/.test(of1), "Pengaturan: status siap offline: " + of1.slice(0, 60));
+    /* pembaruan: versi baru menunggu, pengguna diberi tahu, cache lama utuh sampai pengguna memuat ulang */
+    const swF = path.join(OUT, "sw.js"), v0 = ck[0].split(":").pop(); fs.writeFileSync(swF, sw.replaceAll(v0, "aaaaaa1"));
+    await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await p.locator('[data-kb="versi"]').waitFor({ timeout: 40000 });
+    ok(await p.evaluate(k => caches.has(k), ck[0]), "pembaruan: cache versi yang sedang dipakai tidak dihapus"); ok(await p.evaluate(() => location.hash === "#/pengaturan"), "pembaruan: halaman tidak dimuat ulang sendiri");
+    await p.evaluate(() => { window.__lama = 1; localStorage.setItem("mer-done", '["0-0"]') }); await p.locator('[data-kb="versi"] .kb-a').click(); await p.waitForFunction(() => !window.__lama && document.querySelector(".nav"), null, { timeout: 15000 }); await sl(1500);
+    const k2 = await p.evaluate(() => caches.keys()); ok(k2.includes("gl:/:aaaaaa1") && !k2.includes(ck[0]), "pembaruan: pindah ke versi baru: " + k2.join(",")); ok(await p.evaluate(() => localStorage.getItem("mer-done")) === '["0-0"]', "pembaruan: progres tetap ada");
     /* tanpa internet: server dimatikan, lalu halaman dimuat ulang penuh (bukan sekadar ganti hash).
        ctx.setOffline tidak dipakai karena di WebKit Playwright ikut memblokir jawaban service worker. */
     srv.kill(); await sl(500);
@@ -72,7 +79,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
       await p.evaluate(r => location.hash = r, r); await sl(1100);
       ok(await p.evaluate(s => !!document.querySelector(s) && document.body.innerText.length > 200, sel), "offline: " + r + " tampil");
     }
-    const img = await p.evaluate(async () => { const k = (await caches.keys())[0], c = await caches.open(k), inC = !!(await c.match("assets/lukisan/bab1.jpg")); try { const im = new Image(); im.src = "assets/lukisan/bab2.jpg"; const imOk = await new Promise(r => { im.onload = () => r(im.naturalWidth > 0); im.onerror = () => r(false) }); const r = await fetch("assets/lukisan/bab1.jpg").catch(e => "x"); return (imOk && r.ok) || ("img " + imOk + " fetch " + (r.ok ?? r) + " inCache " + inC) } catch (e) { return "err " + e.message + " inCache " + inC } });
+    const img = await p.evaluate(async () => { const k = (await caches.keys()).find(x => x.startsWith("gl:/:")), c = await caches.open(k), inC = !!(await c.match("assets/lukisan/bab1.jpg")); try { const im = new Image(); im.src = "assets/lukisan/bab2.jpg"; const imOk = await new Promise(r => { im.onload = () => r(im.naturalWidth > 0); im.onerror = () => r(false) }); const r = await fetch("assets/lukisan/bab1.jpg").catch(e => "x"); return (imOk && r.ok) || ("img " + imOk + " fetch " + (r.ok ?? r) + " inCache " + inC) } catch (e) { return "err " + e.message + " inCache " + inC } });
     ok(img === true, "offline: gambar (lukisan bab) dari cache" + (img === true ? "" : ": " + img));
     const vid = await p.evaluate(async () => { try { return (await fetch("assets/video/faq.mp4")).ok } catch (e) { return false } });
     ok(vid === false, "offline: video tidak disimpan (butuh internet)");

@@ -1,5 +1,6 @@
 /* ==================================================================
-   GAMIFIKASI · Fase 4: cadangan progres (ekspor/impor JSON) & sertifikat
+   GAMIFIKASI · Fase 4: sertifikat, dan tombol cadangan progres di panel
+   - Isi cadangan, pemeriksaan, dan pemulihannya ada di js/52-cadangan.js (GLDATA) sejak 2026-12-24.
    - Bagian ini SELALU tampil di panel (juga saat mode gamifikasi nonaktif),
      karena cadangan progres berguna untuk semua pengguna.
    - Semua lewat GLG.storage, jadi tetap jalan bila penyimpanan diganti ke backend.
@@ -7,10 +8,6 @@
 (() => {
   const G = window.GLG, C = G.CFG;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  /* semua key progres GrowthLab yang ikut dicadangkan */
-  const KEYS = ["mer-done", "gl-latihan", "gl-ui", "gl-badge", "gl-ord", "gl-gami", "gl-log"];
-  const FORMAT = "growthlab-progres";
-
   /* ---------- unduh file tanpa server (Blob + <a download>) ---------- */
   function download(name, blob) {
     const a = document.createElement("a"), u = URL.createObjectURL(blob);
@@ -18,27 +15,6 @@
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
   const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` };
-
-  /* ---------- ekspor / impor ---------- */
-  G.exportData = () => {
-    const data = {};
-    KEYS.forEach(k => { const v = G.storage.get(k); if (v != null) data[k] = v });
-    return { format: FORMAT, version: 1, exported: new Date().toISOString(), schemaVersion: C.schemaVersion, data };
-  };
-  G.exportFile = () => download(`growthlab-progres-${stamp()}.json`, new Blob([JSON.stringify(G.exportData(), null, 2)], { type: "application/json" }));
-  /* validasi ketat: hanya key yang dikenal, tipe yang wajar; data gl-gami dimigrasikan saat dimuat ulang */
-  G.parseImport = txt => {
-    let o; try { o = JSON.parse(txt) } catch (e) { throw new Error("File bukan JSON yang valid.") }
-    if (!o || o.format !== FORMAT || typeof o.data !== "object") throw new Error("File ini bukan cadangan progres GrowthLab.");
-    const d = {};
-    for (const k of KEYS) if (k in o.data) d[k] = o.data[k];
-    if (d["mer-done"] && !Array.isArray(d["mer-done"])) throw new Error("Data pelajaran rusak.");
-    if (d["gl-gami"] && !Array.isArray(d["gl-gami"].ledger)) throw new Error("Data gamifikasi rusak.");
-    if (d["gl-latihan"] && typeof d["gl-latihan"] !== "object") throw new Error("Data latihan rusak.");
-    if (!Object.keys(d).length) throw new Error("File cadangan kosong.");
-    return d;
-  };
-  G.importData = d => { KEYS.forEach(k => { if (k in d) G.storage.set(k, d[k]) }); };
 
   /* ---------- sertifikat (PNG dari canvas, tanpa pustaka) ---------- */
   const allDone = () => { const s = new Set(G.storage.get("mer-done") || []); return GLD.COURSE.chapters.every((ch, i) => ch.l.every((_, j) => s.has(i + "-" + j))) };
@@ -145,30 +121,16 @@
     </section>
     <section class="gx-sec gx-keep" aria-labelledby="gx-bk"><span class="mono" id="gx-bk">Cadangan progres</span>
       <p>Progres tersimpan di browser ini saja. Unduh cadangan sebelum ganti perangkat atau menghapus data browser, lalu pulihkan di perangkat baru.</p>
-      <div class="gx-row"><button type="button" class="btn" data-gxb="export">Unduh cadangan (.json)</button>
-        <label class="btn gx-file">Pulihkan dari file<input type="file" accept="application/json,.json" data-gxb="import"></label></div>
-      <p class="gx-msg" role="status" aria-live="polite"></p></section>`;
+      <div class="gx-row"><button type="button" class="btn" data-cd="unduh">Unduh cadangan (.json)</button><button type="button" class="btn" data-cd="pilih">Pulihkan dari file</button></div></section>`;
   });
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-gxb]"); if (!b || b.tagName === "INPUT") return;
-    if (b.dataset.gxb === "export") { if (G.log) G.log("export", {}); G.exportFile(); msg(b, "Cadangan diunduh.") }
     if (b.dataset.gxb === "cert") {
       const nm = (document.querySelector("#gx-nm") || {}).value || "";
       try { const u = G.storage.get("gl-ui") || {}; u.nama = nm.trim(); G.storage.set("gl-ui", u) } catch (_) {}
       if (G.log) G.log("sertifikat", {});
-      G.certFile(nm.trim()); msg(b, "Sertifikat diunduh.");
+      G.certFile(nm.trim()); toast("Sertifikat diunduh.");
     }
   });
-  document.addEventListener("change", e => {
-    const inp = e.target.closest('input[data-gxb="import"]'); if (!inp || !inp.files[0]) return;
-    const f = inp.files[0]; inp.value = "";
-    if (f.size > 5e6) return msg(inp, "File terlalu besar.");
-    f.text().then(t => {
-      let d; try { d = G.parseImport(t) } catch (err) { return msg(inp, err.message) }
-      if (!confirm("Progres di browser ini akan diganti dengan isi file cadangan. Lanjutkan?")) return;
-      G.importData(d); msg(inp, "Progres dipulihkan. Memuat ulang…"); setTimeout(() => location.reload(), 600);
-    });
-  });
-  function msg(el, t) { const m = el.closest(".gx-sec").querySelector(".gx-msg"); if (m) m.textContent = t }
 })();

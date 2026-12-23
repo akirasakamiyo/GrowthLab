@@ -40,7 +40,7 @@
   /* [kunci, label, alamat, warna] */
   const UTAMA = [["home", "Beranda", "#/", "#ff7a3d"], ["tujuan", "Tujuan", "#/tujuan", "#e0459b"], ["peta", "Peta konsep", "#/peta", "#7c5cff"], ["course", "Materi", "#/course", "#2b55ff"], ["latihan", "Latihan", "#/latihan", "#14b8a6"], ["progres", "Progres", "#/progres", "#f5a524"]];
   const GRUP = [
-    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["katalog", "Katalog", "#/e-learning", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
+    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Bantuan", "", "#ff5a3c"], ["katalog", "Katalog", "#/e-learning", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
     /* 2026-11-17: identitas pengembang dipindah ke grup Panduan (masukan dosen: panduan memuat identitas pengembang) */
     /* 2026-12-16: grup Lainnya dihapus; Pengaturan jadi ikon langsung (lihat AKHIR) */
   ];

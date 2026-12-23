@@ -27,7 +27,7 @@ window.GLSET = (() => {
     vol: `<svg ${SV}><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M15.6 9c.9.8 1.3 1.8 1.3 3s-.4 2.2-1.3 3M18 6.8c1.5 1.4 2.3 3.2 2.3 5.2s-.8 3.8-2.3 5.2"/></svg>`,
     mute: `<svg ${SV}><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M16 9.6l4.6 4.8M20.6 9.6L16 14.4"/></svg>`
   };
-  const SECS = [["profil", "Profil"], ["tampilan", "Tampilan"], ["akses", "Aksesibilitas"], ["warna", "Aksesibilitas Warna"], ["media", "Audio & video"], ["progres", "Progres belajar"], ["tentang", "Tentang GrowthLab"]];
+  const SECS = [["profil", "Profil"], ["tampilan", "Tampilan"], ["akses", "Aksesibilitas"], ["warna", "Aksesibilitas Warna"], ["media", "Audio & video"], ["progres", "Progres belajar"], ["cadangan", "Data dan cadangan"], ["tentang", "Tentang GrowthLab"]];
 
   const sw = (k, on, label, desc, id = "st-" + k) => `<div class="gst-row"><div class="gst-l"><b id="${id}-l">${label}</b><p id="${id}-d">${desc}</p></div>
     <button type="button" class="gst-sw" role="switch" aria-checked="${on}" aria-labelledby="${id}-l" aria-describedby="${id}-d" data-p="${k}"><i aria-hidden="true"></i></button></div>`;
@@ -104,10 +104,11 @@ window.GLSET = (() => {
             ${S.I ? row("XP", nf(S.I.xp), `Level ${S.I.level}, ${esc(S.I.tier)}`) : ""}
             ${S.badgesN ? row("Lencana", `${S.badges}/${S.badgesN}`) : ""}
           </dl>
-          <p class="gst-store ${S.store ? "ok" : "warn"}"><i aria-hidden="true"></i>${S.store ? "Tersimpan otomatis di browser ini. Data hilang kalau data situs browser dihapus, jadi unduh cadangan di panel Perjalanan karier sebelum ganti perangkat." : "Browser memblokir penyimpanan (mis. mode privat). Progres hanya bertahan selama tab ini terbuka."}</p>
+          <p class="gst-store ${S.store ? "ok" : "warn"}"><i aria-hidden="true"></i>${S.store ? "Tersimpan otomatis di browser ini. Unduh cadangan sebelum ganti perangkat atau membersihkan data browser." : "Browser memblokir penyimpanan (mis. mode privat). Progres hanya bertahan selama tab ini terbuka."}</p>
           <div class="gst-row gst-danger"><div class="gst-l"><b>Reset progres belajar</b><p>Menghapus progres pelajaran, hasil latihan, XP, level, lencana, dan streak. Nama dan pengaturan tidak ikut terhapus.</p></div>
             <button type="button" class="btn gst-btn-d" id="st-reset">Reset progres</button></div>`)}
-        ${sec("tentang", "Tentang GrowthLab", 6, "", `
+        ${sec("cadangan", "Data dan cadangan", 6, "Simpan salinan progresmu, pindahkan ke perangkat lain, atau hapus datamu.", GLDATA.html())}
+        ${sec("tentang", "Tentang GrowthLab", 7, "", `
           <div class="gst-about"><span class="logo" aria-hidden="true">${($(".nav .logo") || {}).innerHTML || ""}</span><div><b>GrowthLab</b><p>Self Development for Job Seeker. Media belajar soft skill untuk pencari kerja: 15 pelajaran, kuis, drag &amp; drop, dan simulasi wawancara.</p></div></div>
           <dl class="gst-dl gst-dl2">
             ${row("Platform", "Situs web statis (PWA)", "Berjalan di browser, bisa dipasang sebagai aplikasi dan dipakai tanpa internet")}
@@ -115,6 +116,7 @@ window.GLSET = (() => {
           </dl>
           <div class="gst-row"><div class="gst-l"><b>Panduan interaktif</b><p>Tur singkat yang menunjukkan fungsi tiap bagian GrowthLab langkah demi langkah. Progres belajarmu tidak berubah.</p></div>
             <button type="button" class="btn" data-tur>Buka panduan</button></div>
+          <div class="gst-row"><div class="gst-l"><b>Dipakai tanpa internet</b><p id="st-off" aria-live="polite">Memeriksa…</p></div></div>
           <div class="gst-row" id="st-pwa"><div class="gst-l"><b>Pasang sebagai aplikasi</b><p id="st-pwa-d"></p></div>
             <button type="button" class="btn" id="st-pwa-b" hidden>Pasang</button></div>
           <p class="gst-more"><a href="#/tentang">Lihat identitas pengembang lengkap</a></p>`)}
@@ -125,15 +127,16 @@ window.GLSET = (() => {
       <div id="st-m-d"><p>Data berikut akan dihapus dari browser ini dan <b>tidak bisa dikembalikan</b>:</p>
         <ul><li>Pelajaran yang sudah selesai (${S.L} pelajaran) dan jawaban di kotak "Coba sendiri"</li><li>Hasil kuis, drag &amp; drop, simulasi, dan uji pemahaman, termasuk Nilai akhir</li><li>XP, level, lencana, streak, dan misi mingguan</li></ul>
         <p class="gst-keep">Tetap disimpan: nama, semua pengaturan, dan catatan aktivitas belajar.</p></div>
-      <div class="gst-act"><button type="button" class="btn" id="st-m-x">Batal</button><button type="button" class="btn gst-btn-d" id="st-m-ok">Ya, reset progres</button></div>
+      <div class="gst-act"><button type="button" class="btn" id="st-m-x">Batal</button><button type="button" class="btn" data-cd="unduh">Unduh cadangan dulu</button><button type="button" class="btn gst-btn-d" id="st-m-ok">Ya, reset progres</button></div>
     </div></div>`;
   }
 
   /* kunci progres belajar; gl-ui juga berisi jawaban "Coba sendiri", jadi hanya namanya yang disisakan */
-  const PROGRESS_KEYS = ["mer-done", "gl-badge", "gl-latihan", "gl-uji", "gl-gami"];
+  const PROGRESS_KEYS = [...GLDATA.BELAJAR, "gl-pulih", "gl-rusak"];
   function resetProgress() {
     const nm = nameNow();
     try {
+      GLDATA.bekukan();
       PROGRESS_KEYS.forEach(k => localStorage.removeItem(k));
       localStorage.setItem("gl-ui", JSON.stringify(nm ? { nama: nm } : {}));
       sessionStorage.setItem("gl-flash", "Progres belajar sudah direset. Nama dan pengaturanmu tetap.");
@@ -216,7 +219,15 @@ window.GLSET = (() => {
         : W.safari ? "Di Safari Mac: pilih menu File, lalu Tambahkan ke Dock." + off
         : "Buka menu browser, lalu pilih Pasang aplikasi atau Tambahkan ke layar utama." + off;
     }
-    if (window.GLPWA) GLPWA.onchange = () => { if (root.isConnected) pwaPaint() };
+    const offD = $("#st-off", root);
+    async function offPaint() {
+      if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) { offD.textContent = "Browser ini tidak menyimpan situs untuk dipakai offline."; return }
+      const s = window.GLPWA ? await GLPWA.siap() : null;
+      offD.textContent = !s ? "Belum siap. File untuk offline sedang disiapkan atau browser memblokirnya. Biarkan halaman terbuka sebentar, lalu cek lagi."
+        : s.n < s.total ? `Hampir siap: ${s.n} dari ${s.total} file tersimpan. Sebagian gambar mungkin tidak tampil saat offline.` : `Siap. Semua ${s.total} file situs tersimpan di browser ini, jadi pelajaran dan latihan bisa dibuka tanpa internet. Video tetap butuh internet.`;
+    }
+    offPaint();
+    if (window.GLPWA) GLPWA.onchange = () => { if (offD.isConnected) { pwaPaint(); offPaint() } };
     pwaB.onclick = async () => { if (await GLPWA.install()) say("GrowthLab sedang dipasang sebagai aplikasi."); pwaPaint() };
     pwaPaint();
 

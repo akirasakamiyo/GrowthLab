@@ -16,8 +16,10 @@ Butuh Node.js. Untuk tes browser, pasang Playwright sekali: `npm i playwright@1.
 | `node tests/t-gerak.js chrome 1280 800` | Sistem gerak: lama transisi, isi masuk, tiga mode gerakan, `prefers-reduced-motion`, gulir, frame lambat |
 | `node tests/t-belajar.js chrome 1280 800` | Alur Tujuan sampai Progres: pemetaan tujuan ke soal, lima status capaian dari kuis sungguhan, ulasan setelah kuis, data rusak dan data lama, tata letak |
 | `node tests/t-media.js chrome 1280 800` | Aksesibilitas multimedia: versi teks dan kontrol setiap video, video gagal dimuat lalu pulih, alternatif teks gambar, dan nama tombol di 31 halaman |
+| `node tests/t-data.js chrome 1280 800` | Data dan cadangan: unduh dan pulihkan file sungguhan, 14 jenis file yang harus ditolak, format lama, gagal tulis lalu rollback, batalkan pemulihan, data rusak, penyimpanan ditolak, reset, hapus semua |
+| `node tests/t-layanan.js chrome 1280 800` | Pusat bantuan (semua tautan), pencarian, halaman gagal digambar, skrip gagal diunduh, dan kabar offline |
 | `node tests/t-touch.js` | Gestur sentuh drag-and-drop |
-| `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
+| `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, pembaruan versi yang menunggu persetujuan pengguna, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
 
 Tes lain (t-latihan, t-qa, t-sim, t-touch, t-smoke) mengisi semua pelajaran sebagai selesai lebih dulu supaya latihan terbuka; hanya t-kunci yang menguji keadaan terkunci.
 

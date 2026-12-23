@@ -195,7 +195,7 @@ window.GLTUR = (() => {
 
   const maju = () => { if (fase !== "jalan" || sibuk) return; ke >= L.length - 1 ? tamat() : langkah(ke + 1) };
   const mundur = () => { if (fase === "jalan" && !sibuk && ke > 0) langkah(ke - 1) };
-  function lewati() { simpan("lewati", (L[ke] || {}).id); tutup(); kabari("Panduan ditutup. Buka lagi lewat Pengaturan atau halaman Petunjuk.") }
+  function lewati() { simpan("lewati", (L[ke] || {}).id); tutup(); kabari("Panduan ditutup. Buka lagi lewat Pengaturan atau Pusat bantuan.") }
 
   /* ---------- kerangka ---------- */
   function bangun() {
@@ -299,7 +299,7 @@ window.GLTUR = (() => {
     const i = langkahDi(hash());
     if (i >= 0) { langkah(i); return }
     /* halaman di luar panduan: jeda, langkah terakhir tetap tersimpan */
-    tutup(); kabari("Panduan dijeda. Lanjutkan lewat Pengaturan atau halaman Petunjuk.");
+    tutup(); kabari("Panduan dijeda. Lanjutkan lewat Pengaturan atau Pusat bantuan.");
   }
 
   /* ---------- pembukaan otomatis ---------- */
