@@ -36,8 +36,10 @@ window.GLCAP = (() => {
     return o;
   }
   let mem = null;   /* dipakai bila browser memblokir penyimpanan */
-  const load = () => { try { return bersih(JSON.parse(localStorage.getItem(KEY) || "null") || mem) } catch (e) { return bersih(mem) } };
-  const save = d => { mem = d; try { localStorage.setItem(KEY, JSON.stringify(d)); return true } catch (e) { return false } };
+  const load = () => { try { return bersih(mem || JSON.parse(localStorage.getItem(KEY) || "null")) } catch (e) { return bersih(mem) } };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); mem = null; return true } catch (e) { mem = d; return false } };
+  const hapusKuis = () => { const d = load(); d.q = {}; save(d) };   /* ikut tombol "Hapus semua hasil latihan" */
+  const catat = k => { if (!kunci(k)) return; const d = load(); if (d.akhir === k && d.buka[k]) return; d.buka[k] = d.buka[k] || Date.now(); d.akhir = k; save(d) };   /* dipanggil renderLesson() */
 
   const selesai = () => { try { const a = JSON.parse(localStorage.getItem("mer-done") || "[]"); return new Set(Array.isArray(a) ? a : []) } catch (e) { return new Set() } };
   const soal = (i, j) => GLD.QUIZ.filter(q => q.b === i && q.l === j).length;
@@ -51,7 +53,7 @@ window.GLCAP = (() => {
     return GLD.COURSE.chapters.flatMap((ch, i) => ch.l.map((l, j) => {
       const k = i + "-" + j, n = soal(i, j), pn = penuh(i), q = pn ? { b: n, n, t: pn.t } : d.q[k] || null, pct = q ? q.b / q.n * 100 : null;
       const s = q ? pct >= P ? 4 : 3 : sd.has(k) ? 2 : d.buka[k] ? 1 : 0;
-      return { i, j, k, ch, l, s, q, pct, soal: n, selesai: sd.has(k), uji: isObj(uji) && isObj(uji[k]) && typeof uji[k].label === "string" ? uji[k] : null,
+      return { i, j, k, ch, l, s, q, pct, lama: !q && !!(L.kuis.best.all || L.kuis.best["b" + i]), soal: n, selesai: sd.has(k), uji: isObj(uji) && isObj(uji[k]) && typeof uji[k].label === "string" ? uji[k] : null,
         dnd: GLD.DND.filter(x => punya(x, i, j)).map(x => ({ id: x.id, t: x.t, best: (L.dnd[x.id] || {}).best || null })),
         sim: GLD.SIM.filter(x => punya(x, i, j)).map(x => ({ id: x.id, t: x.t, best: (L.sim[x.id] || {}).best || null })) };
     }));
@@ -66,7 +68,7 @@ window.GLCAP = (() => {
       <ul class="ul-l">${A.map(x => `<li><div><b>${x.l.t}</b><span>${x.n} dari ${x.soal} soal belum tepat</span><p>Tujuannya: kamu mampu ${x.l.abcd.b}.</p></div><a class="btn" href="#/lesson/${x.k}">Baca lagi<span class="gl-siar"> ${x.l.t}</span></a></li>`).join("")}</ul></section>`;
   }
 
-  /* pencatat: hasil kuis per pelajaran dan pelajaran yang dibuka */
+  /* pencatat hasil kuis per pelajaran */
   addEventListener("DOMContentLoaded", () => {
     window.GLG && GLG.on("quiz", ({ m, wrong }) => {
       const d = load(), bab = m === "all" ? null : +m.slice(1), W = {}; wrong.forEach(([b, l]) => W[b + "-" + l] = (W[b + "-" + l] || 0) + 1);
@@ -74,9 +76,6 @@ window.GLCAP = (() => {
         const k = i + "-" + j, n = soal(i, j), b = n - (W[k] || 0), o = d.q[k]; if (n && (!o || b / n >= o.b / o.n)) d.q[k] = { b, n, t: Date.now() } }) });
       save(d);
     });
-    const buka = () => { const m = location.hash.match(/^#\/lesson\/(\d+-\d+)$/); if (!m || !kunci(m[1])) return; const [i, j] = m[1].split("-").map(Number); if (typeof locked === "function" && locked(i, j)) return;
-      const d = load(); if (d.akhir === m[1] && d.buka[m[1]]) return; d.buka[m[1]] = d.buka[m[1]] || Date.now(); d.akhir = m[1]; save(d) };
-    addEventListener("hashchange", buka); buka();
   });
-  return { KEY, STATUS, load, bersih, semua, pel, kelompok, ulasHTML };
+  return { KEY, STATUS, catat, hapusKuis, load, bersih, semua, pel, kelompok, ulasHTML };
 })();

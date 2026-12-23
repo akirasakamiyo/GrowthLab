@@ -5,6 +5,8 @@ const esc=GLX.esc,strip=s=>String(s).replace(/<[^>]+>/g,"");
 let LOCAL=true;const TITLE=document.title;
 let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem("mer-done")||"[]"))}catch(e){}
 const save=()=>{if(!A.sync){try{localStorage.setItem("mer-done",JSON.stringify([...done]))}catch(e){}}push()};
+/* pelajaran ditandai selesai di tab lain: ikuti, supaya penyimpanan berikutnya tidak menghapusnya */
+addEventListener("storage",e=>{if(e.key!=="mer-done"||!e.newValue||A.sync)return;try{const a=JSON.parse(e.newValue);if(Array.isArray(a)){done=new Set(a);document.body.dataset.view==="lesson"?renderLesson(...cur):updateProgress()}}catch(_){}});
 const total=C.chapters.reduce((a,c)=>a+c.l.length,0),pct=()=>done.size/total;
 const nextUp=()=>{for(let i=0;i<C.chapters.length;i++)for(let j=0;j<C.chapters[i].l.length;j++)if(!done.has(i+"-"+j))return[i,j];return[0,0]};
 const p2=n=>String(n).padStart(2,"0");
@@ -87,7 +89,8 @@ function lessonHTML(i,j,L){const ch=C.chapters[i],last=i===C.chapters.length-1&&
 function renderLesson(i,j){
  cur=[i,j];const ch=C.chapters[i],L=ch&&ch.l[j];if(!L){location.hash="#/course";return}setActive(i);
  const art=$("#lart"),k=i+"-"+j;
- if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);$("#mark").onclick=markL;$("#nextl").onclick=nextL;document.title=L.t+" · GrowthLab";window.observe&&window.observe()}
+ if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);$("#mark").onclick=markL;$("#nextl").onclick=nextL;window.observe&&window.observe()}
+ document.title=L.t+" · GrowthLab";GLCAP.catat(k);
  /* 2026-11-14: nomor dan judul dibungkus terpisah supaya di desktop daftar ini bisa tampil sebagai bar ringkas (lihat css/23-sidebar.css) */
  $("#slist").innerHTML=ch.l.map((l,k)=>`<button class="${k===j?"act":""}${locked(i,k)?" lock":""}${done.has(i+"-"+k)?" dn":""}" data-k="${i}-${k}" title="${esc(l.t)}"${k===j?' aria-current="page"':""}><span class="ln">${p2(k+1)}</span> <span class="lt">${esc(l.t)}</span>${done.has(i+"-"+k)?" ✓":locked(i,k)?' <i class="lk" aria-label="terkunci"></i>':""}</button>`).join("");
  $$("#slist button").forEach(b=>b.onclick=()=>location.hash="#/lesson/"+b.dataset.k);
@@ -129,7 +132,7 @@ function gambar(){
  updateProgress();observe();phase();par();navOn(h);setMenu(false);if(document.querySelector('.links a[data-k="course"].cur'))$(".nav").classList.remove("hide");
 }
 function toTop(y=0){scrollTo({top:y,left:0,behavior:"instant"});}
-addEventListener("hashchange",()=>{const k=keyOf();if(k===lastK||RM){lastK=k;route();return}lastK=k;GLTR.go(route)});/* js/32-transisi.js */
+addEventListener("hashchange",()=>{const k=keyOf();if(k===lastK||RM){const p=k!==lastK;lastK=k;route();p&&GLTR.umumkan();return}lastK=k;GLTR.go(route)});/* js/32-transisi.js */
 const setMenu=o=>{$("#links").classList.toggle("open",o);$("#burger").setAttribute("aria-expanded",o);$("#burger").textContent=o?"Tutup":"Menu"};$("#burger").onclick=()=>setMenu(!$("#links").classList.contains("open"));
 $$("[data-close]").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -4% 0px"});
