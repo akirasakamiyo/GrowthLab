@@ -18,7 +18,7 @@ const jarak = (a, b, m) => { const x = lihat(a, m), y = lihat(b, m); return Math
 (async () => {
   const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {});
   const ctx = await b.newContext({ viewport: { width: +W, height: +H } });
-  await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || localStorage.setItem("gl-tur", '{"s":"selesai"}') } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')) } catch (e) {} });
   const p = await ctx.newPage(), err = []; p.setDefaultTimeout(8000);
   p.on("pageerror", e => err.push(e.message)); p.on("console", m => m.type() === "error" && err.push(m.text()));
   const attr = () => p.evaluate(() => document.documentElement.dataset.warna || "default");

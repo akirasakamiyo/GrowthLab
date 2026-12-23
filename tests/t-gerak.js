@@ -8,7 +8,7 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
   const buka = async (o = {}, pref) => {
     const ctx = await b.newContext({ viewport: { width: +W, height: +H }, ...o }), p = await ctx.newPage(); p.setDefaultTimeout(8000); p.err = [];
     p.on("pageerror", e => p.err.push(e.message)); p.on("console", m => m.type() === "error" && p.err.push(m.text()));
-    await ctx.addInitScript(x => { try { localStorage.getItem("gl-tur") || localStorage.setItem("gl-tur", '{"s":"selesai"}'); x && !localStorage.getItem("gl-pref") && localStorage.setItem("gl-pref", x) } catch (e) {} }, pref && JSON.stringify(pref));
+    await ctx.addInitScript(x => { try { localStorage.getItem("gl-tur") || (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')); x && !localStorage.getItem("gl-pref") && localStorage.setItem("gl-pref", x) } catch (e) {} }, pref && JSON.stringify(pref));
     await p.goto(BASE + "#/"); await p.waitForFunction(() => !document.getElementById("zpre")); await p.waitForTimeout(500); return p;
   };
   /* pindah halaman sambil mencatat tiap frame */

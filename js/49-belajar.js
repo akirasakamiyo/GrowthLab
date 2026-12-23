@@ -88,5 +88,5 @@ window.GLBELAJAR = (() => {
     if (location.hash === rute) go(); else { location.hash = rute; setTimeout(go, 520) }
   }
   document.addEventListener("click", e => { if (e.target.closest("[data-nilai]")) ke("#/latihan", "nilai-sec"); const b = e.target.closest("[data-ke]"); if (b) ke("#/pengaturan", b.dataset.ke) });
-  return { tujuan, progres, tahap, kepala, antar, ke };
+  return { TAHAP, tujuan, progres, tahap, kepala, antar, ke };
 })();

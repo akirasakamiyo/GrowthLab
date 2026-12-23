@@ -14,7 +14,7 @@ const BAB = i => [0, 1, 2, 3, 4].map(j => `${i}-${j}`);
   const bt = which === "webkit" ? webkit : chromium;
   const browser = await bt.launch(which === "chrome" ? { channel: "chrome" } : {});
   const ctx = await browser.newContext({ viewport: { width: +W, height: +H }, hasTouch: +W < 600 });
-  await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || localStorage.setItem("gl-tur", '{"s":"selesai"}') } catch (e) {} });   // panduan pengguna baru diuji terpisah di t-tur.js
+  await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')) } catch (e) {} });   // panduan pengguna baru diuji terpisah di t-tur.js
   await ctx.addInitScript(() => { window.GL_NO_GATE = 1 });
   const p = await ctx.newPage(); const errs = [];
   p.on("pageerror", e => errs.push("pageerror " + e.message));

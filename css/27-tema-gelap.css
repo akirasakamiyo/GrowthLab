@@ -1446,6 +1446,9 @@
 :where(html[data-theme=dark]) .t3-n{border-top:1px solid rgba(233,235,255,0.2)}
 :where(html.gl-hc[data-theme=light]) .t3-n{border-top:1px solid rgba(14,26,58,0.36400000000000005)}
 }
+/* css/39-petunjuk.css */
+:where(html[data-theme=dark]) .ptj-b i{background:rgba(233,235,255,0.16)}
+:where(html[data-theme=dark]) .ptj-d .gst-act .btn:not(.p):not(.ptj-mati){border:2px solid rgba(233,235,255,.6)}
 /* css/31-rapi-penuh.css */
 :where(html[data-theme=dark]) [data-v="course"] .chead>.panel>#gx-card{border-left:1px dashed rgba(233,235,255,0.26))}
 :where(html.gl-hc[data-theme=light]) [data-v="course"] .chead>.panel>#gx-card{border-left:1px dashed rgba(14,26,58,0.52))}

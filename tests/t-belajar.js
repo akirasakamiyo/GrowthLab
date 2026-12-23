@@ -8,7 +8,7 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
   const buka = async (isi = {}) => {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, reducedMotion: "reduce" }), p = await c.newPage(); p.setDefaultTimeout(9000);
     p.on("pageerror", e => err.push(e.message)); p.on("console", m => m.type() === "error" && err.push(m.text()));
-    await c.addInitScript(x => { if (sessionStorage.getItem("uji")) return; sessionStorage.setItem("uji", "1"); localStorage.setItem("gl-tur", '{"s":"selesai"}'); for (const k in x) localStorage.setItem(k, typeof x[k] === "string" ? x[k] : JSON.stringify(x[k])) }, isi);
+    await c.addInitScript(x => { if (sessionStorage.getItem("uji")) return; sessionStorage.setItem("uji", "1"); (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')); for (const k in x) localStorage.setItem(k, typeof x[k] === "string" ? x[k] : JSON.stringify(x[k])) }, isi);
     await p.goto(BASE + "#/"); await p.waitForFunction(() => window.GLCAP && !document.getElementById("zpre")); return p;
   };
   const ke = async (p, r) => { await p.evaluate(r => location.hash = r, r); await p.waitForTimeout(500) };

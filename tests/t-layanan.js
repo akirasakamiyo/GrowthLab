@@ -5,7 +5,7 @@ const A = process.argv.slice(2), which = A[0] || "chrome", W = +(A[1] || 1280), 
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GAGAL", m) } };
 (async () => {
   const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {}), errs = [];
-  const buka = async (h, siapkan) => { const c = await b.newContext({ viewport: { width: W, height: H } }); await c.addInitScript(() => { localStorage.setItem("gl-tur", '{"s":"selesai"}'); localStorage.getItem("mer-done") || localStorage.setItem("mer-done", '["0-0","0-1"]') });
+  const buka = async (h, siapkan) => { const c = await b.newContext({ viewport: { width: W, height: H } }); await c.addInitScript(() => { (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')); localStorage.getItem("mer-done") || localStorage.setItem("mer-done", '["0-0","0-1"]') });
     const p = await c.newPage(); p.setDefaultTimeout(8000); p.setDefaultNavigationTimeout(30000); if (siapkan) await siapkan(p, c); else p.on("pageerror", e => errs.push(e.message)); await p.goto(BASE + h); await p.waitForFunction(() => !document.getElementById("zpre"), null, { timeout: 15000 }); await p.waitForTimeout(500); return p };
   const ke = async (p, h) => { await p.evaluate(h => location.hash = h, h); await p.waitForTimeout(700) };
   await Promise.all([

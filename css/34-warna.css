@@ -82,3 +82,12 @@ html[data-theme=dark] .t3-e.on path{stroke:#8ea6ff}html[data-theme=dark] .t3-e.o
 html[data-theme=dark] .t3-mk.on path{fill:#8ea6ff}html[data-theme=dark] .t3-mk.kuat path{fill:#ff8f73}html[data-theme=dark] .t3-mk.imbang path{fill:#4fd6ab}
 html[data-theme=dark] .t3-e text{fill:#eef0ff;stroke:#131636}html[data-theme=dark] .t3-lg li::before{background:#8ea6ff}html[data-theme=dark] .t3-lg .kuat::before{background:#ff8f73}html[data-theme=dark] .t3-lg .imbang::before{background:#4fd6ab}
 html[data-theme=dark] .t3-t.off rect{fill:#dfe4fb}
+
+/* ---------- kertas petunjuk (.gph) ---------- */
+/* kertasnya tetap kuning di tema gelap, jadi tulisannya tetap gelap; panah dan garis putus-putus digambar di atas halaman, jadi keduanya kuning */
+html[data-theme=dark] :is(.gph,.gph-pill) :is(b,em,.gph-x,.gph-skip,.gph-pre){color:#16124a}
+html[data-theme=dark] .gph-x{background:none}
+html[data-theme=dark] .gph-arr{background:#16124a;color:#ffd23f}
+html[data-theme=dark] .gph-tape{background:rgba(255,250,235,.75)}
+html[data-theme=dark] .gph-arrow,body[data-view=home] .gph-arrow{stroke:#ffd23f}
+html[data-theme=dark] .gph-tgt,body[data-view=home] .gph-tgt{outline-color:#ffd23f;animation:none}

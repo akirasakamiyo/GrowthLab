@@ -5,7 +5,7 @@ const [, , B = "chrome", W = "1440", H = "900"] = process.argv; let ok = 0, gaga
   const b = await (B === "chrome" ? pw.chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] }) : pw.webkit.launch()), hp = +W < 700;
   async function buka(key, o = {}) {
     const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: hp, reducedMotion: o.reduce ? "reduce" : "no-preference", serviceWorkers: "block" });
-    await c.addInitScript(o => { const d = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) d.push(i + "-" + j); if (!localStorage.getItem("mer-done")) localStorage.setItem("mer-done", JSON.stringify(d)); localStorage.setItem("gl-tur", '{"s":"selesai"}');
+    await c.addInitScript(o => { const d = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) d.push(i + "-" + j); if (!localStorage.getItem("mer-done")) localStorage.setItem("mer-done", JSON.stringify(d)); (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}'));
       if (o.tanpaGL) { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } } }, { tanpaGL: !!o.tanpaGL });
     const p = await c.newPage(), err = [], req = []; p.on("pageerror", e => err.push(e.message)); p.on("console", m => m.type() === "error" && err.push(m.text())); p.on("request", r => /three-gl|js\/3d/.test(r.url()) && req.push(r.url()));
     if (o.rute) await o.rute(p); await p.goto(BASE + "#/lesson/" + key); await p.waitForFunction(() => !document.getElementById("zpre")); await p.waitForSelector("#lart h1,#lart h2", { state: "attached" });

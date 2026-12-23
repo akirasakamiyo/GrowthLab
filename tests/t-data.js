@@ -4,7 +4,7 @@ const { chromium, webkit } = require("playwright"), fs = require("fs");
 const BASE = process.env.BASE || "http://localhost:8000/index.html";
 const A = process.argv.slice(2), which = A[0] || "chrome", W = +(A[1] || 1280), H = +(A[2] || 800);
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GAGAL", m) } };
-const ISI = { "gl-tur": '{"s":"selesai"}', "mer-done": '["0-0","0-1","0-2"]', "gl-ord": '"2"', "gl-uji": '{"0-0":{"pct":80,"label":"Baik","ts":1}}', "gl-ui": '{"nama":"Uji Coba","catatan":{"0-0":"catatan saya"}}', "gl-pref": '{"theme":"dark"}', "gl-capai": '{"v":1,"q":{"0-0":{"b":2,"n":2,"t":5}},"buka":{},"akhir":"0-1"}' };
+const ISI = { "gl-tur": '{"s":"selesai"}', "gl-petunjuk": '{"mati":true}', "mer-done": '["0-0","0-1","0-2"]', "gl-ord": '"2"', "gl-uji": '{"0-0":{"pct":80,"label":"Baik","ts":1}}', "gl-ui": '{"nama":"Uji Coba","catatan":{"0-0":"catatan saya"}}', "gl-pref": '{"theme":"dark"}', "gl-capai": '{"v":1,"q":{"0-0":{"b":2,"n":2,"t":5}},"buka":{},"akhir":"0-1"}' };
 (async () => {
   const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {}), errs = [];
   /* satu halaman baru dengan isi localStorage tertentu (ditulis sekali saja) */
@@ -27,7 +27,7 @@ const ISI = { "gl-tur": '{"s":"selesai"}', "mer-done": '["0-0","0-1","0-2"]', "g
       const [d] = await Promise.all([p.waitForEvent("download"), p.locator('#cd-isi [data-cd="unduh"]').click()]), txt = fs.readFileSync(await d.path(), "utf8"), o = JSON.parse(txt);
       ok(/^growthlab-progres-\d{4}-\d\d-\d\d\.json$/.test(d.suggestedFilename()), "nama file"); ok(o.version === 2 && o.format === "growthlab-progres" && o.data["gl-uji"] && o.data["gl-capai"] && !o.data["gl-pref"], "isi file versi 2");
       ok(/Terakhir diunduh/.test(await p.locator("#cd-isi").textContent()), "tanggal cadangan tercatat");
-      const q = await buka({ "gl-tur": '{"s":"selesai"}', "mer-done": '["0-0"]', "gl-ord": '"2"', "gl-pref": '{"theme":"light"}' });
+      const q = await buka({ "gl-tur": '{"s":"selesai"}', "gl-petunjuk": '{"mati":true}', "mer-done": '["0-0"]', "gl-ord": '"2"', "gl-pref": '{"theme":"light"}' });
       await pilih(q, txt); const t = await dlg(q).textContent(); ok(/Pelajaran selesai\s*1\s*3/.test(t), "pratinjau membandingkan jumlah: " + t.slice(0, 200));
       await dlg(q).getByText("Batal", { exact: true }).click(); ok((await ls(q, "mer-done")) === '["0-0"]', "batal tidak mengubah data");
       await pilih(q, txt); await muatUlang(q, () => dlg(q).getByText("Ganti progres").click());
@@ -39,7 +39,7 @@ const ISI = { "gl-tur": '{"s":"selesai"}', "mer-done": '["0-0","0-1","0-2"]', "g
     },
     /* 1b. data hasil pemakaian sungguhan harus lolos pemeriksaan sendiri: XP terpakai untuk petunjuk, simulasi, dan drag & drop */
     async () => {
-      const semua = JSON.stringify([0, 1, 2].flatMap(i => [0, 1, 2, 3, 4].map(j => i + "-" + j))), c = await b.newContext({ viewport: { width: W, height: H } }); await c.addInitScript(m => { localStorage.setItem("gl-tur", '{"s":"selesai"}'); localStorage.getItem("mer-done") || localStorage.setItem("mer-done", m) }, semua);
+      const semua = JSON.stringify([0, 1, 2].flatMap(i => [0, 1, 2, 3, 4].map(j => i + "-" + j))), c = await b.newContext({ viewport: { width: W, height: H } }); await c.addInitScript(m => { (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')); localStorage.getItem("mer-done") || localStorage.setItem("mer-done", m) }, semua);
       const p = await c.newPage(); p.setDefaultTimeout(9000); p.setDefaultNavigationTimeout(30000); p.on("pageerror", e => errs.push(e.message)); await p.goto(BASE + "?debug=1#/latihan/sim"); await siap(p);
       for (const m of ["best", "worst"]) for (const id of ["s1", "s2", "s3"]) { await p.evaluate(([m, id]) => { const e = document.querySelector(`[data-sm="dbg"][data-m="${m}"][data-id="${id}"]`); e && e.click() }, [m, id]); await p.waitForTimeout(250); await p.goto(BASE + `?debug=1&u=${m}${id}#/latihan/sim`); await siap(p) }
       const r = await p.evaluate(() => { const s = GLG.spend(15, "uji-petunjuk", { label: "Petunjuk kuis Bab 1" }), d = GLS.db.load(); GLG.emit("quiz", { m: "b0", score: 80, benar: 8, n: 10, wrong: [] }); const e = GLDATA.ekspor(); let g = ""; try { GLDATA.periksa(JSON.stringify(e)) } catch (x) { g = x.message } return { g, sim: Object.keys(d.sim).length, neg: e.data["gl-gami"].ledger.some(x => x.xp < 0), s: !!s } });

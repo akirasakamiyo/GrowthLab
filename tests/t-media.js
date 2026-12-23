@@ -6,7 +6,7 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
 (async () => {
   const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {}), c = await b.newContext({ viewport: { width: +W, height: +H } }), p = await c.newPage(), err = [];
   p.setDefaultTimeout(9000); p.on("pageerror", e => err.push(e.message));
-  await c.addInitScript(() => { localStorage.setItem("gl-tur", '{"s":"selesai"}'); const a = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) a.push(i + "-" + j); localStorage.setItem("mer-done", JSON.stringify(a)) });
+  await c.addInitScript(() => { (localStorage.setItem("gl-tur", '{"s":"selesai"}'), localStorage.setItem("gl-petunjuk", '{"mati":true}')); const a = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) a.push(i + "-" + j); localStorage.setItem("mer-done", JSON.stringify(a)) });
   await p.goto(BASE + "#/"); await p.waitForFunction(() => window.GLVID && !document.getElementById("zpre"));
   const ke = async r => { await p.evaluate(r => location.hash = r, r); await p.waitForTimeout(450) };
 

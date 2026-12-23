@@ -1,0 +1,20 @@
+/* Petunjuk langkah berikutnya (2026-12-24). Skrip: js/57-petunjuk.js. Dialognya memakai gaya .gst-mbox dan .kb-d, panahnya memakai .gph (css/16-pemandu.css). */
+dialog.ptj-d.kb-d{width:min(620px,calc(100vw - 24px));max-width:none}
+.ptj-d .gst-act{margin-top:24px}
+.ptj-a{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.ptj-a>div{flex:1}.ptj-a .labi{--k:1.4}.ptj-a p{margin:0;line-height:1.6}
+.ptj-k{font-weight:700}
+.ptj-b{display:flex;gap:6px;margin-top:10px}
+.ptj-b i{flex:1;height:8px;border-radius:99px;background:rgba(20,24,94,.16)}
+.ptj-b .on{background:#2b55ff}
+.ptj-l{display:grid;gap:14px;margin:0}
+.ptj-l dt{font-weight:700}.ptj-l dd{margin:2px 0 0;line-height:1.6}
+.ptj-d .gst-act{justify-content:flex-start}.ptj-d .gst-act .btn:not(.p):not(.ptj-mati){border:2px solid #0a1a6b}
+.ptj-d .ptj-mati{margin-left:auto;padding-inline:8px;border-color:transparent;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.ptj-d .gst-act .btn{flex:1 1 100%;justify-content:center}.ptj-d .ptj-mati{margin:0}}
+/* kertas petunjuk di samping kanan tombol: panahnya keluar dari sisi kiri */
+.gph.samping{rotate:1.2deg}
+.gph.samping .gph-arrow{left:-52px;top:26%;bottom:auto}
+.gph{padding-right:42px}
+.gph em{font-size:.9rem}
+.gph-x{width:36px;height:36px;top:2px;right:2px}
