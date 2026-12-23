@@ -20,6 +20,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
   const BASE = `http://localhost:${PORT}/`;
   const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {});
   const ctx = await b.newContext({ viewport: { width: which === "webkit" ? 390 : 1280, height: 800 } });
+  await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || localStorage.setItem("gl-tur", '{"s":"selesai"}') } catch (e) {} });   // panduan pengguna baru diuji terpisah di t-tur.js
   const p = await ctx.newPage(); const errs = [];
   p.on("pageerror", e => errs.push(e.message));
   try {
