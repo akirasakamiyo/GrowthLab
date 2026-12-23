@@ -75,3 +75,10 @@ html[data-theme=dark] .gsw-s.wa{--kt:#ffd98a}html[data-theme=dark] .gsw-s.in{--k
 .gst .gsw-a{justify-content:flex-start;margin-top:16px}
 @media(max-width:560px){.gsw-a .btn{flex:1 1 100%;justify-content:center}}
 .gst-sh h2 small{display:inline;font:500 .95rem/1.2 var(--sans);letter-spacing:0;color:var(--s-mu)}
+
+/* Materi 3D (css/38) pada tema gelap: garis dan tulisan peta 2D perlu lebih terang daripada hasil pemetaan otomatis. */
+html[data-theme=dark] .t3-e path{stroke:rgba(200,208,255,.42)}html[data-theme=dark] .t3-mk path{fill:rgba(200,208,255,.6)}
+html[data-theme=dark] .t3-e.on path{stroke:#8ea6ff}html[data-theme=dark] .t3-e.on.kuat path{stroke:#ff8f73}html[data-theme=dark] .t3-e.on.imbang path{stroke:#4fd6ab}
+html[data-theme=dark] .t3-mk.on path{fill:#8ea6ff}html[data-theme=dark] .t3-mk.kuat path{fill:#ff8f73}html[data-theme=dark] .t3-mk.imbang path{fill:#4fd6ab}
+html[data-theme=dark] .t3-e text{fill:#eef0ff;stroke:#131636}html[data-theme=dark] .t3-lg li::before{background:#8ea6ff}html[data-theme=dark] .t3-lg .kuat::before{background:#ff8f73}html[data-theme=dark] .t3-lg .imbang::before{background:#4fd6ab}
+html[data-theme=dark] .t3-t.off rect{fill:#dfe4fb}
