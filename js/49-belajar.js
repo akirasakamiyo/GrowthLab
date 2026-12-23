@@ -44,6 +44,7 @@ window.GLBELAJAR = (() => {
     if (!A.some(x => x.s)) return ["Mulai pelajaran pertama", "Belum ada pelajaran yang dibuka. Mulai dari yang paling awal, sekitar 3 menit baca.", "#/lesson/0-0", "Buka pelajaran 1"];
     const bab = C.chapters.findIndex((_, i) => A.filter(x => x.i === i).every(x => x.selesai) && A.some(x => x.i === i && x.s === 2));
     if (ulang.length) { const x = ulang[0]; return [`Pelajari lagi: ${esc(x.l.t)}`, `Baru ${x.q.b} dari ${x.q.n} soal kuisnya yang tepat. Tujuannya: kamu mampu ${x.l.abcd.b}.`, "#/lesson/" + x.k, "Baca lagi", `#/latihan/kuis/b${x.i}`, `Ulangi Kuis Bab ${x.i + 1}`] }
+    if (bab >= 0 && A.some(x => x.i === bab && x.lama)) return [`Ulangi Kuis Bab ${bab + 1} sekali`, "Kuisnya pernah kamu kerjakan sebelum hasil per tujuan dicatat, jadi yang tersimpan hanya skor totalnya. Kerjakan sekali lagi supaya tiap tujuan bisa dinilai. Skor terbaikmu tidak hilang.", `#/latihan/kuis/b${bab}`, `Buka Kuis Bab ${bab + 1}`];
     if (bab >= 0) return [`Kerjakan Kuis Bab ${bab + 1}`, `Materi ${esc(C.chapters[bab].t)} sudah selesai, tapi penguasaannya belum dinilai. Kuis ini mengukur tiap tujuan di bab itu.`, `#/latihan/kuis/b${bab}`, `Buka Kuis Bab ${bab + 1}`];
     if (done.size < total) { const [i, j] = nextUp(); return [`Lanjutkan: ${esc(C.chapters[i].l[j].t)}`, `Pelajaran ${j + 1} dari ${C.chapters[i].l.length} di Bab ${i + 1}, ${esc(C.chapters[i].t)}.`, `#/lesson/${i}-${j}`, "Lanjutkan belajar"] }
     if (GLX.hitung(S).akhir == null) return ["Lengkapi latihan untuk nilai akhir", "Semua pelajaran sudah selesai. Kerjakan kuis Gabungan, drag &amp; drop, dan ketiga simulasi.", "#/latihan", "Buka Latihan"];
@@ -51,7 +52,7 @@ window.GLBELAJAR = (() => {
   }
 
   const bukti = x => [
-    x.q ? `Kuis: ${x.q.b} dari ${x.q.n} soal tepat (${angka(x.pct)}%)` : `Kuis: belum dikerjakan (${x.soal} soal)`,
+    x.q ? `Kuis: ${x.q.b} dari ${x.q.n} soal tepat (${angka(x.pct)}%)` : x.lama ? "Kuis: pernah dikerjakan, tapi waktu itu rincian per tujuan belum dicatat" : `Kuis: belum dikerjakan (${x.soal} soal)`,
     x.uji ? `Uji pemahaman: ${esc(x.uji.label)}` : "",
     ...x.dnd.filter(d => d.best).map(d => `Drag &amp; drop “${esc(d.t)}”: ${d.best.benar} dari ${d.best.n} tepat`),
     ...x.sim.filter(d => d.best).map(d => `Simulasi “${esc(d.t)}”: skor ${angka(d.best.score)}`)].filter(Boolean);

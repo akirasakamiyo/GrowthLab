@@ -60,7 +60,7 @@ window.GLVID = (() => {
     const gagal = () => {
       const f = v.parentNode; if (!f || f.querySelector(".vgagal")) return; const e = document.createElement("div"); e.className = "vgagal"; e.setAttribute("role", "status"); v.pause();
       e.innerHTML = `<b>${navigator.onLine ? "Video belum bisa dimuat" : "Kamu sedang offline"}</b><p>${navigator.onLine ? "Koneksinya mungkin terputus." : "Video butuh internet."}${T ? " Kamu tetap bisa membaca versi teksnya." : ""}</p><button type="button" class="btn p">Coba lagi</button>`;
-      const ulang = () => { removeEventListener("online", ulang); e.remove(); v.load(); if (!v.dataset.jeda) { const p = v.play(); p && p.catch(() => {}) } };
+      const ulang = x => { removeEventListener("online", ulang); e.remove(); v.load(); if (!v.dataset.jeda && (x.type === "click" || v.dataset.user || GLP.autoplay())) { const p = v.play(); p && p.catch(() => {}) } };
       e.querySelector("button").onclick = ulang; addEventListener("online", ulang); f.append(e);
     };
     v.addEventListener("error", gagal); if (v.error) gagal();

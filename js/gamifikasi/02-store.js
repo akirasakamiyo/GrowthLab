@@ -15,8 +15,9 @@
   /* penyimpanan: localStorage, jatuh ke memori bila diblokir (mis. Safari privat) */
   const mem = {};
   G.storage = {
-    get(k) { try { const v = localStorage.getItem(k); return v == null ? (mem[k] ?? null) : JSON.parse(v) } catch (e) { return mem[k] ?? null } },
-    set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } }
+    /* salinan memori hanya dipakai untuk data yang gagal tersimpan */
+    get(k) { if (k in mem) return mem[k]; try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); delete mem[k]; return true } catch (e) { mem[k] = v; return false } }
   };
 
   /* ganti penyimpanan (mis. adapter Supabase/Firebase) dengan objek { get(key), set(key, value) } yang sinkron.
@@ -40,6 +41,8 @@
     else { S = fresh(); isNew = true }
     return S;
   };
+  /* tab lain menulis ledger: baca ulang supaya XP dari tab itu tidak tertimpa */
+  addEventListener("storage", e => { if (e.key === KEY && e.newValue && S) { S = null; G.state() } });
   G.isNew = () => (G.state(), isNew);
   G.save = () => G.storage.set(KEY, S);
 

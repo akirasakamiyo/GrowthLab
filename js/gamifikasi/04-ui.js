@@ -49,8 +49,8 @@
   const lesLink = k => { const [i, j] = k.split("-").map(Number); let t = k; try { t = GLD.COURSE.chapters[i].l[j].t } catch (e) {} return `<a href="#/lesson/${i}-${j}">Bab ${i + 1}, ${esc(t)}</a>` };
   function remedialHTML(r, m) {
     const mode = m === "all" ? "Gabungan" : "Bab " + (+m.slice(1) + 1);
-    return `<p>Skor kuis ${mode} terakhir ${String(r.score).replace(".", ",")}. Coba ulang dulu pelajaran yang paling banyak salahnya:</p>
-      <ul class="gx-rem">${r.les.map(x => `<li>${lesLink(x.k)} <small>${x.c} soal salah</small></li>`).join("")}</ul>`;
+    return `<p>Skor kuis ${mode} terakhir ${esc(String(r.score).replace(".", ","))}. Coba ulang dulu pelajaran yang paling banyak salahnya:</p>
+      <ul class="gx-rem">${r.les.map(x => `<li>${lesLink(x.k)} <small>${+x.c || 0} soal salah</small></li>`).join("")}</ul>`;
   }
   let sheetEl = null;
   function sheet(html) {

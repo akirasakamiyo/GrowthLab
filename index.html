@@ -15,8 +15,8 @@
 <!-- 2026-11-23: preferensi (tema, ukuran teks, kontras, gerakan) dipasang sebelum CSS supaya tidak berkedip -->
 <!-- 2026-12-24: berkas skrip yang gagal diunduh tidak boleh berakhir dengan layar kosong; ditulis di sini supaya tidak bergantung pada berkas lain -->
 <script>addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="SCRIPT"||document.getElementById("gl-putus"))return;function f(){var d=document.createElement("div");d.id="gl-putus";d.setAttribute("role","alert");d.style.cssText="position:fixed;inset:auto 12px 12px;z-index:99999;max-width:560px;margin:auto;padding:18px 20px;border-radius:16px;background:#fff;color:#14185e;border:2px solid #14185e;font:500 16px/1.5 system-ui,sans-serif";d.innerHTML='<b>GrowthLab belum termuat lengkap</b><p style="margin:4px 0 12px">Ada berkas yang gagal diunduh, biasanya karena koneksi terputus. Progresmu yang tersimpan tidak berubah. Periksa internetmu, lalu muat ulang.</p><button type="button" style="min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#ffc83d;color:#14185e;font:700 16px system-ui;cursor:pointer">Muat ulang</button>';d.lastChild.onclick=function(){location.reload()};document.body.appendChild(d)}document.body?f():addEventListener("DOMContentLoaded",f)},true)</script>
-<script src="js/00-pref.js?v=e584acd"></script>
-<script src="js/00-gerak.js?v=e584acd"></script>
+<script src="js/00-pref.js?v=d560fe3"></script>
+<script src="js/00-gerak.js?v=d560fe3"></script>
 <title>GrowthLab — Self Development for Job Seeker</title>
 <meta name="description" content="GrowthLab: media belajar interaktif untuk pencari kerja. 15 pelajaran soft skill, kuis, drag &amp; drop, dan simulasi wawancara. Gratis, tanpa akun, bisa dipakai offline.">
 <meta property="og:type" content="website">
@@ -25,47 +25,47 @@
 <meta property="og:title" content="GrowthLab — Self Development for Job Seeker">
 <meta property="og:description" content="Belajar soft skill untuk melamar kerja: 15 pelajaran, kuis, drag &amp; drop, dan simulasi wawancara. Gratis dan bisa offline.">
 <!-- 2026-10-20: font & pustaka disimpan lokal di vendor/ agar situs berjalan offline tanpa CDN -->
-<link href="vendor/fonts/fonts.css?v=e584acd" rel="stylesheet">
-<link rel="stylesheet" href="css/01-base.css?v=e584acd">
-<link rel="stylesheet" href="css/02-oblo.css?v=e584acd" id="oblo">
-<link rel="stylesheet" href="css/03-motion.css?v=e584acd" id="zmotion">
-<link rel="stylesheet" href="css/04-materi.css?v=e584acd" id="gl5">
-<link rel="stylesheet" href="css/05-interaktif.css?v=e584acd" id="gl6">
-<link rel="stylesheet" href="css/06-latihan-game.css?v=e584acd" id="gl7">
-<link rel="stylesheet" href="css/07-simulasi.css?v=e584acd" id="gl8">
-<link rel="stylesheet" href="css/08-simulasi-panggung.css?v=e584acd" id="gl9">
-<link rel="stylesheet" href="css/09-ilustrasi.css?v=e584acd" id="gl-ill">
-<link rel="stylesheet" href="css/10-layout-lebar.css?v=e584acd" id="gl-r2">
-<link rel="stylesheet" href="css/11-lencana-bab.css?v=e584acd" id="gl-r3">
-<link rel="stylesheet" href="css/12-nilai-terkunci.css?v=e584acd" id="gl-r4">
-<link rel="stylesheet" href="css/13-gamifikasi.css?v=e584acd">
-<link rel="stylesheet" href="css/15-nav-ikon.css?v=e584acd">
-<link rel="stylesheet" href="css/16-pemandu.css?v=e584acd">
-<link rel="stylesheet" href="css/17-unslop.css?v=e584acd">
-<link rel="stylesheet" href="css/18-ilustrasi-loop.css?v=e584acd">
-<link rel="stylesheet" href="css/19-uji.css?v=e584acd">
-<link rel="stylesheet" href="css/20-kunci.css?v=e584acd">
-<link rel="stylesheet" href="css/21-referensi.css?v=e584acd">
-<link rel="stylesheet" href="css/22-labi.css?v=e584acd">
-<link rel="stylesheet" href="css/23-sidebar.css?v=e584acd">
-<link rel="stylesheet" href="css/24-karier.css?v=e584acd">
-<link rel="stylesheet" href="css/24-latar-hero.css?v=e584acd">
-<link rel="stylesheet" href="css/25-nilai.css?v=e584acd">
-<link rel="stylesheet" href="css/29-beranda.css?v=e584acd">
-<link rel="stylesheet" href="css/32-versi.css?v=e584acd">
-<link rel="stylesheet" href="css/36-belajar.css?v=e584acd">
-<link rel="stylesheet" href="css/37-layanan.css?v=e584acd">
-<link rel="stylesheet" href="css/27-tema-gelap.css?v=e584acd">
-<link rel="stylesheet" href="css/28-kurangi-gerak.css?v=e584acd">
-<link rel="stylesheet" href="css/26-pengaturan.css?v=e584acd">
-<link rel="stylesheet" href="css/31-rapi-penuh.css?v=e584acd">
-<link rel="stylesheet" href="css/33-tur.css?v=e584acd">
-<link rel="stylesheet" href="css/34-warna.css?v=e584acd">
-<link rel="stylesheet" href="css/35-gerak.css?v=e584acd">
+<link href="vendor/fonts/fonts.css?v=d560fe3" rel="stylesheet">
+<link rel="stylesheet" href="css/01-base.css?v=d560fe3">
+<link rel="stylesheet" href="css/02-oblo.css?v=d560fe3" id="oblo">
+<link rel="stylesheet" href="css/03-motion.css?v=d560fe3" id="zmotion">
+<link rel="stylesheet" href="css/04-materi.css?v=d560fe3" id="gl5">
+<link rel="stylesheet" href="css/05-interaktif.css?v=d560fe3" id="gl6">
+<link rel="stylesheet" href="css/06-latihan-game.css?v=d560fe3" id="gl7">
+<link rel="stylesheet" href="css/07-simulasi.css?v=d560fe3" id="gl8">
+<link rel="stylesheet" href="css/08-simulasi-panggung.css?v=d560fe3" id="gl9">
+<link rel="stylesheet" href="css/09-ilustrasi.css?v=d560fe3" id="gl-ill">
+<link rel="stylesheet" href="css/10-layout-lebar.css?v=d560fe3" id="gl-r2">
+<link rel="stylesheet" href="css/11-lencana-bab.css?v=d560fe3" id="gl-r3">
+<link rel="stylesheet" href="css/12-nilai-terkunci.css?v=d560fe3" id="gl-r4">
+<link rel="stylesheet" href="css/13-gamifikasi.css?v=d560fe3">
+<link rel="stylesheet" href="css/15-nav-ikon.css?v=d560fe3">
+<link rel="stylesheet" href="css/16-pemandu.css?v=d560fe3">
+<link rel="stylesheet" href="css/17-unslop.css?v=d560fe3">
+<link rel="stylesheet" href="css/18-ilustrasi-loop.css?v=d560fe3">
+<link rel="stylesheet" href="css/19-uji.css?v=d560fe3">
+<link rel="stylesheet" href="css/20-kunci.css?v=d560fe3">
+<link rel="stylesheet" href="css/21-referensi.css?v=d560fe3">
+<link rel="stylesheet" href="css/22-labi.css?v=d560fe3">
+<link rel="stylesheet" href="css/23-sidebar.css?v=d560fe3">
+<link rel="stylesheet" href="css/24-karier.css?v=d560fe3">
+<link rel="stylesheet" href="css/24-latar-hero.css?v=d560fe3">
+<link rel="stylesheet" href="css/25-nilai.css?v=d560fe3">
+<link rel="stylesheet" href="css/29-beranda.css?v=d560fe3">
+<link rel="stylesheet" href="css/32-versi.css?v=d560fe3">
+<link rel="stylesheet" href="css/36-belajar.css?v=d560fe3">
+<link rel="stylesheet" href="css/37-layanan.css?v=d560fe3">
+<link rel="stylesheet" href="css/27-tema-gelap.css?v=d560fe3">
+<link rel="stylesheet" href="css/28-kurangi-gerak.css?v=d560fe3">
+<link rel="stylesheet" href="css/26-pengaturan.css?v=d560fe3">
+<link rel="stylesheet" href="css/31-rapi-penuh.css?v=d560fe3">
+<link rel="stylesheet" href="css/33-tur.css?v=d560fe3">
+<link rel="stylesheet" href="css/34-warna.css?v=d560fe3">
+<link rel="stylesheet" href="css/35-gerak.css?v=d560fe3">
 </head>
 <body data-view="home" class="zload glocal">
 <div id="zpre" aria-hidden="true"><canvas class="zpx"></canvas><div class="zc"><div class="zst"><i class="zsh"></i><span class="labi idle zlb"></span></div><div class="zlg">Growth<em>Lab</em></div><div class="zbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="zmt"><span class="ztp">Menyiapkan 15 pelajaran</span><span class="zn">000</span></div></div></div>
-<script src="js/01-preloader-cadangan.js?v=e584acd"></script>
+<script src="js/01-preloader-cadangan.js?v=d560fe3"></script>
 <div class="fb"></div><canvas id="gl" aria-hidden="true"></canvas><div class="cursor" id="cur"></div>
 
 
@@ -160,56 +160,56 @@
  <div class="cq" id="cq"></div>
  <form class="cf2" id="cform" autocomplete="off"><input id="cin" type="text" maxlength="500" placeholder="Tulis pertanyaanmu…" aria-label="Pesan"><button class="btn p" type="submit" aria-label="Kirim">Kirim</button></form>
 </section>
-<script src="js/02-migrasi-progres.js?v=e584acd" id="gl-migrate"></script>
-<script src="js/03-data.js?v=e584acd" id="gl-data"></script>
-<script src="js/04-sim-core.js?v=e584acd" id="gl-sim-core"></script>
-<script src="js/05-latihan.js?v=e584acd" id="gl-latihan"></script>
-<script src="js/06-sim-view.js?v=e584acd" id="gl-sim-view"></script>
-<script src="js/07-sim-stage.js?v=e584acd" id="gl-sim-stage"></script>
-<script src="js/08-ui.js?v=e584acd" id="gl-ui"></script>
-<script src="js/26-uji-data.js?v=e584acd"></script>
-<script src="js/27-uji.js?v=e584acd"></script>
-<script src="js/25-ilustrasi-loop.js?v=e584acd"></script>
-<script src="js/30-ilustrasi-pixel.js?v=e584acd"></script>
-<script src="js/33-ilustrasi-pelajaran.js?v=e584acd"></script>
-<script src="js/34-sim-pixel.js?v=e584acd"></script>
-<script src="js/35-sim-pixel-aset.js?v=e584acd"></script>
-<script src="js/51-kabar.js?v=e584acd"></script>
-<script src="js/52-cadangan.js?v=e584acd"></script>
-<script src="js/37-pengaturan.js?v=e584acd"></script>
-<script src="js/38-capaian.js?v=e584acd"></script>
-<script src="js/49-belajar.js?v=e584acd"></script>
-<script src="js/53-bantuan.js?v=e584acd"></script>
-<script src="js/43-pwa.js?v=e584acd"></script>
-<script src="js/44-beranda.js?v=e584acd"></script>
-<script src="js/46-versi.js?v=e584acd"></script>
-<script src="js/09-app.js?v=e584acd"></script>
-<script src="js/12-hero-observer.js?v=e584acd"></script>
-<script src="js/50-video.js?v=e584acd"></script>
-<script src="js/13-chat.js?v=e584acd"></script>
-<script src="js/14-logo.js?v=e584acd"></script>
-<script src="js/15-tombol-hero.js?v=e584acd"></script>
-<script src="js/16-beranda-efek.js?v=e584acd"></script>
-<script src="vendor/gsap.min.js?v=e584acd"></script>
-<script src="js/17-motion.js?v=e584acd"></script>
-<script src="js/18-dekorasi-klik.js?v=e584acd"></script>
-<script src="js/19-hover.js?v=e584acd" id="gl-hover"></script>
-<script src="js/32-transisi.js?v=e584acd"></script>
+<script src="js/02-migrasi-progres.js?v=d560fe3" id="gl-migrate"></script>
+<script src="js/03-data.js?v=d560fe3" id="gl-data"></script>
+<script src="js/04-sim-core.js?v=d560fe3" id="gl-sim-core"></script>
+<script src="js/05-latihan.js?v=d560fe3" id="gl-latihan"></script>
+<script src="js/06-sim-view.js?v=d560fe3" id="gl-sim-view"></script>
+<script src="js/07-sim-stage.js?v=d560fe3" id="gl-sim-stage"></script>
+<script src="js/08-ui.js?v=d560fe3" id="gl-ui"></script>
+<script src="js/26-uji-data.js?v=d560fe3"></script>
+<script src="js/27-uji.js?v=d560fe3"></script>
+<script src="js/25-ilustrasi-loop.js?v=d560fe3"></script>
+<script src="js/30-ilustrasi-pixel.js?v=d560fe3"></script>
+<script src="js/33-ilustrasi-pelajaran.js?v=d560fe3"></script>
+<script src="js/34-sim-pixel.js?v=d560fe3"></script>
+<script src="js/35-sim-pixel-aset.js?v=d560fe3"></script>
+<script src="js/51-kabar.js?v=d560fe3"></script>
+<script src="js/52-cadangan.js?v=d560fe3"></script>
+<script src="js/37-pengaturan.js?v=d560fe3"></script>
+<script src="js/38-capaian.js?v=d560fe3"></script>
+<script src="js/49-belajar.js?v=d560fe3"></script>
+<script src="js/53-bantuan.js?v=d560fe3"></script>
+<script src="js/43-pwa.js?v=d560fe3"></script>
+<script src="js/44-beranda.js?v=d560fe3"></script>
+<script src="js/46-versi.js?v=d560fe3"></script>
+<script src="js/09-app.js?v=d560fe3"></script>
+<script src="js/12-hero-observer.js?v=d560fe3"></script>
+<script src="js/50-video.js?v=d560fe3"></script>
+<script src="js/13-chat.js?v=d560fe3"></script>
+<script src="js/14-logo.js?v=d560fe3"></script>
+<script src="js/15-tombol-hero.js?v=d560fe3"></script>
+<script src="js/16-beranda-efek.js?v=d560fe3"></script>
+<script src="vendor/gsap.min.js?v=d560fe3"></script>
+<script src="js/17-motion.js?v=d560fe3"></script>
+<script src="js/18-dekorasi-klik.js?v=d560fe3"></script>
+<script src="js/19-hover.js?v=d560fe3" id="gl-hover"></script>
+<script src="js/32-transisi.js?v=d560fe3"></script>
 <!-- gamifikasi (bisa dimatikan pengguna; lihat GAMIFICATION.md) -->
-<script src="js/gamifikasi/01-config.js?v=e584acd"></script>
-<script src="js/gamifikasi/02-store.js?v=e584acd"></script>
-<script src="js/gamifikasi/03-rules.js?v=e584acd"></script>
-<script src="js/gamifikasi/04-ui.js?v=e584acd"></script>
-<script src="js/gamifikasi/05-cadangan.js?v=e584acd"></script>
-<script src="js/gamifikasi/06-log.js?v=e584acd"></script>
-<script src="js/22-nav-ikon.js?v=e584acd"></script>
-<script src="js/29-labi.js?v=e584acd"></script>
-<script src="js/24-pemandu.js?v=e584acd"></script>
-<script src="js/31-sidebar.js?v=e584acd"></script>
-<script src="js/36-latar-hero.js?v=e584acd"></script>
-<script src="js/54-cari.js?v=e584acd"></script>
+<script src="js/gamifikasi/01-config.js?v=d560fe3"></script>
+<script src="js/gamifikasi/02-store.js?v=d560fe3"></script>
+<script src="js/gamifikasi/03-rules.js?v=d560fe3"></script>
+<script src="js/gamifikasi/04-ui.js?v=d560fe3"></script>
+<script src="js/gamifikasi/05-cadangan.js?v=d560fe3"></script>
+<script src="js/gamifikasi/06-log.js?v=d560fe3"></script>
+<script src="js/22-nav-ikon.js?v=d560fe3"></script>
+<script src="js/29-labi.js?v=d560fe3"></script>
+<script src="js/24-pemandu.js?v=d560fe3"></script>
+<script src="js/31-sidebar.js?v=d560fe3"></script>
+<script src="js/36-latar-hero.js?v=d560fe3"></script>
+<script src="js/54-cari.js?v=d560fe3"></script>
 <!-- 2026-12-24: panduan interaktif (tur) untuk pengguna baru -->
-<script src="js/47-tur-data.js?v=e584acd"></script>
-<script src="js/48-tur.js?v=e584acd"></script>
+<script src="js/47-tur-data.js?v=d560fe3"></script>
+<script src="js/48-tur.js?v=d560fe3"></script>
 </body>
 </html>

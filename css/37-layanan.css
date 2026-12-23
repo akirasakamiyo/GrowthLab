@@ -11,6 +11,8 @@ body.sbx .kb{margin-left:calc(var(--sbw,0px)/2)}
 .kb-x:hover{background:rgba(255,255,255,.14)}.kb-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .kb :focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
 @media(max-width:760px){body.sbx .kb{margin-left:0}.kb{top:86px}.kb-i{flex-wrap:wrap;padding:12px 8px 10px 16px;gap:4px 8px}.kb-i p{flex:1 1 calc(100% - 60px)}.kb-a{order:3}}
+/* di atas kuis layar penuh, kabar pindah ke bawah supaya soal tidak tertutup */
+html.gx-lock .kb{top:auto;bottom:14px}
 @media print{.kb{display:none}}
 
 /* dialog: isinya memakai gaya .gst-mbox (css/26-pengaturan.css) */

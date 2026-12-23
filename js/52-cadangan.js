@@ -44,7 +44,10 @@ window.GLDATA = (() => {
       && Object.values(v.sim || {}).every(x => obj(x) && [x.best, x.last].every(r => r == null || (obj(r) && nilai(r.score)))) && Object.values(v.dnd || {}).every(x => obj(x) && (x.best == null || (obj(x.best) && Number.isFinite(x.best.benar) && Number.isFinite(x.best.n)))),
     "gl-uji": v => obj(v) && Object.entries(v).every(([k, x]) => PEL().includes(k) && obj(x) && nilai(x.pct) && aman(x.label)),
     "gl-capai": v => obj(v) && v.v === 1 && obj(v.q) && obj(v.buka),
-    "gl-gami": v => obj(v) && Array.isArray(v.ledger) && v.ledger.every(e => obj(e) && aman(e.key) && Number.isFinite(e.xp)) && Number.isFinite(v.schemaVersion) && v.schemaVersion <= GLG.CFG.schemaVersion,
+    "gl-gami": v => obj(v) && Array.isArray(v.ledger) && v.ledger.every(e => obj(e) && aman(e.key) && Number.isFinite(e.xp) && obj(e.meta))
+      && (v.days == null ? v.schemaVersion < 2 : Array.isArray(v.days) && v.days.every(x => /^\d{4}-\d\d-\d\d$/.test(x))) && ["badges", "att", "quests", "remedial", "skip"].every(k => !(k in v) || obj(v[k]))
+      && Object.values(v.quests || {}).every(x => obj(x) && Array.isArray(x.goals) && x.goals.every(t => GLG.CFG.quest.goals.some(g => g.type === t)))
+      && Object.entries(v.remedial || {}).every(([m, x]) => /^(all|b\d+)$/.test(m) && obj(x) && nilai(x.score) && Array.isArray(x.les) && x.les.every(y => obj(y) && PEL().includes(y.k) && Number.isFinite(y.c))) && Number.isFinite(v.schemaVersion) && v.schemaVersion <= GLG.CFG.schemaVersion,
     "gl-badge": Array.isArray,
     "gl-ui": v => obj(v) && (v.nama == null || (typeof v.nama === "string" && v.nama.length <= 200)),
     "gl-log": v => obj(v) && Array.isArray(v.events) && Array.isArray(v.sessions),
@@ -53,7 +56,10 @@ window.GLDATA = (() => {
 
   /* ---------- cadangan ---------- */
   function ekspor() {
-    const data = {}; KUNCI[VERSI].forEach(k => { const v = baca(k); if (v != null) data[k] = v });
+    /* dibaca dari keadaan yang sedang berjalan, supaya yang gagal disimpan browser pun ikut terbawa */
+    const L = GLS.db.load(), c = GLCAP.load(), ada = x => Object.keys(x).length, hidup = { "mer-done": [...done], "gl-gami": GLG.state(), "gl-uji": GLUJI.load() };
+    if (ada(L.kuis.best) || ada(L.dnd) || ada(L.sim)) hidup["gl-latihan"] = L; if (c.akhir || ada(c.q)) hidup["gl-capai"] = c;
+    const data = {}; KUNCI[VERSI].forEach(k => { const v = hidup[k] || GLG.storage.get(k); if (v != null) data[k] = v });
     return { format: FORMAT, version: VERSI, exported: new Date().toISOString(), schemaVersion: GLG.CFG.schemaVersion, data };
   }
   function unduhBerkas(nama, isi) { const a = document.createElement("a"), u = URL.createObjectURL(new Blob([isi], { type: "application/json" })); a.href = u; a.download = nama; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000) }
@@ -79,6 +85,9 @@ window.GLDATA = (() => {
 
   let beku = false;   /* sesudah data diganti, salinan lama di memori modul lain tidak boleh menimpanya sebelum halaman dimuat ulang */
   const bekukan = () => { beku = true; GLG.storage = { get: GLG.storage.get, set: () => true } };
+  /* beri tahu tab GrowthLab lain bahwa datanya baru saja diganti. Tab itu berhenti menulis lalu memuat ulang, supaya salinan lamanya tidak menimpa. */
+  const siarkan = () => { try { localStorage.setItem("gl-epoch", Date.now() + "-" + Math.random()); localStorage.removeItem("gl-epoch") } catch (e) {} };
+  addEventListener("storage", e => { if (e.key === "gl-epoch" && e.newValue) { bekukan(); muat("Data GrowthLab baru saja diganti di tab lain, jadi halaman ini dimuat ulang.") } });
   const muat = pesan => { try { sessionStorage.setItem("gl-flash", pesan) } catch (e) {} location.reload() };
   const tulis = isi => { const lama = {}; for (const k in isi) lama[k] = mentah(k);
     try { for (const k in isi) { if (isi[k] == null) localStorage.removeItem(k); else { localStorage.setItem(k, isi[k]); if (localStorage.getItem(k) !== isi[k]) throw Error() } } return true }
@@ -90,9 +99,9 @@ window.GLDATA = (() => {
     for (const k of KUNCI[versi]) { if (k in d) isi[k] = JSON.stringify(d[k]); else if (BELAJAR.includes(k) || k === "gl-ord") isi[k] = null; if (k in isi) raw[k] = mentah(k) }
     let bisaBatal = true; try { localStorage.setItem("gl-pulih", JSON.stringify({ t: Date.now(), raw })) } catch (e) { bisaBatal = false; try { localStorage.removeItem("gl-pulih") } catch (_) {} }
     if (!tulis(isi)) { try { localStorage.removeItem("gl-pulih") } catch (e) {} return false }
-    bekukan(); return { bisaBatal };
+    bekukan(); siarkan(); return { bisaBatal };
   }
-  function batalkan() { const p = baca("gl-pulih"); if (!obj(p) || !obj(p.raw)) return false; const isi = {}; for (const k of KUNCI[VERSI]) if (k in p.raw) isi[k] = p.raw[k]; if (!tulis(isi)) return false; bekukan(); localStorage.removeItem("gl-pulih"); return true }
+  function batalkan() { const p = baca("gl-pulih"); if (!obj(p) || !obj(p.raw)) return false; const isi = {}; for (const k of KUNCI[VERSI]) if (k in p.raw) isi[k] = p.raw[k]; if (!tulis(isi)) return false; bekukan(); localStorage.removeItem("gl-pulih"); siarkan(); return true }
   { const p = baca("gl-pulih"); if (p && !(Date.now() - p.t < 7 * HARI)) try { localStorage.removeItem("gl-pulih") } catch (e) {} }
 
   /* ---------- dialog ---------- */
@@ -124,7 +133,7 @@ window.GLDATA = (() => {
       <div class="gst-row gst-danger"><div class="gst-l"><b>Hapus semua data</b><p>Menghapus seluruh data GrowthLab di browser ini, termasuk nama, catatan, dan pengaturan.</p></div><button type="button" class="btn gst-btn-d" data-cd="hapus">Hapus semua</button></div>`;
   }
   const html = () => `<div id="cd-isi">${badan()}</div>`, lukis = () => { const e = document.getElementById("cd-isi"); if (e) { const o = (e.querySelector("details") || {}).open; e.innerHTML = badan(); if (o) e.querySelector("details").open = true } };
-  const hapusSemua = () => { bekukan(); INV.forEach(x => { try { localStorage.removeItem(x[0]) } catch (e) {} }); try { sessionStorage.clear() } catch (e) {} };
+  const hapusSemua = () => { bekukan(); INV.forEach(x => { try { localStorage.removeItem(x[0]) } catch (e) {} }); try { sessionStorage.clear() } catch (e) {} siarkan() };
   const AKSI = {
     unduh, pilih,
     batal: () => GLKABAR.dialog({ judul: "Batalkan pemulihan?", isi: "<p>Progres kembali seperti sebelum pemulihan. Yang kamu kerjakan sesudahnya akan hilang.</p>", tombol: [["Tidak jadi", "", null], ["Ya, kembalikan", "p", (d, x, s) => { if (batalkan()) return muat("Pemulihan dibatalkan. Progres sebelumnya kembali."); s("Gagal mengembalikan. Data sekarang tidak berubah."); return false }]] }),
@@ -134,5 +143,5 @@ window.GLDATA = (() => {
       tombol: [["Batal", "", null], ["Unduh cadangan dulu", "", () => { unduh(); return false }], ["Ya, hapus semua", "gst-btn-d", () => { hapusSemua(); location.hash = "#/"; muat("Semua data GrowthLab di browser ini sudah dihapus.") }]] })
   };
   document.addEventListener("click", e => { const b = e.target.closest("[data-cd]"); if (b) AKSI[b.dataset.cd]() });
-  return { INV, BELAJAR, KUNCI, VERSI, ekspor, periksa, pulihkan, batalkan, bukaBerkas, unduh, html, bekukan, beku: () => beku };
+  return { INV, BELAJAR, KUNCI, VERSI, ekspor, periksa, pulihkan, batalkan, bukaBerkas, unduh, html, bekukan, siarkan, beku: () => beku };
 })();

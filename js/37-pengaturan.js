@@ -139,6 +139,7 @@ window.GLSET = (() => {
       GLDATA.bekukan();
       PROGRESS_KEYS.forEach(k => localStorage.removeItem(k));
       localStorage.setItem("gl-ui", JSON.stringify(nm ? { nama: nm } : {}));
+      GLDATA.siarkan();
       sessionStorage.setItem("gl-flash", "Progres belajar sudah direset. Nama dan pengaturanmu tetap.");
     } catch (e) { say("Reset gagal: browser memblokir penyimpanan."); return false }
     /* modul progres menyimpan salinan di memori; muat ulang supaya semua tampilan mulai dari data kosong */

@@ -170,7 +170,7 @@ function quizClick(e){const b=e.target.closest("[data-qz]");if(!b)return;const a
 function ovOpen(){if(!OV){OV=document.createElement("div");OV.id="gqz";OV.className="gq";OV.hidden=true;OV.setAttribute("role","dialog");OV.setAttribute("aria-modal","true");OV.setAttribute("aria-label","Kuis GrowthLab");
   OV.innerHTML=`<div class="gq-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="gq-in" id="gqin"></div>`;document.body.appendChild(OV);OV.addEventListener("click",ovClick)}
  if(OV._open)return;clearTimeout(OV._t);OV._open=true;OV.hidden=false;document.documentElement.classList.add("gx-lock");
- INERT=qa("body>*").filter(e=>e!==OV&&!/^(SCRIPT|STYLE|CANVAS)$/.test(e.tagName)&&!e.inert&&!e.classList.contains("toast")&&!e.classList.contains("cf"));INERT.forEach(e=>e.inert=true);
+ INERT=qa("body>*").filter(e=>e!==OV&&!/^(SCRIPT|STYLE|CANVAS)$/.test(e.tagName)&&!e.inert&&!e.classList.contains("toast")&&!e.classList.contains("kb")&&!e.classList.contains("cf"));INERT.forEach(e=>e.inert=true);
  GLGERAK.kunci(true);OV.scrollTop=0;requestAnimationFrame(()=>OV.classList.add("on"))}
 function ovClose(silent){if(!OV||!OV._open)return;OV._open=false;qTimerStop();SND.music(null);const c=q("#gqcf");c&&c.remove();OV.classList.remove("on");INERT.forEach(e=>e.inert=false);INERT=[];document.documentElement.classList.remove("gx-lock");
  GLGERAK.kunci(false);
@@ -426,7 +426,7 @@ function rankOver(){const L=q(".gd-rank");if(!L||!DR)return;const all=qa(".gd-ca
 function landGhost(g,to,cb){if(rmq()||!to||!to.isConnected){g.remove();cb();return}const b=to.getBoundingClientRect();
  const an=g.animate([{transform:g.style.transform},{transform:`translate(${b.left}px,${b.top}px) rotate(0deg) scale(1)`}],{duration:300,easing:"cubic-bezier(.2,.9,.3,1.1)",fill:"forwards"});const end=()=>{g.remove();cb()};an.finished.then(end,end)}
 function ddUp(e){if(!DR||e.pointerId!==DR.id)return;const d=DR;DR=null;clearTimeout(d.hold);if(!d.on)return;supp=true;setTimeout(()=>supp=false,0);
- document.body.classList.remove("dnd-on");const w=q(".gd");w&&w.classList.remove("dragging");qa(".gd .dz.over").forEach(x=>x.classList.remove("over"));GLGERAK.kunci(false);
+ document.body.classList.remove("dnd-on");const w=q(".gd");w&&w.classList.remove("dragging");qa(".gd .dz.over").forEach(x=>x.classList.remove("over"));GLGERAK.kunci(!!q("#ltp.dd-full"));
  const cancel=e.type==="pointercancel";
  if(DD.ord){const ids=qa(".gd-rank .gd-card").map(c=>+c.dataset.i),ch=ids.some((v,j)=>v!==DD.seq[j]);
   landGhost(d.g,d.el,()=>{d.el.classList.remove("gd-ph");if(ch){DD.seq=ids;DD.moves++;ddDirty();drawDD();live(`Dipindah ke posisi ${ids.indexOf(d.i)+1} dari ${ids.length}.`)}});SND.play(ch?"drop":"back");return}
@@ -508,7 +508,7 @@ function nilai(celebrate){tabsStat();const box=q("#nilai");if(box){box.innerHTML
  const d=load(),H=hitung(d);if(H.akhir==null||!syarat(d).ok)return;const v=r1(H.akhir);
  if(d.akhir.last!==v){d.akhir.last=v;d.akhir.hist.push({akhir:v,pg:H.pg,sim:r1(H.sim),kat:GLD.KATEGORI[H.ki][0],t:Date.now()});cap(d.akhir.hist,20);save(d);if(box){box.innerHTML=nilaiHTML();nmFill();nilaiFx(box)}
   if(celebrate&&v>=71){setTimeout(()=>{ping(innerWidth/2,innerHeight/2,48);say(`Nilai akhir ${fmt(v)}: ${GLD.KATEGORI[H.ki][0]}!`)},500)}}}
-function nilaiClick(e){const b=e.target.closest("[data-n]");if(b&&b.dataset.n==="print"){cetak();return}if(b&&b.dataset.n==="reset"){if(!confirm("Hapus semua skor dan riwayat latihan di browser ini?"))return;GLS.db.clear();QZ=null;DD=null;GLSV.reset();nilai();tab(cur);say("Hasil latihan dihapus.")}}
+function nilaiClick(e){const b=e.target.closest("[data-n]");if(b&&b.dataset.n==="print"){cetak();return}if(b&&b.dataset.n==="reset"){if(!confirm("Hapus semua skor dan riwayat latihan di browser ini?"))return;GLS.db.clear();GLCAP.hapusKuis();QZ=null;DD=null;GLSV.reset();nilai();tab(cur);say("Hasil latihan dihapus.")}}
 
 /* ==================================================================
    TAB & MOUNT

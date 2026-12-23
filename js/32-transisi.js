@@ -36,5 +36,5 @@ window.GLTR = (() => {
     kerja.anim.onfinish = ganti;
     kerja.pengaman = setTimeout(ganti, lama + 150);   /* bila tab disembunyikan di tengah animasi */
   };
-  return { go, aktif: () => !!(kerja || masuk) };
+  return { go, umumkan, aktif: () => !!(kerja || masuk) };
 })();

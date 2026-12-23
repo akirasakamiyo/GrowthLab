@@ -7,12 +7,13 @@
    ================================================================== */
 window.GLKABAR = (() => {
   const wadah = document.createElement("div"); wadah.className = "kb"; wadah.setAttribute("role", "status"); wadah.setAttribute("aria-live", "polite"); document.body.append(wadah);
+  let luar = null; document.addEventListener("focusin", e => { if (!wadah.contains(e.target)) luar = e.target });   /* tempat fokus kembali sesudah kabar ditutup */
   const tutup = id => { const e = wadah.querySelector(`[data-kb="${id}"]`); e && e.remove() };
   function bar(id, { teks, aksi, bisaTutup = true, ms = 0 }) {
     tutup(id); const e = document.createElement("div"); e.className = "kb-i"; e.dataset.kb = id;
     const p = document.createElement("p"); p.textContent = teks; e.append(p);
     if (aksi) { const [t, f] = aksi, b = document.createElement(typeof f === "string" ? "a" : "button"); b.className = "kb-a"; b.textContent = t; if (typeof f === "string") { b.href = f; b.onclick = () => tutup(id) } else { b.type = "button"; b.onclick = f } e.append(b) }
-    if (bisaTutup) { const x = document.createElement("button"); x.type = "button"; x.className = "kb-x"; x.setAttribute("aria-label", "Tutup kabar"); x.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'; x.onclick = () => tutup(id); e.append(x) }
+    if (bisaTutup) { const x = document.createElement("button"); x.type = "button"; x.className = "kb-x"; x.setAttribute("aria-label", "Tutup kabar"); x.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'; x.onclick = () => { tutup(id); const k = luar && luar.isConnected && luar.offsetParent ? luar : [...document.querySelectorAll("[data-v]:not([hidden]) h1")].find(h => h.offsetParent); if (k) { if (k.tagName === "H1") k.tabIndex = -1; k.focus({ preventScroll: true }) } }; e.append(x) }
     wadah.append(e); if (ms) setTimeout(() => e.remove(), ms);
   }
 
@@ -21,7 +22,7 @@ window.GLKABAR = (() => {
     d.innerHTML = `<h2 id="kb-dj">${judul}</h2><div>${isi}</div><p class="kb-e" role="alert"></p><div class="gst-act"></div>`;
     const salah = t => { d.querySelector(".kb-e").textContent = t };
     tombol.forEach(([t, k, f]) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + k; b.textContent = t; b.onclick = () => { if (!f || f(d, b, salah) !== false) d.close() }; d.lastChild.append(b) });
-    d.addEventListener("close", () => { d.remove(); GLGERAK.kunci(false); asal && asal.isConnected && asal.focus() });
+    d.addEventListener("close", () => { d.remove(); GLGERAK.kunci(false); const a = asal && (asal.isConnected ? asal : asal.dataset.cd && document.querySelector(`#cd-isi [data-cd="${asal.dataset.cd}"]`)); a && a.focus() });
     d.addEventListener("click", e => { if (e.target === d) d.close() });
     document.body.append(d); GLGERAK.kunci(true); d.showModal(); return d;
   }

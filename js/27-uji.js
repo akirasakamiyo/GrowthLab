@@ -5,8 +5,9 @@
 window.GLUJI = (() => {
   const KEY = "gl-uji", LT = "ABCD";
   const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null) continue; if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e[k] = v; else e.setAttribute(k, v) } kids.flat().forEach(c => c != null && e.append(c)); return e };
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) { return {} } };
-  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) {} };
+  let mem = null;   /* hanya bila gagal tersimpan */
+  const load = () => { try { return mem || JSON.parse(localStorage.getItem(KEY) || "{}") } catch (e) { return {} } };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); mem = null } catch (e) { mem = d } };
   const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
   const TYPE = { kasus: "Studi kasus", dua: "Jawaban + alasan", jelas: "Jelaskan pakai kata-katamu" };
 

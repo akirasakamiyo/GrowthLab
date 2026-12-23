@@ -16,6 +16,7 @@
     return L;
   };
   const save = () => G.storage.set(KEY, L);
+  addEventListener("storage", e => { if (e.key === KEY && e.newValue) L = null });   /* tab lain mencatat: baca ulang */
 
   /* sesi: dibuka saat halaman dimuat, diperpanjang setiap ada aktivitas */
   function session(now) {

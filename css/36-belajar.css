@@ -54,7 +54,7 @@
 .cp-s.cp-dinilai{background:#fff0c9;color:#5c3d00}
 .cp-b{margin-top:14px;border:2px solid #0a1a6b;border-radius:22px;background:#fff;color:#0a1a6b;overflow:hidden}
 .cp-b summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:56px;padding:14px 22px;cursor:pointer}
-.cp-b summary h3{flex:1;min-width:0;margin:0;font-size:1.25rem}.cp-b summary span{font-weight:600;font-size:.94rem}
+.cp-b summary h3{flex:1 1 13rem;min-width:0;overflow-wrap:anywhere;margin:0;font-size:1.25rem}.cp-b summary span{font-weight:600;font-size:.94rem}
 .cp-b summary:focus-visible{outline-offset:-4px}
 .cp-b>ol{list-style:none;margin:0;padding:0 22px 8px}
 .cp-b>ol>li{display:grid;grid-template-columns:1.1fr 1fr;gap:8px 28px;padding:18px 0;border-top:1px solid rgba(10,26,107,.14)}

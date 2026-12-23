@@ -36,8 +36,8 @@ const score={
 function mkStore(get){const mem={};let s=null;try{s=get();if(s){const t="__gl_t";s.setItem(t,"1");s.removeItem(t)}}catch(e){s=null}
  return{persistent:()=>!!s,
   get(k){if(Object.prototype.hasOwnProperty.call(mem,k))return mem[k];if(s){try{return s.getItem(k)}catch(e){}}return null},
-  set(k,v){mem[k]=v;if(s){try{s.setItem(k,v);return true}catch(e){}}return false},
-  del(k){mem[k]=null;if(s){try{s.removeItem(k)}catch(e){}}}}}
+  set(k,v){mem[k]=v;if(s){try{s.setItem(k,v);delete mem[k];/* salinan memori hanya bila gagal tersimpan, supaya hasil dari tab lain terbaca */return true}catch(e){}}return false},
+  del(k){mem[k]=null;if(s){try{s.removeItem(k);delete mem[k]}catch(e){}}}}}
 const KEY="gl-latihan",VER=2;
 const blank=()=>({v:VER,kuis:{best:{},hist:[],ptsBest:{}},dnd:{},sim:{},akhir:{last:null,hist:[]}});
 const arr=(a,f,max)=>Array.isArray(a)?a.filter(f).slice(-max):[];
