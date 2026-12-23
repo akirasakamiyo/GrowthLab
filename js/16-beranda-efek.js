@@ -7,14 +7,11 @@ const st=$("#stats");
 /* manifesto "Belajar yang hebat dimulai dari langkah kecil" dihapus atas permintaan pengguna (2026-10-20) */
 const ft=$("footer");if(ft&&!$(".wm"))ft.insertAdjacentHTML("beforeend",`<div class="wm" aria-hidden="true">${[..."GROWTH LAB"].map((c,i)=>`<b style="--k:${i}">${c===" "?"&nbsp;":c}</b>`).join("")}</div>`);
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("sin","in");sio.unobserve(e.target)}}),{threshold:.2}),
-cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in2");setTimeout(()=>e.target.classList.add("done"),1600);cio.unobserve(e.target)}}),{threshold:.1}),
-nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,m=el.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m||rm||document.hidden||+m[2]===0)return;const n=+m[2],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,4)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in2");setTimeout(()=>e.target.classList.add("done"),450);cio.unobserve(e.target)}})),
+nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,m=el.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m||rm||document.hidden||+m[2]===0)return;const n=+m[2],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/600),v=Math.round(n*(1-Math.pow(1-k,4)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 function split(){
  $$("article>*,.chead>*,.side>*").forEach(e=>{if(e.dataset.st&&!e.dataset.rt){e.dataset.rt=1}});if(window.__v!==document.body.dataset.view){window.__v=document.body.dataset.view;$$("article>*,.chead>*,.side>*,#chaps .chap").forEach(e=>{e.classList.remove("in2","done");delete e.dataset.st})}
- $$("h1,h2,.qt").forEach(h=>{if(h.closest(".modal,.chat")||h.querySelector(".sw,.w")||!h.textContent.trim())return;let k=0;h.classList.remove("sin");
-  const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement("span"),b=document.createElement("b");s.className="sw";b.textContent=w;b.style.setProperty("--k",k++);s.append(b);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)});
-  walk(h);sio.observe(h)});
- $$(".grid>.card,.usp>.us,.mg>.mc,.stg>.stp,.s3>*,.pol>*,.fq>details,.ba>div,.chap,.step,article>:not(h1),.chead>*,.side>*").forEach((e,i)=>{if(e.dataset.st)return;e.dataset.st=1;e.classList.add("st");e.style.setProperty("--n",i%6);cio.observe(e)});
+ $$(".grid>.card,.usp>.us,.mg>.mc,.stg>.stp,.s3>*,.pol>*,.fq>details,.ba>div,.chap,.step,article>:not(h1),.chead>*,.side>*").forEach((e,i)=>{if(e.dataset.st)return;e.dataset.st=1;e.classList.add("st");e.style.setProperty("--n",i%6);GLGERAK.perluMuncul(e)?cio.observe(e):e.classList.add("in2","done")});
  $$(".us strong").forEach(e=>{if(!e.dataset.nc){e.dataset.nc=1;nio.observe(e)}});
  $$(".wm").forEach(e=>sio.observe(e));
 }
@@ -38,7 +35,7 @@ let mb=null,mt={x:0,y:0},mc={x:0,y:0},mraf=0;const mclr=b=>{b.style.translate=""
 const mstep=()=>{mraf=0;mc.x+=(mt.x-mc.x)*.22;mc.y+=(mt.y-mc.y)*.22;const done=Math.abs(mt.x-mc.x)<.05&&Math.abs(mt.y-mc.y)<.05;if(done){mc.x=mt.x;mc.y=mt.y}
  const b=mb||mstep.last;if(b){if(!mb&&done&&!mt.x&&!mt.y){mclr(b);mstep.last=null;return}b.style.translate=mc.x.toFixed(2)+"px "+mc.y.toFixed(2)+"px";b.__mg=mc}if(!done)mraf=requestAnimationFrame(mstep)};
 const mgo=()=>{if(!mraf)mraf=requestAnimationFrame(mstep)};
-document.addEventListener("pointermove",e=>{if(rm||e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".btn,.lb");
+document.addEventListener("pointermove",e=>{if(!GLGERAK.penuh()||e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".btn,.lb");
  if(mb&&mb!==b){mstep.last=mb;mb=null;mt={x:0,y:0};if(b){mclr(mstep.last);mstep.last=null;mc={x:0,y:0}}}
  if(b){mb=b;const r=b.getBoundingClientRect(),g=b.__mg||{x:0,y:0},cx=r.left+r.width/2-g.x,cy=r.top+r.height/2-g.y;
   mt={x:Math.max(-10,Math.min(10,(e.clientX-cx)*.2)),y:Math.max(-8,Math.min(8,(e.clientY-cy)*.3))}}

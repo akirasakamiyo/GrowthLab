@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <!-- 2026-11-23: preferensi (tema, ukuran teks, kontras, gerakan) dipasang sebelum CSS supaya tidak berkedip -->
 <script src="js/00-pref.js"></script>
+<script src="js/00-gerak.js"></script>
 <title>GrowthLab — Self Development for Job Seeker</title>
 <meta name="description" content="GrowthLab: media belajar interaktif untuk pencari kerja. 15 pelajaran soft skill, kuis, drag &amp; drop, dan simulasi wawancara. Gratis, tanpa akun, bisa dipakai offline.">
 <meta property="og:type" content="website">
@@ -36,7 +37,6 @@
 <link rel="stylesheet" href="css/11-lencana-bab.css" id="gl-r3">
 <link rel="stylesheet" href="css/12-nilai-terkunci.css" id="gl-r4">
 <link rel="stylesheet" href="css/13-gamifikasi.css">
-<link rel="stylesheet" href="css/14-transisi.css">
 <link rel="stylesheet" href="css/15-nav-ikon.css">
 <link rel="stylesheet" href="css/16-pemandu.css">
 <link rel="stylesheet" href="css/17-unslop.css">
@@ -57,6 +57,7 @@
 <link rel="stylesheet" href="css/31-rapi-penuh.css">
 <link rel="stylesheet" href="css/33-tur.css">
 <link rel="stylesheet" href="css/34-warna.css">
+<link rel="stylesheet" href="css/35-gerak.css">
 </head>
 <body data-view="home" class="zload glocal">
 <div id="zpre" aria-hidden="true"><canvas class="zpx"></canvas><div class="zc"><div class="zst"><i class="zsh"></i><span class="labi idle zlb"></span></div><div class="zlg">Growth<em>Lab</em></div><div class="zbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="zmt"><span class="ztp">Menyiapkan 15 pelajaran</span><span class="zn">000</span></div></div></div>
@@ -146,7 +147,6 @@
   <div class="mart" id="auth-art" aria-hidden="true"></div>
   <div class="mtx"><span class="mono" id="as">Akun</span><h2 id="at">Masuk ke Growth Lab</h2><p id="ap"></p><div id="ab"></div></div>
 </div></div>
-<div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="fab" id="chatfab" type="button" aria-label="Buka tanya jawab GrowthLab bersama Labi" aria-expanded="false" aria-controls="chat"><span class="labi think labi-peek" aria-hidden="true"></span><svg viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-4 3.5V16H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg><span>Bingung? Tanya</span></button>
 <section class="chat" id="chat" role="dialog" aria-label="Chat asisten GrowthLab" aria-hidden="true">
@@ -180,14 +180,10 @@
 <script src="js/15-tombol-hero.js"></script>
 <script src="js/16-beranda-efek.js"></script>
 <script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/MotionPathPlugin.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
 <script src="js/17-motion.js"></script>
 <script src="js/18-dekorasi-klik.js"></script>
 <script src="js/19-hover.js" id="gl-hover"></script>
-<script src="js/21-transisi.js"></script>
-<script src="js/32-transisi-pixel.js"></script>
+<script src="js/32-transisi.js"></script>
 <!-- gamifikasi (bisa dimatikan pengguna; lihat GAMIFICATION.md) -->
 <script src="js/gamifikasi/01-config.js"></script>
 <script src="js/gamifikasi/02-store.js"></script>

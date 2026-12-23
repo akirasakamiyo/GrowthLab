@@ -139,7 +139,7 @@ function full(on){GLLTP.home(!!on);const p=q("#ltp");if(!p)return;on=!!on&&p.dat
     (di sebagian browser leluhur yang ber-overflow/transform membuat position:fixed tidak menutupi layar); dikembalikan saat keluar */
 
  p.classList.toggle("sv-full",on);document.documentElement.classList.toggle("gx-lock",on);
- try{const l=window.__lenis;l&&(on?l.stop():l.start())}catch(_){}p.scrollTop=0}
+ GLGERAK.kunci(on);p.scrollTop=0}
 function draw(fx){const p=panel();if(!p)return;FX.clear();if(TW)TW.kill();full(!!V);
  if(!V){p.innerHTML=homeHTML();if(fx)enter(q(".gs-hh",p));return}
  if(V.ph==="intro"){p.innerHTML=introHTML();const s=q(".gs-scr",p);s&&scramble(s);typeAll(p);SND.play("whoosh");const b=q(".gs-tbtn .gs-btn",p);b&&b.focus({preventScroll:true});return}

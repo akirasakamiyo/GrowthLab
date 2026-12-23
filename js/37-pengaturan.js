@@ -80,12 +80,12 @@ window.GLSET = (() => {
             <div class="gst-prev" id="st-nm-p" aria-live="polite"><span class="gst-k">Pratinjau di Beranda</span><span class="gst-greet" id="st-greet"></span></div>
             <div class="gst-act"><button type="button" class="btn" id="st-nm-x" disabled>Batal</button><button type="submit" class="btn p" id="st-nm-s" disabled>Simpan perubahan</button></div>
           </form>`)}
-        ${sec("tampilan", "Tampilan", 2, "Tema warna dan gerak antarmuka.",
-          seg("theme", P.theme, "Tema", "Ikuti perangkat memakai tema terang atau gelap sesuai pengaturan laptop/HP-mu.", [["light", "Terang", IC.light], ["dark", "Gelap", IC.dark], ["system", "Ikuti perangkat", IC.system]])
-          + sw("anim", P.anim, "Animasi antarmuka", "Animasi dekoratif seperti maskot bergerak, latar beranimasi, efek gulir, dan transisi halaman. Kalau dimatikan, situs tampil diam seperti mode kurangi gerakan di perangkat; umpan balik penting (tombol, centang, notifikasi) tetap ada. Halaman dimuat ulang sebentar supaya berlaku di semua bagian."))}
+        ${sec("tampilan", "Tampilan", 2, "Tema terang atau gelap.",
+          seg("theme", P.theme, "Tema", "Ikuti perangkat memakai tema terang atau gelap sesuai pengaturan laptop/HP-mu.", [["light", "Terang", IC.light], ["dark", "Gelap", IC.dark], ["system", "Ikuti perangkat", IC.system]]))}
         ${sec("akses", "Aksesibilitas", 3, "Biar lebih nyaman dibaca dan dipakai.",
           seg("text", P.text, "Ukuran teks", "Memperbesar teks di seluruh situs sekitar 12%.", [["normal", "Normal", '<span class="gst-aa" aria-hidden="true">Aa</span>'], ["besar", "Besar", '<span class="gst-aa big" aria-hidden="true">Aa</span>']])
-          + sw("motion", P.motion, "Kurangi gerakan", `Mematikan efek parallax dan gulir halus, menghentikan animasi berulang, dan mempersingkat transisi. Halaman dimuat ulang sebentar.${GLP.systemRM() ? " <em>Perangkatmu sudah meminta gerakan dikurangi, jadi ini sudah berlaku.</em>" : ""}`))}
+          + seg("gerak", GLP.systemRM() ? "dikurangi" : P.gerak, "Gerakan", `<b>Penuh</b>: semua animasi, termasuk hiasan dan efek saat digulir. <b>Seimbang</b>: transisi halus, umpan balik, dan animasi belajar tanpa hiasan yang terus bergerak. <b>Dikurangi</b>: hampir tanpa gerakan; halaman dimuat ulang sebentar saat mode ini dipilih atau dilepas.${GLP.systemRM() ? " <em>Perangkatmu meminta gerakan dikurangi, jadi mode Dikurangi yang berlaku apa pun pilihanmu di sini.</em>" : ""}`, [["penuh", "Penuh", ""], ["seimbang", "Seimbang", ""], ["dikurangi", "Dikurangi", ""]])
+          + sw("labi", P.labi, "Animasi Labi", "Gerakan maskot Labi. Kalau dimatikan, Labi tetap tampil dan tetap memberi pesan, hanya tidak bergerak."))}
         ${sec("warna", "Aksesibilitas Warna <small lang=\"en\">(Color Accessibility)</small>", 4, "Sesuaikan tampilan warna agar pengalaman belajar lebih nyaman dan informasi lebih mudah dikenali.", warnaHTML(P.warna))}
         ${sec("media", "Audio & video", 4, "Berlaku untuk video di situs dan suara di Latihan.", `
           <div class="gst-row gst-row-col"><div class="gst-l"><b id="st-vol-l">Volume</b><p>Dipakai saat kamu menyalakan suara video, dan untuk efek suara serta musik Latihan.</p></div>
@@ -146,7 +146,7 @@ window.GLSET = (() => {
     /* navigasi bagian: gulir, bukan ganti hash (hash dipakai router) */
     const nav = $(".gst-nav", root), secs = $$(".gst-s", root);
     nav.addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (!b) return; const t = $("#" + b.dataset.st, root); const y = t.getBoundingClientRect().top + scrollY - (innerWidth <= 760 ? 130 : 90);
-      try { window.__lenis ? window.__lenis.scrollTo(y, { immediate: GLP.reduced() }) : scrollTo({ top: y, behavior: GLP.reduced() ? "auto" : "smooth" }) } catch (_) { scrollTo(0, y) }
+      GLGERAK.gulir(y);
       t.querySelector("h2").setAttribute("tabindex", "-1"); t.querySelector("h2").focus({ preventScroll: true }) });
     if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("[data-st]", nav).forEach(b => b.toggleAttribute("aria-current", b.dataset.st === e.target.id)) }), { rootMargin: "-30% 0px -60% 0px" }); secs.forEach(s => io.observe(s)) }
 
@@ -163,22 +163,25 @@ window.GLSET = (() => {
       inp.value = v; sync(); try { window.greet && greet() } catch (_) {} say(`Nama disimpan. Halo, ${first(v)}!`) };
 
     /* sakelar dan pilihan */
-    root.addEventListener("click", e => {
+    /* dipasang di isi halaman, bukan di #pg yang menetap: kalau di #pg, tiap kunjungan menambah pendengar dan sakelar berbalik dua kali */
+    const isi = $(".gst", root);
+    isi.addEventListener("click", e => {
       const s = e.target.closest(".gst-sw"); if (s) { const on = s.getAttribute("aria-checked") !== "true"; s.setAttribute("aria-checked", on); setPref(s.dataset.p, on); return }
       const r = e.target.closest('.gst-seg [role="radio"]'); if (r) pick(r);
     });
-    root.addEventListener("keydown", e => { const r = e.target.closest('.gst-seg [role="radio"]'); if (!r || !/Arrow(Left|Right|Up|Down)/.test(e.key)) return; e.preventDefault();
+    isi.addEventListener("keydown", e => { const r = e.target.closest('.gst-seg [role="radio"]'); if (!r || !/Arrow(Left|Right|Up|Down)/.test(e.key)) return; e.preventDefault();
       const all = $$('[role="radio"]', r.parentNode), i = all.indexOf(r), n = all[(i + (/Right|Down/.test(e.key) ? 1 : all.length - 1)) % all.length]; pick(n); n.focus() });
     function pick(r) { $$('[role="radio"]', r.parentNode).forEach(b => { const on = b === r; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1 }); setPref(r.dataset.p, r.dataset.val) }
     function setPref(k, v) {
       if (k === "sfx" || k === "music") { try { GLX.ui.SND.set(k, v) } catch (_) {} return say(v ? "Dinyalakan." : "Dimatikan.") }
+      const lama = GLP.reduced();
       GLP.set({ [k]: v });
-      /* animasi dibaca sekali saat modul dimuat (Lenis, GSAP, parallax, transisi halaman): muat ulang supaya berlaku di semua bagian */
-      if (k === "anim" || k === "motion") {
-        try { sessionStorage.setItem("gl-flash", k === "anim" ? (v ? "Animasi antarmuka dinyalakan." : "Animasi antarmuka dimatikan.") : (v ? "Gerakan dikurangi." : "Gerakan kembali normal.")); sessionStorage.setItem("gl-flash-to", k === "anim" ? "st-tampilan" : "st-akses") } catch (_) {}
+      /* sebagian modul membaca preferensi gerakan sekali saat dimuat, jadi masuk atau keluar dari mode Dikurangi memuat ulang halaman */
+      if (k === "gerak" && lama !== GLP.reduced()) {
+        try { sessionStorage.setItem("gl-flash", v === "dikurangi" ? "Gerakan dikurangi." : `Mode gerakan ${v} dipakai.`); sessionStorage.setItem("gl-flash-to", "st-akses") } catch (_) {}
         setTimeout(() => location.reload(), 150); return;
       }
-      const msg = { theme: { light: "Tema terang dipakai.", dark: "Tema gelap dipakai.", system: "Tema mengikuti perangkat." }[v], text: v === "besar" ? "Teks diperbesar." : "Ukuran teks normal." }[k];
+      const msg = { theme: { light: "Tema terang dipakai.", dark: "Tema gelap dipakai.", system: "Tema mengikuti perangkat." }[v], text: v === "besar" ? "Teks diperbesar." : "Ukuran teks normal.", gerak: `Mode gerakan ${v} dipakai.` }[k];
       say(msg || (v ? "Dinyalakan." : "Dimatikan."));
     }
 
@@ -219,8 +222,8 @@ window.GLSET = (() => {
 
     /* reset dengan modal konfirmasi */
     const modal = $("#st-modal", root), box = $(".gst-mbox", modal); let back = null;
-    const openM = () => { back = document.activeElement; modal.hidden = false; requestAnimationFrame(() => modal.classList.add("on")); $("#st-m-x", modal).focus(); try { window.__lenis && window.__lenis.stop() } catch (_) {} };
-    const closeM = () => { modal.classList.remove("on"); modal.hidden = true; try { window.__lenis && window.__lenis.start() } catch (_) {} back && back.focus() };
+    const openM = () => { back = document.activeElement; modal.hidden = false; requestAnimationFrame(() => modal.classList.add("on")); $("#st-m-x", modal).focus(); GLGERAK.kunci(true); };
+    const closeM = () => { modal.classList.remove("on"); modal.hidden = true; GLGERAK.kunci(false); back && back.focus() };
     $("#st-reset", root).onclick = openM; $("#st-m-x", modal).onclick = closeM;
     $("#st-m-ok", modal).onclick = () => { const b = $("#st-m-ok", modal); b.disabled = true; b.textContent = "Mereset…"; if (!resetProgress()) { b.disabled = false; b.textContent = "Ya, reset progres"; closeM() } };
     modal.addEventListener("click", e => { if (e.target === modal) closeM() });
@@ -230,7 +233,7 @@ window.GLSET = (() => {
 
   /* pesan setelah muat ulang (mis. sesudah reset) */
   addEventListener("load", () => { let m = null, to = null; try { m = sessionStorage.getItem("gl-flash"); to = sessionStorage.getItem("gl-flash-to"); sessionStorage.removeItem("gl-flash"); sessionStorage.removeItem("gl-flash-to") } catch (e) {}
-    if (to) setTimeout(() => { const t = document.getElementById(to); if (t) { const y = t.getBoundingClientRect().top + scrollY - 90; try { window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y) } catch (_) { scrollTo(0, y) } } }, 700);
+    if (to) setTimeout(() => { const t = document.getElementById(to); if (t) { const y = t.getBoundingClientRect().top + scrollY - 90; GLGERAK.gulir(y, { segera: true }) } }, 700);
     if (m) setTimeout(() => say(m), 900) });
   return { html, bind, checkName };
 })();

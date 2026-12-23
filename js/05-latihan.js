@@ -164,13 +164,13 @@ function quizClick(e){const b=e.target.closest("[data-qz]");if(!b)return;const a
  else if(a==="drop"||a==="home"){QZ=null;SND.play("tap");drawQuiz(true)}}
 
 /* ---------- overlay layar penuh ---------- */
-function ovOpen(){if(!OV){OV=document.createElement("div");OV.id="gqz";OV.className="gq";OV.hidden=true;OV.setAttribute("role","dialog");OV.setAttribute("aria-modal","true");OV.setAttribute("aria-label","Kuis GrowthLab");OV.setAttribute("data-lenis-prevent","");
+function ovOpen(){if(!OV){OV=document.createElement("div");OV.id="gqz";OV.className="gq";OV.hidden=true;OV.setAttribute("role","dialog");OV.setAttribute("aria-modal","true");OV.setAttribute("aria-label","Kuis GrowthLab");
   OV.innerHTML=`<div class="gq-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="gq-in" id="gqin"></div>`;document.body.appendChild(OV);OV.addEventListener("click",ovClick)}
  if(OV._open)return;clearTimeout(OV._t);OV._open=true;OV.hidden=false;document.documentElement.classList.add("gx-lock");
  INERT=qa("body>*").filter(e=>e!==OV&&!/^(SCRIPT|STYLE|CANVAS)$/.test(e.tagName)&&!e.inert&&!e.classList.contains("toast")&&!e.classList.contains("cf"));INERT.forEach(e=>e.inert=true);
- try{window.__lenis&&window.__lenis.stop()}catch(_){}OV.scrollTop=0;requestAnimationFrame(()=>OV.classList.add("on"))}
+ GLGERAK.kunci(true);OV.scrollTop=0;requestAnimationFrame(()=>OV.classList.add("on"))}
 function ovClose(silent){if(!OV||!OV._open)return;OV._open=false;qTimerStop();SND.music(null);const c=q("#gqcf");c&&c.remove();OV.classList.remove("on");INERT.forEach(e=>e.inert=false);INERT=[];document.documentElement.classList.remove("gx-lock");
- try{window.__lenis&&window.__lenis.start()}catch(_){}
+ GLGERAK.kunci(false);
  OV._t=setTimeout(()=>{if(!OV._open){OV.hidden=true;q("#gqin").innerHTML=""}},rmq()?0:320);
  if(QZ&&!QZ.list)QZ=null;if(!silent){drawQuiz(true);const f=q("#ltp");f&&f.focus({preventScroll:true})}}
 const ovOn=()=>!!(OV&&OV._open);
@@ -324,12 +324,12 @@ let DD=null,DR=null,supp=false,DTI=0;
    (leluhur ber-overflow/transform di sebagian browser membuat position:fixed tidak menutupi layar); dipakai juga oleh simulasi */
 window.GLLTP={lift(p,on){if(on&&!p._ph){p._ph=document.createComment("ltp");p.before(p._ph);document.body.appendChild(p)}else if(!on&&p._ph){if(p._ph.isConnected)p._ph.replaceWith(p);else p.remove();p._ph=null}},
  /* panel lama yang tertinggal di <body> (misalnya halaman sudah diganti) dikembalikan atau dibuang */
- home(keep){document.querySelectorAll("body>#ltp").forEach(x=>{if(keep&&x._ph&&x._ph.isConnected)return;if(x._ph&&x._ph.isConnected)x._ph.replaceWith(x);else x.remove();x._ph=null;x.classList.remove("sv-full","dd-full");document.documentElement.classList.remove("gx-lock");try{window.__lenis&&__lenis.start()}catch(_){}})}};
+ home(keep){document.querySelectorAll("body>#ltp").forEach(x=>{if(keep&&x._ph&&x._ph.isConnected)return;if(x._ph&&x._ph.isConnected)x._ph.replaceWith(x);else x.remove();x._ph=null;x.classList.remove("sv-full","dd-full");document.documentElement.classList.remove("gx-lock");GLGERAK.kunci(false)})}};
 function ddFull(on){GLLTP.home(!!on);const p=q("#ltp");if(!p)return;on=!!on&&cur==="dnd";if(p.classList.contains("dd-full")===on)return;GLLTP.lift(p,on);
  /* panel dipindah ke <body> selama layar penuh (sama seperti simulasi, js/06-sim-view.js) supaya tidak terpotong leluhurnya */
 
  p.classList.toggle("dd-full",on);document.documentElement.classList.toggle("gx-lock",on);
- try{const l=window.__lenis;l&&(on?l.stop():l.start())}catch(_){}p.scrollTop=0}
+ GLGERAK.kunci(on);p.scrollTop=0}
 function ddOpen(id){const lx=LK("dnd",id);ddStart(id);DD.full=lx.ok}
 function ddStart(id){const S=GLD.DND.find(s=>s.id===id)||GLD.DND[0],ord=S.mode==="order";let seq=mix(S.items.map((_,i)=>i));
  if(ord)for(let t=0;t<8&&seq.every((v,j)=>S.items[v].k===String(j+1));t++)seq=mix(seq);
@@ -410,7 +410,7 @@ function ddMove(e){if(!DR||e.pointerId!==DR.id)return;if(!DR.on){const m=Math.hy
 function dragBegin(){const r=DR.el.getBoundingClientRect(),g=DR.el.cloneNode(true);g.classList.add("gd-ghost");g.classList.remove("sel","ok","no","show");g.removeAttribute("data-i");g.removeAttribute("tabindex");g.setAttribute("aria-hidden","true");
  g.style.width=r.width+"px";g.style.height=r.height+"px";DR.dx=DR.x-r.left;DR.dy=DR.y-r.top;DR.px=r.left;DR.py=r.top;DR.rot=0;DR.s=1;DR.cx=DR.x;DR.cy=DR.y;
  g.style.transform=`translate(${r.left}px,${r.top}px)`;document.body.appendChild(g);DR.g=g;DR.on=true;DR.el.classList.add("gd-ph");document.body.classList.add("dnd-on");const w=q(".gd");w&&w.classList.add("dragging");
- if(DD.sel!=null){DD.sel=null;qa(".gd-card.sel").forEach(c=>c.classList.remove("sel"))}try{window.__lenis&&window.__lenis.stop()}catch(_){}SND.play("pick");ddTimerGo();requestAnimationFrame(dragLoop)}
+ if(DD.sel!=null){DD.sel=null;qa(".gd-card.sel").forEach(c=>c.classList.remove("sel"))}GLGERAK.kunci(true);SND.play("pick");ddTimerGo();requestAnimationFrame(dragLoop)}
 function dragLoop(){if(!DR||!DR.on)return;const k=rmq()?1:.36,tx=DR.cx-DR.dx,ty=DR.cy-DR.dy,nx=DR.px+(tx-DR.px)*k,ny=DR.py+(ty-DR.py)*k,vx=nx-DR.px;DR.px=nx;DR.py=ny;
  DR.rot+=(clamp(vx*1.2,-14,14)-DR.rot)*.2;DR.s+=(1.06-DR.s)*.25;DR.g.style.transform=`translate(${nx}px,${ny}px) rotate(${rmq()?0:DR.rot}deg) scale(${rmq()?1:DR.s})`;
  /* gulir otomatis di tepi layar; di layar penuh yang digulir adalah panel #ltp, bukan halaman */
@@ -423,7 +423,7 @@ function rankOver(){const L=q(".gd-rank");if(!L||!DR)return;const all=qa(".gd-ca
 function landGhost(g,to,cb){if(rmq()||!to||!to.isConnected){g.remove();cb();return}const b=to.getBoundingClientRect();
  const an=g.animate([{transform:g.style.transform},{transform:`translate(${b.left}px,${b.top}px) rotate(0deg) scale(1)`}],{duration:300,easing:"cubic-bezier(.2,.9,.3,1.1)",fill:"forwards"});const end=()=>{g.remove();cb()};an.finished.then(end,end)}
 function ddUp(e){if(!DR||e.pointerId!==DR.id)return;const d=DR;DR=null;clearTimeout(d.hold);if(!d.on)return;supp=true;setTimeout(()=>supp=false,0);
- document.body.classList.remove("dnd-on");const w=q(".gd");w&&w.classList.remove("dragging");qa(".gd .dz.over").forEach(x=>x.classList.remove("over"));try{window.__lenis&&window.__lenis.start()}catch(_){}
+ document.body.classList.remove("dnd-on");const w=q(".gd");w&&w.classList.remove("dragging");qa(".gd .dz.over").forEach(x=>x.classList.remove("over"));GLGERAK.kunci(false);
  const cancel=e.type==="pointercancel";
  if(DD.ord){const ids=qa(".gd-rank .gd-card").map(c=>+c.dataset.i),ch=ids.some((v,j)=>v!==DD.seq[j]);
   landGhost(d.g,d.el,()=>{d.el.classList.remove("gd-ph");if(ch){DD.seq=ids;DD.moves++;ddDirty();drawDD();live(`Dipindah ke posisi ${ids.indexOf(d.i)+1} dari ${ids.length}.`)}});SND.play(ch?"drop":"back");return}
@@ -478,7 +478,7 @@ function nilaiHTML(){const d=load();if(!syarat(d).ok)return lockHTML(d);const H=
   <button class="chip" data-n="reset">Hapus semua hasil latihan</button></div>`}
 let nlIO=null;
 function nilaiFx(box){if(!box||rmq()||!("IntersectionObserver" in window))return;nlIO&&nlIO.disconnect();nlIO=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;nlIO.disconnect();
- qa("[data-cu]",box).forEach(el=>countUp(el,+el.dataset.cu,{d:1300}));qa(".nl-c,.nl-tw,.nl-f,.nl-k",box).forEach((e,i)=>A(e,UP,{duration:560,delay:120+i*80}));setTimeout(()=>box.classList.add("go"),200)},{threshold:.25});nlIO.observe(box)}
+ qa("[data-cu]",box).forEach(el=>countUp(el,+el.dataset.cu,{d:600}));qa(".nl-c,.nl-tw,.nl-f,.nl-k",box).forEach((e,i)=>A(e,UP,{duration:260,delay:i*35}));setTimeout(()=>box.classList.add("go"),80)},{threshold:.25});nlIO.observe(box)}
 /* kartu hasil cetak / PDF (revisi 2026-11-06): kop navy + logo, panel nilai akhir, rincian, tanda tangan */
 function cetak(){const d=load(),H=hitung(d),K=H.ki!=null?GLD.KATEGORI[H.ki]:null;let nm="";try{nm=(q("#nlname").value||"").trim();const u=JSON.parse(localStorage.getItem("gl-ui")||"{}");u.nama=nm;localStorage.setItem("gl-ui",JSON.stringify(u))}catch(_){}
  let n=0;try{n=done.size}catch(_){}const tot=GLD.COURSE.chapters.reduce((a,c)=>a+c.l.length,0),P=GLD.PASS_MCQ;
@@ -511,7 +511,7 @@ function nilaiClick(e){const b=e.target.closest("[data-n]");if(b&&b.dataset.n===
    TAB & MOUNT
    ================================================================== */
 const TABS=[["kuis","Kuis"],["dnd","Drag & Drop"],["sim","Simulasi"]];let cur="kuis";
-function scrollTop(){const t=q(".lx-tabs");if(t){const y=t.getBoundingClientRect().top+scrollY-(innerWidth>760?56:90);/* 2026-11-14: di desktop tidak ada navbar atas lagi (sidebar) */if(Math.abs(scrollY-y)>40)try{window.__lenis?window.__lenis.scrollTo(y,{immediate:rmq(),force:true}):scrollTo(0,y)}catch(_){scrollTo(0,y)}}}
+function scrollTop(){const t=q(".lx-tabs");if(t){const y=t.getBoundingClientRect().top+scrollY-(innerWidth>760?56:90);/* 2026-11-14: di desktop tidak ada navbar atas lagi (sidebar) */if(Math.abs(scrollY-y)>40)GLGERAK.gulir(y)}}
 function tab(t,user){const prev=cur;cur=TABS.some(x=>x[0]===t)?t:"kuis";qa(".lx-tabs [role=tab]").forEach(b=>{const on=b.dataset.t===cur;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});tabsStat();
  const p=q("#ltp");if(!p)return;p.setAttribute("aria-labelledby","lt-"+cur);p.dataset.cur=cur;
  if(prev!==cur||!user){if(cur!=="sim")GLSV.stop();if(cur!=="dnd"){ddTimerStop();ddFull(false);if(DD)DD.full=false}}

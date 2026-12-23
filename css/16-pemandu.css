@@ -1,5 +1,5 @@
 /* ===== hint melayang pemandu pelajaran (revisi 2026-11-06) ===== */
-.gph{position:fixed;left:0;top:0;z-index:85;width:min(320px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:12px 34px 12px 12px;border-radius:18px;background:#16124a;color:#eef0ff;box-shadow:0 18px 40px -14px rgba(10,16,60,.55);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.gph{position:fixed;left:0;top:0;z-index:85;width:min(320px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:12px 34px 12px 12px;border-radius:18px;background:#16124a;color:#eef0ff;box-shadow:0 18px 40px -14px rgba(10,16,60,.55);cursor:pointer;opacity:0;pointer-events:none;transition:opacity var(--g-hover)}
 .gph.on{opacity:1;pointer-events:auto;animation:gphIn .45s cubic-bezier(.34,1.5,.64,1)}
 .gph.on:not(.off) .gph-tx{animation:gphBob 2.4s ease-in-out infinite}
 .gph.off{opacity:0;pointer-events:none}
@@ -21,7 +21,7 @@
 /* garis putus-putus berdenyut di bagian yang dituju */
 .gph-tgt{outline:2.5px dashed #ffb11f;outline-offset:6px;border-radius:14px;animation:gphTgt 1.6s ease-in-out infinite}
 /* pil di tepi layar saat target di luar layar */
-.gph-pill{position:fixed;left:50%;bottom:22px;z-index:85;transform:translate(-50%,30px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 140px);padding:10px 16px;border:0;border-radius:99px;background:#16124a;color:#fff;font:600 .82rem/1.25 var(--sans,sans-serif);box-shadow:0 14px 30px -10px rgba(10,16,60,.55);cursor:pointer;transition:transform .35s cubic-bezier(.34,1.5,.64,1),opacity .25s}
+.gph-pill{position:fixed;left:50%;bottom:22px;z-index:85;transform:translate(-50%,30px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 140px);padding:10px 16px;border:0;border-radius:99px;background:#16124a;color:#fff;font:600 .82rem/1.25 var(--sans,sans-serif);box-shadow:0 14px 30px -10px rgba(10,16,60,.55);cursor:pointer;transition:transform var(--g-isi) var(--e),opacity var(--g-hover)}
 .gph-pill.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .gph-pill.up{bottom:auto;top:96px}.gph-pill.up .gph-arr{transform:rotate(180deg)}
 .gph-pill b{color:#ffc83d;font-weight:700}

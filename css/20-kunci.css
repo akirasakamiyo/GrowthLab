@@ -1,5 +1,5 @@
 /* kunci latihan (2026-11-11): kuis, drag & drop, dan simulasi terkunci sampai pelajaran bab terkait selesai */
-.lk-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;padding:9px 14px;border:2px solid #0a1a6b;border-radius:10px;background:#ffd23f;color:#0a1a6b!important;font:800 .88rem/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #0a1a6b;transition:transform .15s,box-shadow .15s}
+.lk-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:8px;padding:9px 14px;border:2px solid #0a1a6b;border-radius:10px;background:#ffd23f;color:#0a1a6b!important;font:800 .88rem/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #0a1a6b;transition:transform var(--g-mikro),box-shadow var(--g-mikro)}
 .lk-go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0a1a6b}
 .lk-go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gq-mtag .gi,.gq-rt small .gi,.gs-fn .gi{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:5px}

@@ -13,6 +13,7 @@ Butuh Node.js. Untuk tes browser, pasang Playwright sekali: `npm i playwright@1.
 | `node tests/t-smoke.js chrome 1280` | Semua halaman tanpa error console |
 | `node tests/t-tur.js chrome 1280 800` | Panduan interaktif: semua langkah (letak kartu, sorotan, fokus), Kembali, keyboard, muat ulang, tombol Kembali browser, gulir, ubah ukuran, target hilang, jeda, pengulangan (tambahkan `reduce`, `dark`, atau `selesai`) |
 | `t-warna.js` | Mode warna di Pengaturan: pratinjau, simpan, batal, reset, kontras WCAG, dan jarak warna benar/salah setelah simulasi buta warna |
+| `node tests/t-gerak.js chrome 1280 800` | Sistem gerak: lama transisi, isi masuk, tiga mode gerakan, `prefers-reduced-motion`, gulir, frame lambat |
 | `node tests/t-touch.js` | Gestur sentuh drag-and-drop |
 | `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
 

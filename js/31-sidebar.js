@@ -71,7 +71,6 @@
   const fly = document.createElement("div"); fly.className = "sbn-fly"; fly.hidden = true;
   $("header.nav").after(side, dim, tip, fly);
   body.classList.add("sbx");
-  side.setAttribute("data-lenis-prevent", "");
 
   /* ---------- ciutkan / bentangkan (desktop) ---------- */
   const tg = $("#sbn-tg");
@@ -145,7 +144,7 @@
     e.preventDefault(); e.stopPropagation(); setOpen(false, true);
     const go = () => { const n = $("#nilai-sec"); if (n && !n.closest("[hidden]")) n.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" }) };
     if (/^#\/latihan\/?$/.test(location.hash)) { go(); return }
-    location.hash = "#/latihan"; setTimeout(go, 1300);   /* tunggu tirai transisi (520 ms) dan Lenis aktif lagi (650 ms) */
+    location.hash = "#/latihan"; setTimeout(go, 500);   /* setelah transisi halaman selesai */
   }, true);
 
   /* ---------- angka progres Materi + kartu profil ---------- */

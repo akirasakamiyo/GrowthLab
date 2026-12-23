@@ -6,8 +6,7 @@
 /* Link/logo ke halaman yang sedang dibuka dulu tidak berbuat apa-apa (hash sama = tidak ada hashchange). Sekarang menggulir ke atas. */
 document.addEventListener("click",e=>{if(e.button)return;const a=e.target.closest&&e.target.closest('a[href^="#/"],[data-go]');if(!a)return;
  const want=a.matches("[data-go]")?"#/":a.getAttribute("href"),now=location.hash||"#/";if(want!==now||scrollY<4)return;
- const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
- try{window.__lenis?window.__lenis.scrollTo(0,{duration:1,immediate:rm,force:true}):scrollTo({top:0,behavior:rm?"auto":"smooth"})}catch(_){scrollTo(0,0)}});
+ GLGERAK.gulir(0)});
 (()=>{if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
 const GEO=/^(transform|translate|rotate|scale|padding|margin|top|left|right|bottom|inset|width|height)/,bases=new Set(),done=new WeakSet();
 const fix=rules=>{for(const r of [...rules]){if(r.cssRules&&!r.selectorText){fix(r.cssRules);continue}

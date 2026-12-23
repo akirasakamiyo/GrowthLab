@@ -18,7 +18,7 @@ article h2{font-size:clamp(1.7rem,3vw,2.3rem)}.card h3{font-size:clamp(1.35rem,2
 article,.side,.panel,#cart,.card,.feat,.frame,.lx-tabs button{border:2px solid var(--ink,#0a1a6b)!important;border-radius:16px!important;box-shadow:6px 6px 0 var(--ink,#0a1a6b)!important}
 .card:hover,.feat:hover{box-shadow:9px 9px 0 var(--ink,#0a1a6b)!important}
 /* 6. tiga kartu bab tidak lagi kembar: miring sedikit seperti kertas yang ditempel */
-#grid .card{rotate:-1.2deg;transition:rotate .35s var(--e),box-shadow .3s}
+#grid .card{rotate:-1.2deg;transition:rotate var(--g-isi) var(--e),box-shadow var(--g-hover)}
 #grid .card:nth-child(2){rotate:.9deg}#grid .card:nth-child(3){rotate:-.5deg}
 #grid .card:hover{rotate:0deg}
 /* 7. tombol tanya: kertas tempel, bukan pil oranye chatbot */
@@ -47,14 +47,14 @@ svg.chalk{width:100%;height:auto;display:block;overflow:visible}
 .hero #hero-art{align-self:center}
 .hs{position:relative;width:min(400px,100%);height:420px;margin:0 auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:0}
 .hs:focus-visible .p0{outline:3px solid #ffd23f;outline-offset:4px}
-.hs-c{position:absolute;left:0;right:0;top:56px;height:350px;border:2.5px solid #0a1a6b;border-radius:16px;box-shadow:8px 8px 0 #0a1a6b;overflow:hidden;background:#fffdf6;color:#0a1a6b;transition:transform .55s var(--e,cubic-bezier(.2,.72,.24,1));cursor:pointer}
-.hs-c.p0{z-index:3;transform:rotate(-1.5deg);cursor:grab}.hs-c.p0.drag{transition:none;cursor:grabbing}.hs-c.fly{transition:transform .23s ease-in}
+.hs-c{position:absolute;left:0;right:0;top:56px;height:350px;border:2.5px solid #0a1a6b;border-radius:16px;box-shadow:8px 8px 0 #0a1a6b;overflow:hidden;background:#fffdf6;color:#0a1a6b;transition:transform var(--g-isi) var(--e,var(--e));cursor:pointer}
+.hs-c.p0{z-index:3;transform:rotate(-1.5deg);cursor:grab}.hs-c.p0.drag{transition:none;cursor:grabbing}.hs-c.fly{transition:transform var(--g-hover) ease-in}
 .hs-c.p1{z-index:2;transform:translate(58px,-56px) rotate(7deg)}
 .hs-c.p2{z-index:1;transform:translate(-52px,-40px) rotate(-6deg)}
 .hs:hover .hs-c.p1{transform:translate(110px,-70px) rotate(12deg)}
 .hs:hover .hs-c.p2{transform:translate(-100px,-52px) rotate(-11deg)}
 .hs:hover .hs-c.p0:not(.drag){transform:rotate(0)}
-.hs-peek{position:absolute;inset:0;z-index:2;background:var(--c1);color:var(--fg);padding:14px 18px;display:flex;flex-direction:column;gap:3px;transition:opacity .35s}
+.hs-peek{position:absolute;inset:0;z-index:2;background:var(--c1);color:var(--fg);padding:14px 18px;display:flex;flex-direction:column;gap:3px;transition:opacity var(--g-isi)}
 .hs-c.p0 .hs-peek{opacity:0;pointer-events:none}
 .hs-c.p1 .hs-peek{align-items:flex-end;text-align:right}
 .hs-peek small{font:700 .78rem/1 "DM Sans",system-ui,sans-serif;opacity:.85}
@@ -66,11 +66,11 @@ svg.chalk{width:100%;height:auto;display:block;overflow:visible}
 .hs-next{margin:0;font-size:.95rem;line-height:1.4;color:#3d4a86}.hs-next b{color:#0a1a6b}
 .hs-bar{display:block;width:100%;height:12px;border:2px solid #0a1a6b;border-radius:99px;overflow:hidden;background:#fff}
 .hs-bar i{display:block;height:100%;width:calc(var(--p)*100%);background:#ffd23f}
-.hs-go{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:10px 16px;border:2px solid #0a1a6b;border-radius:10px;background:#ffd23f;color:#0a1a6b;font:800 .92rem/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #0a1a6b;transition:transform .15s,box-shadow .15s}
+.hs-go{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding:10px 16px;border:2px solid #0a1a6b;border-radius:10px;background:#ffd23f;color:#0a1a6b;font:800 .92rem/1 "DM Sans",system-ui,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #0a1a6b;transition:transform var(--g-mikro),box-shadow var(--g-mikro)}
 .hs-go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0a1a6b}
 .hs-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hs-dots{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px}
-.hs-dots button{width:12px;height:12px;border-radius:99px;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.hs-dots button{width:12px;height:12px;border-radius:99px;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;transition:width var(--g-hover),background var(--g-hover)}
 .hs-dots button[aria-selected=true]{width:30px;background:#ffd23f;border-color:#ffd23f}
 .hs-dots span{margin-left:8px;font:600 .82rem/1 "DM Sans",system-ui,sans-serif;color:rgba(255,255,255,.75)}
 @media(prefers-reduced-motion:reduce){.hs-c,.hs-peek{transition:none}}
@@ -80,7 +80,7 @@ svg.chalk{width:100%;height:auto;display:block;overflow:visible}
 /* hero dirapikan (2026-11-07): judul lebih kecil, "lamar kerja." putih dengan coretan stabilo kuning, tanpa garis grid */
 .hero h1{font-size:clamp(3.4rem,min(9vw,12vh),7rem)!important;line-height:.92!important}
 .hero h1 em,.hero h1 em *{color:#fff!important}
-.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C40 6 80 15 120 9s60 2 77 1' fill='none' stroke='%23ffd23f' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") 0 92%/0% .2em no-repeat;padding-bottom:.06em;transition:background-size .7s cubic-bezier(.2,.72,.24,1) 1.1s}
+.hero h1 em{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 12C40 6 80 15 120 9s60 2 77 1' fill='none' stroke='%23ffd23f' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") 0 92%/0% .2em no-repeat;padding-bottom:.06em;transition:background-size var(--g-progres) var(--e) 1.1s}
 .hero h1 .w:nth-child(5) em{transition-delay:1.5s}
 .hero.in h1 em,.hero .in h1 em,.hero h1.in em{background-size:100% .2em}
 .hero .lead{max-width:34rem;font-size:1.15rem}
@@ -103,7 +103,7 @@ body:before{opacity:0!important}
 .phr h1{line-height:1.06!important;margin-bottom:24px!important}.phr h1 em{padding-bottom:.1em;background-size:100% .2em}
 /* pilihan mode kuis disusun ulang (2026-11-07): Gabungan di kiri sebagai pilihan utama, latihan per bab berupa daftar di kanan */
 .gq-modes2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
-.gq-main,button.gq-row{font:inherit;text-align:left;cursor:pointer;border:2.5px solid #0a1a6b;border-radius:16px;box-shadow:6px 6px 0 #0a1a6b;transition:transform .15s,box-shadow .15s}
+.gq-main,button.gq-row{font:inherit;text-align:left;cursor:pointer;border:2.5px solid #0a1a6b;border-radius:16px;box-shadow:6px 6px 0 #0a1a6b;transition:transform var(--g-mikro),box-shadow var(--g-mikro)}
 .gq-main:hover,button.gq-row:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #0a1a6b}
 .gq-main:active,button.gq-row:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0a1a6b}
 .gq-main{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:26px;background:var(--qp,#c2410c);color:#fff}
@@ -133,9 +133,9 @@ button.gq-row .gq-play{margin:0;flex:none;background:#ffd23f;color:#0a1a6b;borde
 .gd-tot b{font:800 1.05rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:#0a1a6b}
 .gd-tot .gi,.gd-stars .gi,.gd-goal .gi,.gd-rs-st .gi{width:18px;height:18px;fill:#ffc83d;stroke:#0a1a6b;stroke-width:1.6}
 .gd-lvbar{flex:1;min-width:120px;height:10px;border:2px solid #0a1a6b;border-radius:99px;overflow:hidden;background:#fff}
-.gd-lvbar i{display:block;height:100%;width:calc(var(--p)*100%);background:#ffc83d;transition:width .8s}
+.gd-lvbar i{display:block;height:100%;width:calc(var(--p)*100%);background:#ffc83d;transition:width var(--g-progres)}
 .gd-lvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gd-lv .gd-set{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 12px;align-items:center;text-align:left;padding:12px 14px!important;border:2.5px solid #0a1a6b!important;border-radius:14px!important;background:#fff!important;color:#0a1a6b!important;box-shadow:4px 4px 0 #0a1a6b;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s;min-width:0}
+.gd-lv .gd-set{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 12px;align-items:center;text-align:left;padding:12px 14px!important;border:2.5px solid #0a1a6b!important;border-radius:14px!important;background:#fff!important;color:#0a1a6b!important;box-shadow:4px 4px 0 #0a1a6b;font:inherit;cursor:pointer;transition:transform var(--g-mikro),box-shadow var(--g-mikro);min-width:0}
 .gd-lv .gd-set:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0a1a6b}
 .gd-lv .gd-set[aria-pressed=true]{background:#0a1a6b!important;color:#fff!important}
 .gd-lvn{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:2px solid currentColor;font:800 1.15rem/1 "Bricolage Grotesque",system-ui,sans-serif}

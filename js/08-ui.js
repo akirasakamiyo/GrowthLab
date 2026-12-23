@@ -333,7 +333,7 @@ function note(box,i,j){const k=i+"-"+j;box.textContent="";const ta=h("textarea",
  box.append(h("span",{class:"mono",html:ico("note","ico isg")+" Catatan pribadiku"}),ta,st)}
 function toc(art){const nav=q(".toc",art);if(!nav)return;nav.textContent="";const hs=qa("h2[id], .lab[id], .uji[id], .cek[id]",art);
  nav.append(h("span",{class:"mono"},"Di pelajaran ini"),h("div",{class:"toc-l"},hs.map(x=>{const lab=x.tagName==="H2"?x.textContent.trim():(x.classList.contains("cek")?"✓ Cek cepat":x.classList.contains("uji")?"◆ Uji pemahaman":"★ "+(x.dataset.title||"Coba sendiri"));
-  const b=h("button",{type:"button",class:"chip"+(x.tagName==="H2"?"":" t2")},lab);b.onclick=()=>{const y=Math.max(0,x.getBoundingClientRect().top+scrollY-110);try{if(window.__lenis){window.__lenis.scrollTo(y,{force:true,immediate:reduce(),onComplete:()=>{const d=x.getBoundingClientRect().top-110;if(Math.abs(d)>14)window.__lenis.scrollTo(scrollY+d,{force:true,duration:.5})}});return}}catch(e){}scrollTo({top:y,behavior:reduce()?"auto":"smooth"})};return b})))}
+  const b=h("button",{type:"button",class:"chip"+(x.tagName==="H2"?"":" t2")},lab);b.onclick=()=>{const y=Math.max(0,x.getBoundingClientRect().top+scrollY-110);GLGERAK.gulir(y)};return b})))}
 function meta(art,i,j){const m=q(".lmeta",art);if(!m)return;const w=(art.textContent||"").split(/\s+/).filter(Boolean).length,min=Math.max(3,Math.round(w/180)),nl=(LABS[i+"-"+j]||[]).length,nc=GLD.CEK.filter(c=>c.b===i&&c.l===j).length;
  const nu=window.GLUJI?GLUJI.count(i,j):0;m.textContent=`Sekitar ${min} menit baca${nl?`, ada ${nl} aktivitas buat dicoba`:""}${nu?`, ${nu} soal uji pemahaman`:""}${nc?` dan ${nc} soal cek cepat`:""}.`}
 function lesson(art,i,j){meta(art,i,j);

@@ -140,7 +140,7 @@ window.GLTUR = (() => {
     }
     y = batas(y, 0, document.documentElement.scrollHeight - innerHeight);
     if (Math.abs(y - scrollY) < 6) return false;
-    try { window.__lenis ? __lenis.scrollTo(y, { duration: .65, immediate: diam(), force: true }) : scrollTo({ top: y, behavior: diam() ? "auto" : "smooth" }) } catch (e) { scrollTo(0, y) }
+    GLGERAK.gulir(y)
     return true;
   }
 
@@ -172,8 +172,8 @@ window.GLTUR = (() => {
       await janji(() => ruteSendiri === null, 1500); if (usang()) return;
       ruteSendiri = null;
     }
-    /* tunggu tirai transisi terbuka dan Lenis aktif lagi (js/17-motion.js menghentikannya 650 ms saat pindah halaman) */
-    await janji(() => !(window.GLTR && GLTR.aktif && GLTR.aktif()) && !(window.__lenis && __lenis.isStopped), 3000); if (usang()) return;
+    /* tunggu transisi halaman selesai (js/32-transisi.js) */
+    await janji(() => !(window.GLTR && GLTR.aktif && GLTR.aktif()), 3000); if (usang()) return;
     let h = null; await janji(() => h = cari(x), T_CARI); if (usang()) return;
 
     const dari = kotak; tween = null; sisi = ""; pasang(h); tulis(x);
@@ -200,7 +200,7 @@ window.GLTUR = (() => {
   /* ---------- kerangka ---------- */
   function bangun() {
     if (akar) return;
-    akar = document.createElement("div"); akar.className = "tur"; akar.setAttribute("data-lenis-prevent-touch", "");
+    akar = document.createElement("div"); akar.className = "tur";
     akar.innerHTML = `<div class="tur-gelap"></div><div class="tur-cincin" aria-hidden="true"></div>
       <section class="tur-kartu" role="dialog" aria-modal="true" aria-labelledby="tur-j" aria-describedby="tur-i">
         <i class="tur-ujung" aria-hidden="true"></i>
