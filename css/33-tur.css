@@ -1,0 +1,82 @@
+/* ==================================================================
+   Panduan interaktif (js/48-tur.js), 2026-12-24. Memakai token dan komponen yang sudah ada:
+   .btn, .labi, Anton untuk judul, DM Sans untuk isi, tepi tinta 2px dan bayangan keras seperti kartu lain.
+   Urutan lapisan: di atas semua panel (400), di bawah tirai transisi halaman (9990) supaya transisi tetap terlihat utuh.
+   ================================================================== */
+.tur{--t-ink:#0a1a6b;--t-bg:#fff;--t-tx:#33407f;--t-off:#dfe3f5;--t-sun:#ffd23f;--t-e:cubic-bezier(.2,.8,.2,1);
+  position:fixed;inset:0;z-index:950;font-family:"DM Sans",var(--sans);animation:turMasuk .3s both}
+html[data-theme=dark] .tur{--t-ink:#eef0ff;--t-bg:#181c42;--t-tx:#c9ccf0;--t-off:#343a75}
+.tur.tutup{opacity:0;pointer-events:none;animation:turKeluar .22s both}
+.tur-gelap{position:absolute;inset:0;background:rgba(6,9,40,.72)}
+.tur[data-fase=sambut] .tur-kartu,.tur[data-fase=selesai] .tur-kartu,.tur[data-fase=sambut] .tur-cincin,.tur[data-fase=selesai] .tur-cincin{display:none}
+/* akar menerima semua klik; hanya langkah "ketuk target" yang membiarkan klik menembus lubang sorotan */
+.tur.ketuk:not(.sibuk){pointer-events:none}
+.tur.ketuk .tur-gelap,.tur.ketuk .tur-kartu{pointer-events:auto}
+
+.tur-cincin{position:absolute;left:0;top:0;opacity:0;pointer-events:none;box-shadow:0 0 0 3px var(--t-sun,#ffd23f),0 0 26px 6px rgba(255,210,63,.45)}
+.tur.ketuk:not(.sibuk) .tur-cincin::after{content:"";position:absolute;inset:-3px;border-radius:inherit;border:3px solid #ffd23f;animation:turDenyut 1.8s var(--t-e) infinite}
+
+/* kartu langkah */
+.tur-kartu{position:absolute;left:0;top:0;width:min(372px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:visible;padding:16px 20px 18px;color:var(--t-ink);background:var(--t-bg);
+  border:2px solid var(--t-ink);border-radius:20px;box-shadow:6px 6px 0 rgba(3,6,30,.55);opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.tur-kartu[data-sisi=atas]{transform:translateY(-10px) scale(.97)}.tur-kartu[data-sisi=kanan]{transform:translateX(12px) scale(.97)}.tur-kartu[data-sisi=kiri]{transform:translateX(-12px) scale(.97)}
+.tur-kartu.on{opacity:1;visibility:visible;transform:none;transition:opacity .24s,transform .34s var(--t-e),visibility 0s}
+.tur-ujung{position:absolute;width:16px;height:16px;background:var(--t-bg);border:solid var(--t-ink);border-width:2px 0 0 2px;border-radius:4px 0 0 0;rotate:45deg}
+.tur-kartu[data-sisi=tengah] .tur-ujung{display:none}
+.tur-kartu[data-sisi=bawah] .tur-ujung{left:calc(var(--p) - 10px);top:-10px}
+.tur-kartu[data-sisi=atas] .tur-ujung{left:calc(var(--p) - 10px);bottom:-10px;rotate:225deg}
+.tur-kartu[data-sisi=kanan] .tur-ujung{left:-10px;top:calc(var(--p) - 10px);rotate:-45deg}
+.tur-kartu[data-sisi=kiri] .tur-ujung{right:-10px;top:calc(var(--p) - 10px);rotate:135deg}
+.tur-atas{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.tur-atas .labi{--k:.75;margin:-4px 0 -2px -4px}
+.tur-no{font:700 .95rem/1 "DM Sans",var(--sans);font-variant-numeric:tabular-nums}
+.tur-lewat{margin-left:auto;min-height:32px;padding:6px 4px;border:0;background:none;color:var(--t-tx);font:600 .86rem/1.2 "DM Sans",var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-color:transparent;cursor:pointer;transition:color .15s,text-decoration-color .15s}
+.tur-lewat:hover{color:var(--t-ink);text-decoration-color:currentColor}
+.tur h2{margin:0;font:400 1.75rem/1.05 Anton,var(--serif);letter-spacing:.01em;text-transform:uppercase;color:var(--t-ink);text-wrap:balance}
+.tur-kartu>p{margin:8px 0 0;font-size:1rem;line-height:1.5;color:var(--t-tx)}
+.tur-kartu .tur-ajak{display:flex;align-items:center;gap:9px;margin-top:12px;font-weight:700;color:var(--t-ink)}
+.tur-ajak[hidden]{display:none}
+.tur-ajak i{width:12px;height:12px;flex:none;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 2px var(--t-ink)}
+.tur-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.tur .btn{justify-content:center;min-height:44px;padding:12px 20px;font-size:.86rem;color:#0a1a6b}
+.tur .btn:not(.p){background:transparent;color:var(--t-ink);box-shadow:inset 0 0 0 2px var(--t-ink)}
+.tur .btn:hover:not(:disabled){color:#fff}
+.tur .btn:active{transform:scale(.95)!important}
+.tur .btn:disabled{opacity:.45;cursor:default}.tur .btn:disabled:before{display:none}
+.tur :focus-visible{outline:3px solid #ff6b3d;outline-offset:3px}
+
+/* bar progres: satu ruas per langkah, terisi dari kiri */
+.tur-bar{display:flex;gap:4px;margin:0 0 14px}
+.tur-bar i{position:relative;flex:1;height:8px;border-radius:2px;background:var(--t-off);overflow:hidden}
+.tur-bar i::after{content:"";position:absolute;inset:0;background:#2b55ff;transform:scaleX(0);transform-origin:0 50%;transition:transform .45s .12s var(--t-e)}
+html[data-theme=dark] .tur-bar i::after{background:#ffd23f}
+.tur-bar i.on::after{transform:none}
+
+/* layar sambutan dan selesai */
+.tur-modal{position:absolute;inset:0;display:grid;place-items:safe center center;padding:16px;overflow:auto}
+.tur-modal:empty{display:none}
+.tur-box{position:relative;width:min(100%,460px);margin-top:64px;padding:58px 30px 26px;text-align:center;color:var(--t-ink);background:var(--t-bg);border:2px solid var(--t-ink);border-radius:26px;box-shadow:8px 8px 0 rgba(3,6,30,.55);animation:turBox .5s cubic-bezier(.22,1,.36,1) both}
+.tur-box>.labi{--k:2.5;position:absolute;left:50%;top:-78px;margin-left:-60px;filter:drop-shadow(0 6px 0 rgba(3,6,30,.35))}
+.tur-box h2{font-size:clamp(2.1rem,8vw,2.7rem)}
+.tur-box p{margin:12px auto 0;max-width:36ch;font-size:1.05rem;line-height:1.5;color:var(--t-tx);text-wrap:pretty}
+.tur-aksi{display:grid;gap:10px;margin-top:22px}
+.tur-aksi .btn{min-height:50px;font-size:.95rem}
+.tur-aksi .tur-lewat{margin:2px auto 0;min-height:36px}
+.tur-bar.penuh{margin:18px 0 0}
+.tur-bar.penuh i::after{animation:turIsi .4s calc(.25s + var(--i)*55ms) var(--t-e) both}
+.tur-pix{position:absolute;left:50%;top:0;z-index:-1}
+.tur-pix i{position:absolute;width:var(--u);height:var(--u);background:var(--c);animation:turPix 1.15s calc(.15s + var(--d)) cubic-bezier(.16,.84,.44,1) both}
+.tur-siar{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+
+@keyframes turMasuk{from{opacity:0}}
+@keyframes turKeluar{from{opacity:1}to{opacity:0}}
+@keyframes turDenyut{0%{transform:none;opacity:.9}70%,100%{transform:scale(1.12,1.22);opacity:0}}
+@keyframes turBox{from{opacity:0;transform:translateY(26px) scale(.95)}}
+@keyframes turIsi{from{transform:scaleX(0)}to{transform:none}}
+@keyframes turPix{0%{transform:none;opacity:0}12%{opacity:1}65%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(140deg);opacity:0}}
+
+@media (max-width:640px){.tur-kartu{padding:14px 16px 16px}.tur-nav .btn{flex:1}.tur-box{padding:54px 20px 20px}}
+/* layar pendek (HP diputar): kartu dipadatkan supaya tidak menutup target */
+@media (max-height:480px){.tur-kartu{padding:12px 16px}.tur-atas{margin-bottom:6px}.tur-bar{margin-bottom:8px}.tur h2{font-size:1.35rem}.tur-kartu>p{font-size:.92rem;margin-top:5px}.tur-nav{margin-top:10px}.tur .btn{min-height:40px;padding:9px 18px}.tur-box{margin-top:44px;padding:36px 24px 14px}.tur-box>.labi{--k:1.6;margin-left:-38px;top:-50px}.tur-box p{margin-top:6px}.tur-aksi{margin-top:12px;gap:6px}.tur-aksi .btn{min-height:42px}}
+/* gerakan dikurangi, dari perangkat atau dari Pengaturan: posisi langsung berpindah, tanpa denyut */
+.tur.diam,.tur.diam *,.tur.diam *::after{animation:none!important;transition:none!important}

@@ -38,6 +38,9 @@
 :where(html.gl-reduce) .gq-ring .v,:where(html.gl-reduce) .gs-needle,:where(html.gl-reduce) .gs-sb i,:where(html.gl-reduce) .nl-bar,:where(html.gl-reduce) .gd-card,:where(html.gl-reduce) .gs-c,:where(html.gl-reduce) .gs-file,:where(html.gl-reduce) .gs-file::before,:where(html.gl-reduce) .gs-c::before{transition:none!important}
 :where(html.gl-reduce) .gs-end .gs-tree path.on{stroke-dashoffset:0;animation:none!important}
 :where(html.gl-reduce) .gs-stamp{opacity:1}
+:where(html.gl-reduce) .gd-path li.cur{transform:none}
+:where(html.gl-reduce) .lx-tabs2 [role=tab],:where(html.gl-reduce) .lx-tabs2 [role=tab]::before,:where(html.gl-reduce) .lt-ic,:where(html.gl-reduce) .lt-st i::after{transition:none}
+:where(html.gl-reduce) .lx-tabs2 [role=tab]:hover,:where(html.gl-reduce) .lx-tabs2 [role=tab]:hover .lt-ic{transform:none}
 /* css/07-simulasi.css */
 :where(html.gl-reduce) #ltp[data-cur=sim]::before,:where(html.gl-reduce) .gs-dots li.c,:where(html.gl-reduce) .gs-tw.on:not(.done)::after,:where(html.gl-reduce) .gs-file,:where(html.gl-reduce) .gv-cs.on .gv-c{animation:none!important}
 :where(html.gl-reduce) .gs-file,:where(html.gl-reduce) .gv-c,:where(html.gl-reduce) .gv-mb i,:where(html.gl-reduce) .gs-fi svg{transition:none!important}

@@ -95,6 +95,8 @@ window.GLSET = (() => {
             ${row("Platform", "Situs web statis (PWA)", "Berjalan di browser, bisa dipasang sebagai aplikasi dan dipakai tanpa internet")}
             ${row("Pengembang", "Kelompok 8", "Teknologi Pendidikan, FIP, Universitas Negeri Jakarta")}
           </dl>
+          <div class="gst-row"><div class="gst-l"><b>Panduan interaktif</b><p>Tur singkat yang menunjukkan fungsi tiap bagian GrowthLab langkah demi langkah. Progres belajarmu tidak berubah.</p></div>
+            <button type="button" class="btn" data-tur>Buka panduan</button></div>
           <div class="gst-row" id="st-pwa"><div class="gst-l"><b>Pasang sebagai aplikasi</b><p id="st-pwa-d"></p></div>
             <button type="button" class="btn" id="st-pwa-b" hidden>Pasang</button></div>
           <p class="gst-more"><a href="#/tentang">Lihat identitas pengembang lengkap</a></p>`)}

@@ -154,5 +154,5 @@ window.GLTR = (() => {
   };
   /* ukuran layar berubah di tengah transisi (HP diputar, jendela dibesarkan): grid lama tidak lagi menutup layar, jadi selesaikan saja */
   addEventListener("resize", () => { if (st) stop() });
-  return { go, label };
+  return { go, label, aktif: () => !!st };
 })();
