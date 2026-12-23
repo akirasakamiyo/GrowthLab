@@ -11,14 +11,14 @@
 .uj-opt:not(:disabled):hover{border-color:#0a1a6b;background:#fff;transform:translateX(2px)}
 .uj-opt:disabled{cursor:default}
 .uj-opt.pick{border-color:#0a1a6b;background:#fff6cf}
-.uj-opt.ok{border-color:#0f8a5f;background:#e3f8ee}.uj-opt.ok b{background:#0f8a5f}
-.uj-opt.no{border-color:#b63c14;background:#fdebe5}.uj-opt.no b{background:#b63c14}
+.uj-opt.ok{border-color:var(--st-ok,#0f8a5f);background:var(--st-ok-bg,#e3f8ee)}.uj-opt.ok b{background:var(--st-ok,#0f8a5f)}
+.uj-opt.no{border-color:#b63c14;background:var(--st-no-bg,#fdebe5)}.uj-opt.no b{background:#b63c14}
 .uj-opt.dim{opacity:.55}
 .uj-opt.key{box-shadow:0 0 0 3px rgba(15,138,95,.25)}
 .uj-fb{display:grid;gap:8px}.uj-fb:empty{display:none}
 .uj-fb p,.uj-fbt{margin:0;border-radius:12px;padding:10px 14px;font-size:.93rem;line-height:1.5}
-.uj-fb .good,.uj-fbt.good{background:#d9f7e8;color:#0b5a3e}
-.uj-fb .bad,.uj-fbt.bad{background:#fde3dc;color:#8a2a10}
+.uj-fb .good,.uj-fbt.good{background:var(--st-ok-bg,#d9f7e8);color:var(--st-ok-tx,#0b5a3e)}
+.uj-fb .bad,.uj-fbt.bad{background:var(--st-no-bg,#fde3dc);color:var(--st-no-tx,#8a2a10)}
 .uj-fb .mid,.uj-fbt.mid{background:#fff3cf;color:#6b4a00}
 .uj-fbt:empty{display:none}
 .uj-i textarea{width:100%;font:inherit;font-size:.95rem;padding:12px 14px;border:2px solid #c9d1e6;border-radius:12px;background:#f7f9ff;resize:vertical}
@@ -30,7 +30,7 @@
 .uj-ck input{width:18px;height:18px;margin-top:2px;accent-color:#0a1a6b}
 .uj-sum:empty{display:none}
 .uj-sum{display:grid;gap:10px;padding:20px 22px;border:2.5px solid #0a1a6b;border-radius:16px;box-shadow:6px 6px 0 #0a1a6b;background:#fff}
-.uj-sum.good{background:#e3f8ee}.uj-sum.mid{background:#fff6cf}.uj-sum.bad{background:#fdebe5}
+.uj-sum.good{background:var(--st-ok-bg,#e3f8ee)}.uj-sum.mid{background:#fff6cf}.uj-sum.bad{background:var(--st-no-bg,#fdebe5)}
 .uj-lv{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .uj-lv b{font:800 1.6rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:#0a1a6b}
 .uj-lv span{font:800 1.1rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:#3d4a86}

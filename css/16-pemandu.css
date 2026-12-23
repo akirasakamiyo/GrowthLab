@@ -14,7 +14,7 @@
 .gph-tx b{font-size:.95rem;line-height:1.25;color:#fff}
 .gph-tx em{font-style:normal;font-size:.78rem;line-height:1.35;color:#c9ccf5}
 .gph-dots{display:flex;gap:5px;margin-top:6px}
-.gph-dots i{width:18px;height:5px;border-radius:9px;background:rgba(255,255,255,.2)}.gph-dots i.ok{background:#1fa463}.gph-dots i.now{background:#ffc83d}
+.gph-dots i{width:18px;height:5px;border-radius:9px;background:rgba(255,255,255,.2)}.gph-dots i.ok{background:var(--st-ok,#1fa463)}.gph-dots i.now{background:#ffc83d}
 .gph-row{margin-top:8px}
 .gph-row button{border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:99px;padding:5px 12px;font:700 .72rem/1 var(--sans,sans-serif);cursor:pointer}
 .gph-x{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:.95rem;line-height:1;cursor:pointer}

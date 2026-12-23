@@ -56,12 +56,12 @@ body.dash #hero-art:hover .promo{transform:none}
 .dsh-board .dgate i{flex:none;width:34px;height:34px;border-radius:9px;border:2.5px dashed #aab2dc;display:grid;place-items:center}
 .dsh-board .dgate i svg{width:18px;height:18px;fill:none;stroke:#8a93c9;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dsh-board .dgate b{color:#0a1a6b}
-.dsh-board .dgate.ok i{border:2.5px solid #0a1a6b;background:#14b8a6}.dsh-board .dgate.ok i svg{stroke:#fff;fill:#fff}
+.dsh-board .dgate.ok i{border:2.5px solid #0a1a6b;background:var(--st-ok,#14b8a6)}.dsh-board .dgate.ok i svg{stroke:#fff;fill:#fff}
 .dsh-board .dgate.ok:hover b{text-decoration:underline;text-underline-offset:3px}
 .dsh-board .dend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:3px solid #eef1ff;font:700 .95rem 'DM Sans',sans-serif;color:#55609e}
 .dsh-board .dstop{display:inline-flex;align-items:center;gap:10px;color:#0a1a6b;text-decoration:none}
 .dsh-board .dstop i{width:40px;height:40px;border-radius:50%;border:3px solid #0a1a6b;display:grid;place-items:center;background:#eef1ff;transition:background .2s}
-.dsh-board .dstop.ok i{background:#14b8a6}.dsh-board .dstop.ok i svg{stroke:#fff}
+.dsh-board .dstop.ok i{background:var(--st-ok,#14b8a6)}.dsh-board .dstop.ok i svg{stroke:#fff}
 .dsh-board .dstop:hover i{background:#ffd23f}
 .dsh-board .dstop i svg{width:20px;height:20px;fill:none;stroke:#0a1a6b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dsh-board .dar{width:40px;height:3px;background:#c9d2ff;border-radius:3px}

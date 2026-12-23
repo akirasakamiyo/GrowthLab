@@ -27,7 +27,7 @@ window.GLSET = (() => {
     vol: `<svg ${SV}><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M15.6 9c.9.8 1.3 1.8 1.3 3s-.4 2.2-1.3 3M18 6.8c1.5 1.4 2.3 3.2 2.3 5.2s-.8 3.8-2.3 5.2"/></svg>`,
     mute: `<svg ${SV}><path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M16 9.6l4.6 4.8M20.6 9.6L16 14.4"/></svg>`
   };
-  const SECS = [["profil", "Profil"], ["tampilan", "Tampilan"], ["akses", "Aksesibilitas"], ["media", "Audio & video"], ["progres", "Progres belajar"], ["tentang", "Tentang GrowthLab"]];
+  const SECS = [["profil", "Profil"], ["tampilan", "Tampilan"], ["akses", "Aksesibilitas"], ["warna", "Aksesibilitas Warna"], ["media", "Audio & video"], ["progres", "Progres belajar"], ["tentang", "Tentang GrowthLab"]];
 
   const sw = (k, on, label, desc, id = "st-" + k) => `<div class="gst-row"><div class="gst-l"><b id="${id}-l">${label}</b><p id="${id}-d">${desc}</p></div>
     <button type="button" class="gst-sw" role="switch" aria-checked="${on}" aria-labelledby="${id}-l" aria-describedby="${id}-d" data-p="${k}"><i aria-hidden="true"></i></button></div>`;
@@ -44,6 +44,24 @@ window.GLSET = (() => {
     let store = true; try { localStorage.setItem("gl-t", "1"); localStorage.removeItem("gl-t") } catch (e) { store = false }
     return { L, T, kuis, kuisN: nCh + 1, dnd, dndN: hasD && GLD.DND ? GLD.DND.length : 0, sim, simN: hasD ? GLD.SIM.length : 0, I, badges: B ? B.filter(b => b.got).length : 0, badgesN: B ? B.length : 0, store };
   }
+
+  /* mode warna: [nilai, nama, penjelasan, warna benar, warna salah]; paletnya di css/34-warna.css */
+  const MW = [
+    ["default", "Default", "Warna asli GrowthLab.", "#0f8a5f", "#c8323a"],
+    ["protanopia", "Protanopia", "Untuk yang sulit melihat merah. Benar jadi biru, salah jadi jingga terang.", "#1f74d6", "#b35c00"],
+    ["deuteranopia", "Deuteranopia", "Untuk yang sulit membedakan merah dan hijau. Benar jadi biru, salah jadi jingga.", "#1f74d6", "#c05500"],
+    ["tritanopia", "Tritanopia", "Untuk yang sulit membedakan biru dan kuning. Benar jadi hijau kebiruan, salah jadi merah keunguan.", "#00807a", "#d0264f"],
+    ["kontras", "Kontras Tinggi", "Teks abu-abu jadi pekat, garis dan tepi tombol lebih tegas, fokus keyboard lebih tebal.", "#00573a", "#a11212"]
+  ];
+  const mwName = w => (MW.find(m => m[0] === w) || MW[0])[1];
+  const warnaHTML = w => `<fieldset class="gsw"><legend>Pilih mode warna</legend>
+      <p class="gsw-now">Mode aktif: <b id="st-w-now">${mwName(w)}</b><span class="gsw-t" id="st-w-t" hidden>Pratinjau, belum disimpan</span></p>
+      <div class="gsw-l">${MW.map(([v, t, d, a, b]) => `<label class="gsw-c"><input type="radio" name="gl-warna" value="${v}" ${v === w ? "checked" : ""} aria-describedby="st-w-${v}"><b>${t}</b><p id="st-w-${v}">${d}</p><span class="gsw-p" aria-hidden="true"><i style="--x:${a}">✓</i><i style="--x:${b}">✕</i></span></label>`).join("")}</div></fieldset>
+    <div class="gsw-x"><b>Contoh tampilan</b><div class="gsw-xg">
+      <span class="gsw-s ok"><i aria-hidden="true">✓</i>Jawaban benar</span><span class="gsw-s no"><i aria-hidden="true">✕</i>Jawaban salah</span>
+      <span class="gsw-s wa"><i aria-hidden="true">!</i>Perlu perhatian</span><span class="gsw-s in"><i aria-hidden="true">i</i>Informasi</span></div>
+      <div class="gsw-pr"><span aria-hidden="true"><i></i></span>Contoh progres 60%</div></div>
+    <div class="gst-act gsw-a"><button type="button" class="btn p" id="st-w-ok" disabled>Terapkan</button><button type="button" class="btn" id="st-w-def"${w === "default" ? " disabled" : ""}>Kembalikan ke Default</button></div>`;
 
   function html() {
     const P = GLP.get(), nm = nameNow(), S = stats(), pct = S.T ? Math.round(S.L / S.T * 100) : 0;
@@ -67,8 +85,8 @@ window.GLSET = (() => {
           + sw("anim", P.anim, "Animasi antarmuka", "Animasi dekoratif seperti maskot bergerak, latar beranimasi, efek gulir, dan transisi halaman. Kalau dimatikan, situs tampil diam seperti mode kurangi gerakan di perangkat; umpan balik penting (tombol, centang, notifikasi) tetap ada. Halaman dimuat ulang sebentar supaya berlaku di semua bagian."))}
         ${sec("akses", "Aksesibilitas", 3, "Biar lebih nyaman dibaca dan dipakai.",
           seg("text", P.text, "Ukuran teks", "Memperbesar teks di seluruh situs sekitar 12%.", [["normal", "Normal", '<span class="gst-aa" aria-hidden="true">Aa</span>'], ["besar", "Besar", '<span class="gst-aa big" aria-hidden="true">Aa</span>']])
-          + sw("contrast", P.contrast, "Kontras tinggi", "Teks abu-abu jadi lebih pekat, garis dan tepi tombol lebih tegas, fokus keyboard lebih tebal.")
           + sw("motion", P.motion, "Kurangi gerakan", `Mematikan efek parallax dan gulir halus, menghentikan animasi berulang, dan mempersingkat transisi. Halaman dimuat ulang sebentar.${GLP.systemRM() ? " <em>Perangkatmu sudah meminta gerakan dikurangi, jadi ini sudah berlaku.</em>" : ""}`))}
+        ${sec("warna", "Aksesibilitas Warna <small lang=\"en\">(Color Accessibility)</small>", 4, "Sesuaikan tampilan warna agar pengalaman belajar lebih nyaman dan informasi lebih mudah dikenali.", warnaHTML(P.warna))}
         ${sec("media", "Audio & video", 4, "Berlaku untuk video di situs dan suara di Latihan.", `
           <div class="gst-row gst-row-col"><div class="gst-l"><b id="st-vol-l">Volume</b><p>Dipakai saat kamu menyalakan suara video, dan untuk efek suara serta musik Latihan.</p></div>
             <div class="gst-vol"><button type="button" class="gst-ib" id="st-mute" aria-pressed="${P.muted}" aria-label="${P.muted ? "Nyalakan suara" : "Bisukan suara"}">${P.muted ? IC.mute : IC.vol}</button>
@@ -163,6 +181,18 @@ window.GLSET = (() => {
       const msg = { theme: { light: "Tema terang dipakai.", dark: "Tema gelap dipakai.", system: "Tema mengikuti perangkat." }[v], text: v === "besar" ? "Teks diperbesar." : "Ukuran teks normal." }[k];
       say(msg || (v ? "Dinyalakan." : "Dimatikan."));
     }
+
+    /* mode warna: memilih kartu = pratinjau langsung; disimpan lewat Terapkan; meninggalkan halaman membatalkan pratinjau */
+    const wr = $$('[name="gl-warna"]', root), wOk = $("#st-w-ok", root), wDef = $("#st-w-def", root);
+    const wPaint = () => { const now = GLP.get().warna, sel = (wr.find(x => x.checked) || {}).value;
+      $("#st-w-now", root).textContent = mwName(now); $("#st-w-t", root).hidden = sel === now; wOk.disabled = sel === now; wDef.disabled = now === "default" && sel === "default" };
+    const wSimpan = w => { GLP.pratinjau(w); GLP.set({ warna: w }); wr.forEach(x => { x.checked = x.value === w }); const f = document.activeElement; wPaint(); if (f && f.disabled) wr.find(x => x.checked).focus();
+      say(!GLP.saved() ? "Mode dipakai, tetapi browser memblokir penyimpanan sehingga tidak bertahan setelah halaman ditutup." : w === "default" ? "Warna kembali ke Default." : `Mode ${mwName(w)} diterapkan.`) };
+    wr.forEach(x => x.addEventListener("change", () => { GLP.pratinjau(x.value); wPaint() }));
+    wOk.onclick = () => wSimpan(wr.find(x => x.checked).value);
+    wDef.onclick = () => wSimpan("default");
+    const wKeluar = () => { if (/^#\/pengaturan/.test(location.hash)) return; removeEventListener("hashchange", wKeluar); GLP.pratinjau(null) };
+    addEventListener("hashchange", wKeluar);
 
     /* volume */
     const vol = $("#st-vol", root), out = $("#st-vol-o", root), mu = $("#st-mute", root);

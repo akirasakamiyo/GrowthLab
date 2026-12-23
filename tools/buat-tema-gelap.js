@@ -4,7 +4,7 @@
    Pengecualian dan penyesuaian manual ada di css/26-pengaturan.css (dimuat sesudahnya).
    Jalankan ulang setiap kali CSS berubah:  node tools/buat-tema-gelap.js */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), OUT = "css/27-tema-gelap.css", SKIP = new Set([OUT, "css/26-pengaturan.css", "css/28-kurangi-gerak.css"]);
+const ROOT = path.join(__dirname, ".."), OUT = "css/27-tema-gelap.css", SKIP = new Set([OUT, "css/26-pengaturan.css", "css/28-kurangi-gerak.css", "css/34-warna.css"]);
 const SIDEBAR = /\.sbn|#sbn/;   // sidebar sudah gelap di kedua tema: aturannya tidak dipetakan
 const files = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/<link rel="stylesheet" href="(css\/[^"]+)"/g)].map(m => m[1]).filter(f => !SKIP.has(f));
 
@@ -93,7 +93,8 @@ function mapRule(sel, body) {
       if (/var\(--(ink|fg|mut)\)/.test(v)) continue;   // sudah ikut token gelap
       if (isInk(c)) { dark.push(`color:${INK}${imp}`); hcD.push("color:#fff") }
       else if (lum(c) < .07 && c[3] <= .5) dark.push(`color:rgba(233,235,255,${Math.min(1, c[3] + .25)})${imp}`)
-      else if (isTint(c)) dark.push(`color:${brighten(c)}${imp}`)
+      /* teks status (--st-...): di tema gelap memakai varian terang dari mode warna (css/34-warna.css) bila ada */
+      else if (isTint(c)) { const t = (v.match(/var\(--st-(ok|no)/) || [])[1]; dark.push(`color:${t ? `var(--st-${t}-tx-d,${brighten(c)})` : brighten(c)}${imp}`) }
       else if (isMuted(c)) { dark.push(`color:${MUT}${imp}`);  hcL.push("color:#11163f"); hcD.push("color:#fff") }
     } else if (/^border(-(top|right|bottom|left))?(-color)?$|^outline(-color)?$/.test(p)) {
       if (!colorsIn(v).length) continue;

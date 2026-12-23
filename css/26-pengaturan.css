@@ -108,17 +108,17 @@ html[data-theme=dark] .gst-seg button:hover{background:rgba(255,255,255,.08)}
 .gst-lbl{font-weight:700;font-size:.95rem}
 .gst-in input{width:100%;padding:13px 14px;border:2px solid var(--s-ink);border-radius:12px;background:var(--s-sf);color:var(--s-ink);font:500 1rem/1.2 "DM Sans",var(--sans)}
 .gst-in input:focus{outline:none;box-shadow:0 0 0 4px rgba(255,200,61,.45)}
-.gst-in input[aria-invalid=true]{border-color:#d92d20;box-shadow:0 0 0 4px rgba(217,45,32,.15)}
-.gst-err{min-height:1.2em;margin:0;font-size:.85rem;font-weight:700;color:#d92d20}
-html[data-theme=dark] .gst-err{color:#ff8f86}
+.gst-in input[aria-invalid=true]{border-color:var(--st-no,#d92d20);box-shadow:0 0 0 4px rgba(217,45,32,.15)}
+.gst-err{min-height:1.2em;margin:0;font-size:.85rem;font-weight:700;color:var(--st-no,#d92d20)}
+html[data-theme=dark] .gst-err{color:var(--st-no-tx-d,#ff8f86)}
 .gst-prev{display:grid;gap:8px;padding:14px 16px;border:1.5px dashed var(--s-ln);border-radius:12px}
 .gst-greet{font-size:1.02rem;font-weight:600;color:var(--s-ink)}
 .gst-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
 .gst .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
-.gst-btn-d{color:#c0261b;border-color:#c0261b}
-.gst-btn-d:hover:not(:disabled){background:#c0261b;color:#fff}
-html[data-theme=dark] .gst-btn-d{color:#ff8f86;border-color:#ff8f86;background:transparent}
-html[data-theme=dark] .gst-btn-d:hover:not(:disabled){background:#c0261b;color:#fff;border-color:#c0261b}
+.gst-btn-d{color:var(--st-no,#c0261b);border-color:var(--st-no,#c0261b)}
+.gst-btn-d:hover:not(:disabled){background:var(--st-no,#c0261b);color:#fff}
+html[data-theme=dark] .gst-btn-d{color:var(--st-no-tx-d,#ff8f86);border-color:var(--st-no-tx-d,#ff8f86);background:transparent}
+html[data-theme=dark] .gst-btn-d:hover:not(:disabled){background:var(--st-no,#c0261b);color:#fff;border-color:var(--st-no,#c0261b)}
 
 /* progres */
 .gst-dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;margin:8px 0 0;border-top:1px solid var(--s-ln)}
@@ -129,7 +129,7 @@ html[data-theme=dark] .gst-btn-d:hover:not(:disabled){background:#c0261b;color:#
 .gst-dl dd small{font-size:.8rem;color:var(--s-mu)}
 .gst-dl2{grid-template-columns:1fr 1fr}.gst-dl2 dd b{font:700 1rem/1.3 "DM Sans",var(--sans)}
 .gst-store{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:.9rem;color:var(--s-mu)}
-.gst-store i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#2ec27e}
+.gst-store i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--st-ok,#2ec27e)}
 .gst-store.warn i{background:#f5a524}
 .gst-danger{margin-top:10px}
 
