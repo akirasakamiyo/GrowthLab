@@ -35,14 +35,15 @@
 
   /* membuka hasil: pindah halaman, lalu ke bagian yang tepat setelah halamannya tampil */
   function buka([h, id, tj, ist]) {
-    const sama = location.hash === h, cr = () => id ? document.getElementById(id) : tj != null ? document.querySelectorAll(".tjk>li")[tj] : document.getElementById("gq");
-    const lama = sama ? null : cr();   /* bagian ber-id sama di halaman yang sedang ditinggalkan, jangan dipakai */
-    if (!sama) location.hash = h; let n = 0;
-    if (id || tj != null || ist) (function f() {
-      const e = cr(); if (!e || e === lama || !e.offsetParent) return ++n < 60 && setTimeout(f, 50);
-      if (ist) { e.value = ist; e.dispatchEvent(new Event("input", { bubbles: true })) } if (tj != null) e.querySelector("details").open = true;
-      setTimeout(() => { GLGERAK.gulir(e, { offset: innerWidth <= 760 ? -150 : -110 }); if (id) { e.tabIndex = -1; e.focus({ preventScroll: true }) } }, sama ? 0 : 260);
-    })();
+    let n = 0; const sama = location.hash === h, tuju = () => {
+      if (GLTR.aktif() && ++n < 60) return setTimeout(tuju, 50);   /* halaman lama masih memudar */
+      if (location.hash !== h) return;                              /* dialihkan, misalnya karena pelajarannya masih terkunci */
+      const e = id ? document.getElementById(id) : tj != null ? document.querySelectorAll(".tjk>li")[tj] : document.getElementById("gq"); if (!e || !e.offsetParent) return;
+      if (ist) { document.querySelector('#gch [data-b="-1"]').click(); e.value = ist; e.dispatchEvent(new Event("input", { bubbles: true })) } if (tj != null) e.querySelector("details").open = true;
+      GLGERAK.gulir(e, { offset: innerWidth <= 760 ? -150 : -110 }); if (id) { e.tabIndex = -1; e.focus({ preventScroll: true }) } }, isi = id || tj != null || ist;
+    if (sama) return isi ? tuju() : dispatchEvent(new HashChangeEvent("hashchange"));   /* alamat sama: jalankan ulang rutenya */
+    if (isi) addEventListener("hashchange", tuju, { once: true });
+    location.hash = h;
   }
 
   let D = null;
@@ -71,7 +72,7 @@
       if (e.target === D || e.target.closest(".cr-x")) return D.close(); const t = e.target.closest("button,a"); if (!t) return;
       if (t.dataset.j != null) set(t.dataset.j, b); else if (t.dataset.q) { inp.value = t.dataset.q; gambar(); inp.focus() } else if ("semua" in t.dataset) { set("", ""); inp.focus() }
       else if (t.matches(".cr-m")) { const n = maks; maks += 20; gambar(); H.querySelectorAll("li a")[n].focus() }
-      else if ("labi" in t.dataset) { const q = inp.value; D.close(); document.getElementById("chatfab").click(); setTimeout(() => { document.getElementById("cin").value = q }, 250) }
+      else if ("labi" in t.dataset) { const q = inp.value; D.close(); document.getElementById("chat").classList.contains("open") || document.getElementById("chatfab").click(); setTimeout(() => { document.getElementById("cin").value = q }, 250) }
       else if (t.dataset.i && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); const d = R[t.dataset.i]; D.dataset.pindah = 1; D.close(); buka(d.ke) } });
     D.addEventListener("keydown", e => {
       const L = [...H.querySelectorAll("li a")], i = L.indexOf(document.activeElement);

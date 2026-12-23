@@ -18,6 +18,7 @@ Butuh Node.js. Untuk tes browser, pasang Playwright sekali: `npm i playwright@1.
 | `node tests/t-media.js chrome 1280 800` | Aksesibilitas multimedia: versi teks dan kontrol setiap video, video gagal dimuat lalu pulih, alternatif teks gambar, dan nama tombol di 31 halaman |
 | `node tests/t-data.js chrome 1280 800` | Data dan cadangan: unduh dan pulihkan file sungguhan, 14 jenis file yang harus ditolak, format lama, gagal tulis lalu rollback, batalkan pemulihan, data rusak, penyimpanan ditolak, reset, hapus semua |
 | `node tests/t-layanan.js chrome 1280 800` | Pusat bantuan (semua tautan), pencarian, halaman gagal digambar, skrip gagal diunduh, dan kabar offline |
+| `node tests/t-tinjau.js chrome` | Regresi hasil tinjauan kode: dua tab, cadangan saat penyimpanan ditolak, kabar saat kuis, pencarian, capaian, pengumuman halaman |
 | `node tests/t-touch.js` | Gestur sentuh drag-and-drop |
 | `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, pembaruan versi yang menunggu persetujuan pengguna, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
 
