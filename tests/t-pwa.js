@@ -66,8 +66,13 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
     const swF = path.join(OUT, "sw.js"), v0 = ck[0].split(":").pop(); fs.writeFileSync(swF, sw.replaceAll(v0, "aaaaaa1"));
     await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await p.locator('[data-kb="versi"]').waitFor({ timeout: 40000 });
     ok(await p.evaluate(k => caches.has(k), ck[0]), "pembaruan: cache versi yang sedang dipakai tidak dihapus"); ok(await p.evaluate(() => location.hash === "#/pengaturan"), "pembaruan: halaman tidak dimuat ulang sendiri");
+    const p2 = await ctx.newPage(); await p2.goto(BASE + "#/", { waitUntil: "load" }); await p2.locator('[data-kb="versi"]').waitFor({ timeout: 15000 });
     await p.evaluate(() => { window.__lama = 1; localStorage.setItem("mer-done", '["0-0"]') }); await p.locator('[data-kb="versi"] .kb-a').click(); await p.waitForFunction(() => !window.__lama && document.querySelector(".nav"), null, { timeout: 15000 }); await sl(1500);
     const k2 = await p.evaluate(() => caches.keys()); ok(k2.includes("gl:/:aaaaaa1") && !k2.includes(ck[0]), "pembaruan: pindah ke versi baru: " + k2.join(",")); ok(await p.evaluate(() => localStorage.getItem("mer-done")) === '["0-0"]', "pembaruan: progres tetap ada");
+    await p2.evaluate(() => window.__lama = 1); await p2.locator('[data-kb="versi"] .kb-a').click(); ok(await p2.waitForFunction(() => !window.__lama, null, { timeout: 8000 }).then(() => true, () => false), "pembaruan: tombol di tab kedua tetap bekerja"); await p2.close();
+    /* versi baru yang unduhannya gagal tidak boleh ditawarkan dan tidak boleh menghapus salinan lengkap */
+    fs.writeFileSync(swF, sw.replaceAll(v0, "bbbbbb2")); fs.renameSync(path.join(OUT, "precache.json"), path.join(OUT, "pc.bak")); await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()).then(() => 1, () => 0)); await sl(4000);
+    const k3 = await p.evaluate(() => caches.keys()); ok(k3.includes("gl:/:aaaaaa1") && !k3.includes("gl:/:bbbbbb2") && !(await p.locator('[data-kb="versi"]').count()), "pembaruan gagal unduh: salinan lama dipertahankan: " + k3.join(",")); fs.renameSync(path.join(OUT, "pc.bak"), path.join(OUT, "precache.json"));
     /* tanpa internet: server dimatikan, lalu halaman dimuat ulang penuh (bukan sekadar ganti hash).
        ctx.setOffline tidak dipakai karena di WebKit Playwright ikut memblokir jawaban service worker. */
     srv.kill(); await sl(500);

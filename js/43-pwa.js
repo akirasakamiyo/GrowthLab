@@ -32,7 +32,7 @@
   function menunggu(w) {
     w.postMessage({ t: "pakai", v: V });   /* hanya dituruti bila versinya sama dengan halaman ini */
     setTimeout(() => { if (w.state !== "installed") return;
-      GLKABAR.bar("versi", { teks: "Versi baru GrowthLab sudah siap. Progresmu tetap tersimpan.", aksi: ["Muat ulang", () => { mauMuat = true; w.postMessage({ t: "pakai", v: null }) }] }) }, 1500);
+      GLKABAR.bar("versi", { teks: "Versi baru GrowthLab sudah siap. Progresmu tetap tersimpan.", aksi: ["Muat ulang", () => { if (w.state !== "installed") return location.reload();   /* sudah diaktifkan dari tab lain */ mauMuat = true; w.postMessage({ t: "pakai", v: null }) }] }) }, 1500);
   }
   addEventListener("load", () => SW.register("sw.js").then(r => {
     if (r.waiting && SW.controller) menunggu(r.waiting);

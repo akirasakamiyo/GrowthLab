@@ -15,18 +15,21 @@ const P = "gl:" + SC + ":", C = P + V;
 const milik = k => k.startsWith(P) || (UTAMA && k.startsWith("gl-"));
 
 self.addEventListener("install", e => e.waitUntil((async () => {
-  const c = await caches.open(C);
-  let L = [];
-  try { L = await (await fetch("precache.json", { cache: "no-store" })).json() } catch (er) {}
-  /* satu file gagal tidak boleh membatalkan pemasangan */
+  const lain = []; for (const k of await caches.keys()) if (k !== C && milik(k)) lain.push(k);
+  const c = await caches.open(C), gagal = [];
+  let L = [], daftar = DEV;
+  try { const r = await fetch("precache.json", { cache: "no-store" }); if (r.ok) { L = await r.json(); daftar = true } } catch (er) {}
   let n = 0;
-  await Promise.all(["./", ...L].map(u => c.add(new Request(u, { cache: "reload" })).then(() => n++, () => {})));
+  await Promise.all(["./", ...L].map(u => c.add(new Request(u, { cache: "reload" })).then(() => n++, () => gagal.push(u))));
+  /* pemasangan dibatalkan (browser mencobanya lagi nanti) bila daftar file tidak terunduh, atau bila masih ada salinan lama yang utuh
+     sedangkan halaman, css, js, atau font versi baru tidak lengkap. Gambar yang gagal saja tidak membatalkan. */
+  if (!daftar || (!DEV && lain.length && gagal.some(u => !/\.(jpe?g|png|webp|avif|gif|svg)(\?|$)/i.test(u)))) { await caches.delete(C); throw new Error("precache belum lengkap") }
   /* 2026-12-24: penanda siap offline, dibaca GLPWA.siap() untuk status di Pengaturan */
   await c.put("./__siap", new Response(JSON.stringify({ n, total: L.length + 1 }), { headers: { "content-type": "application/json" } }));
   /* versi baru menunggu sampai dipakai lewat pesan "pakai" atau semua tab ditutup, supaya halaman yang sedang dibuka tidak kehilangan file versinya.
      Pengecualian: service worker lama tanpa penanda menyimpan halaman baru di cache lama, jadi langsung digantikan. */
   let lama = false;
-  for (const k of await caches.keys()) if (k !== C && milik(k) && !(await caches.match("./__siap", { cacheName: k }))) lama = true;
+  for (const k of lain) if (!(await caches.match("./__siap", { cacheName: k }))) lama = true;
   if (lama || DEV) await self.skipWaiting();
 })()));
 self.addEventListener("message", e => { const d = e.data || {}; if (d.t === "pakai" && (d.v === null || d.v === V)) self.skipWaiting() });
