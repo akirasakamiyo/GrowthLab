@@ -128,7 +128,7 @@ Halaman **Laporan pengembangan** di dalam produk merangkum proses pengembangan G
 
 | Aspek | Keterangan |
 |---|---|
-| Teknologi | HTML, CSS, dan JavaScript tanpa proses *build*; pustaka GSAP dan Lenis disimpan di dalam repositori |
+| Teknologi | HTML, CSS, dan JavaScript tanpa proses *build*; pustaka GSAP, Lenis, dan three.js (MIT, hanya diunduh saat kegiatan 3D dibuka) disimpan di dalam repositori |
 | Server | Tidak memerlukan server maupun akun; situs statis di GitHub Pages |
 | Penyimpanan data | Progres dan nilai disimpan di peramban peserta (*localStorage*) dan dapat diunduh sebagai file cadangan |
 | Mode luring | *Progressive Web App* dengan *service worker* |

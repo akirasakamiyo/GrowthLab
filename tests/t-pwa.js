@@ -18,7 +18,7 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
   const srv = spawn(process.execPath, [path.join(__dirname, "serve.js"), OUT], { env: { ...process.env, PORT }, stdio: "ignore" });
   await sl(600);
   const BASE = `http://localhost:${PORT}/`;
-  const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome" } : {});
+  const b = await (which === "webkit" ? webkit : chromium).launch(which === "chrome" ? { channel: "chrome", args: ["--enable-unsafe-swiftshader"] } : {});
   const ctx = await b.newContext({ viewport: { width: which === "webkit" ? 390 : 1280, height: 800 } });
   await ctx.addInitScript(() => { try { localStorage.getItem("gl-tur") || localStorage.setItem("gl-tur", '{"s":"selesai"}') } catch (e) {} });   // panduan pengguna baru diuji terpisah di t-tur.js
   const p = await ctx.newPage(); const errs = [];
@@ -73,6 +73,10 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
     /* versi baru yang unduhannya gagal tidak boleh ditawarkan dan tidak boleh menghapus salinan lengkap */
     fs.writeFileSync(swF, sw.replaceAll(v0, "bbbbbb2")); fs.renameSync(path.join(OUT, "precache.json"), path.join(OUT, "pc.bak")); await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()).then(() => 1, () => 0)); await sl(4000);
     const k3 = await p.evaluate(() => caches.keys()); ok(k3.includes("gl:/:aaaaaa1") && !k3.includes("gl:/:bbbbbb2") && !(await p.locator('[data-kb="versi"]').count()), "pembaruan gagal unduh: salinan lama dipertahankan: " + k3.join(",")); fs.renameSync(path.join(OUT, "pc.bak"), path.join(OUT, "precache.json"));
+    /* berkas 3D: tidak ikut unduhan awal, baru tersimpan setelah kegiatan 3D pernah dibuka */
+    ok(!L.some(f => /three-gl|js\/3d\//.test(f)), "precache tidak memuat berkas 3D");
+    const buka3 = async () => { await p.evaluate(() => { const d = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) d.push(i + "-" + j); localStorage.setItem("mer-done", JSON.stringify(d)); location.hash = "#/lesson/2-0" }); await p.reload({ waitUntil: "load" }); await p.waitForFunction(() => !document.getElementById("zpre") && document.querySelector(".t3"), null, { timeout: 15000 }); await sl(700); await p.evaluate(() => document.querySelector(".t3").scrollIntoView()); await p.locator('.t3-r.siap, .t3 [data-f="coba"]').first().waitFor({ timeout: 20000 }); return p.locator(".t3-r.siap").count() };
+    ok(await buka3() === 1, "online: kegiatan 3D tampil"); await sl(800);
     /* tanpa internet: server dimatikan, lalu halaman dimuat ulang penuh (bukan sekadar ganti hash).
        ctx.setOffline tidak dipakai karena di WebKit Playwright ikut memblokir jawaban service worker. */
     srv.kill(); await sl(500);
@@ -88,6 +92,10 @@ let bad = 0; const ok = (c, m) => { console.log((c ? "  ok  " : "  GAGAL ") + m)
     ok(img === true, "offline: gambar (lukisan bab) dari cache" + (img === true ? "" : ": " + img));
     const vid = await p.evaluate(async () => { try { return (await fetch("assets/video/faq.mp4")).ok } catch (e) { return false } });
     ok(vid === false, "offline: video tidak disimpan (butuh internet)");
+    ok(await buka3() === 1, "offline: kegiatan 3D tetap tampil setelah pernah dibuka");
+    const sebelum = errs.length;   /* berkas yang sengaja dihapus di bawah memang gagal diunduh; WebKit mencatatnya sebagai galat halaman */
+    await p.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); for (const r of await c.keys()) if (/js\/3d\/|three-gl/.test(r.url)) await c.delete(r) } });
+    ok(await buka3() === 0 && await p.locator(".t3-p svg").isVisible(), "offline dan belum pernah dibuka: pindah ke peta 2D"); errs.splice(sebelum, errs.length, ...errs.slice(sebelum).filter(e => !/service worker is an error|Cannot load/.test(e)));
     ok(!errs.length, "tanpa error halaman" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   } catch (e) { bad++; console.log("CRASH", e.message) }
   console.log(`[pwa ${which}] ` + (bad ? `${bad} masalah` : "SEMUA LOLOS"));

@@ -1,0 +1,80 @@
+/* Kegiatan 3D di materi (js/55, js/56, js/3d). Jalankan: BASE=http://localhost:8010/index.html node tests/t-tiga.js chrome 1440 900 */
+const pw = require("playwright"), BASE = process.env.BASE || "http://localhost:8000/index.html";
+const [, , B = "chrome", W = "1440", H = "900"] = process.argv; let ok = 0, gagal = 0; const cek = (n, v, x = "") => { v ? ok++ : (gagal++, console.log("GAGAL", n, x)) };
+(async () => {
+  const b = await (B === "chrome" ? pw.chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] }) : pw.webkit.launch()), hp = +W < 700;
+  async function buka(key, o = {}) {
+    const c = await b.newContext({ viewport: { width: +W, height: +H }, hasTouch: hp, reducedMotion: o.reduce ? "reduce" : "no-preference", serviceWorkers: "block" });
+    await c.addInitScript(o => { const d = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) d.push(i + "-" + j); if (!localStorage.getItem("mer-done")) localStorage.setItem("mer-done", JSON.stringify(d)); localStorage.setItem("gl-tur", '{"s":"selesai"}');
+      if (o.tanpaGL) { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a) } } }, { tanpaGL: !!o.tanpaGL });
+    const p = await c.newPage(), err = [], req = []; p.on("pageerror", e => err.push(e.message)); p.on("console", m => m.type() === "error" && err.push(m.text())); p.on("request", r => /three-gl|js\/3d/.test(r.url()) && req.push(r.url()));
+    if (o.rute) await o.rute(p); await p.goto(BASE + "#/lesson/" + key); await p.waitForFunction(() => !document.getElementById("zpre")); await p.waitForSelector("#lart h1,#lart h2", { state: "attached" });
+    return { c, p, err, req };
+  }
+  const lihat = async p => { await p.evaluate(() => document.querySelector(".t3").scrollIntoView()); await p.waitForSelector(".t3-r.siap", { timeout: 12000 }) };
+  const info = p => p.evaluate(() => document.querySelector(".t3-b")._t3.info()), klik = (p, s) => p.locator(".t3 " + s).first().click({ timeout: 6000 });
+  const tenang = p => p.waitForFunction(() => { const i = document.querySelector(".t3-b")._t3.info(); return i && !i.sibuk }, null, { timeout: 15000 });
+  const rata = p => p.evaluate(() => ({ lebar: document.documentElement.scrollWidth - innerWidth, luar: [...document.querySelectorAll(".t3-b *")].filter(e => e.offsetParent && !e.closest(".t3-h,svg")).filter(e => { const r = e.getBoundingClientRect(), k = document.querySelector(".t3-b").getBoundingClientRect(); return r.width && (r.right > k.right + 1 || r.left < k.left - 1) }).map(e => e.className || e.tagName).slice(0, 4), kecil: [...document.querySelectorAll(".t3-b button")].filter(e => e.offsetParent && !e.closest(".t3-h")).filter(e => e.getBoundingClientRect().height < 43.5).map(e => e.textContent.trim().slice(0, 20)) }));
+  const uji = {
+    async kafe() {
+      const { c, p, err, req } = await buka("2-0");
+      cek("tidak diunduh sebelum terlihat", !req.length, req.length); cek("tujuan isi memuat bagian 3D", await p.locator("#s-3d").count() === 1);
+      await lihat(p); await tenang(p); cek("empat berkas diunduh sekali", req.length === 4, req.length); cek("lima label", await p.locator(".t3-lb").count() === 5);
+      for (const id of ["dapur", "kasir", "barista", "antre", "daring"]) { await p.locator(`.t3-lb[data-pilih="${id}"]`).evaluate(e => e.click()); cek("isi " + id, await p.locator(".t3-o li.on dd").count() === 3 && await p.locator(".t3-o li.on button").getAttribute("data-pilih") === id) }
+      await tenang(p); const a = (await info(p)).az; await klik(p, '[data-km="kanan"]'); await tenang(p); const d = (await info(p)).az; cek("putar", d > a + .1, [a, d]);
+      await klik(p, '[data-km="dekat"]'); await tenang(p); cek("perbesar", (await info(p)).z < .95); for (let i = 0; i < 12; i++) await klik(p, '[data-km="dekat"]'); await tenang(p); cek("batas zoom", (await info(p)).z >= .5);
+      await klik(p, '[data-km="awal"]'); await tenang(p); let n = await info(p); cek("tampilan awal", Math.abs(n.az - a) < .001 && Math.abs(n.z - 1) < .001, JSON.stringify(n));
+      await p.focus(".t3-r"); await p.keyboard.press("ArrowRight"); await p.keyboard.press("+"); await tenang(p); n = await info(p); cek("keyboard kamera", n.az > a + .1 && n.z < 1); await p.keyboard.press("0"); await tenang(p); cek("keyboard 0", Math.abs((await info(p)).z - 1) < .001);
+      const k = await p.locator(".t3-kv").boundingBox(), y0 = await p.evaluate(() => scrollY); if (!hp) { await p.mouse.move(k.x + 30, k.y + k.height - 20); await p.mouse.down(); await p.mouse.move(k.x + 130, k.y + k.height - 20, { steps: 5 }); await p.mouse.up(); await tenang(p); cek("seret memutar", Math.abs((await info(p)).az - a) > .1); await p.mouse.wheel(0, 200); await p.waitForTimeout(400); cek("roda menggulir halaman", await p.evaluate(() => scrollY) > y0) }
+      await p.waitForTimeout(300); const g1 = await p.evaluate(() => new Promise(r => { let n = 0; const o = requestAnimationFrame; const i0 = document.querySelector(".t3-b")._t3.info().az; setTimeout(() => r([i0, document.querySelector(".t3-b")._t3.info().az, document.querySelector(".t3-b")._t3.info().sibuk]), 700) })); cek("tidak bergerak sendiri", g1[0] === g1[1] && !g1[2]);
+      await klik(p, '[data-km="sorot"]'); cek("sorotan mati", await p.locator(".t3-lb.off").count() === 0 && await p.locator('[data-km="sorot"]').getAttribute("aria-pressed") === "false"); await klik(p, '[data-km="sorot"]'); cek("sorotan hidup", await p.locator(".t3-lb.off").count() > 0);
+      await klik(p, '[data-tab="1"]'); for (let i = 1; i < 5; i++) { await klik(p, "[data-f=maju]"); cek("tahap " + (i + 1), (await p.locator(".t3-n .mono").textContent()).includes(`Tahap ${i + 1}`)); cek("fokus ke judul tahap", await p.evaluate(() => document.activeElement.tagName) === "H3") }
+      cek("tahap akhir terkunci di ujung", await p.locator("[data-f=maju]").isDisabled()); await klik(p, '[data-cabang="0"]'); const s1 = await p.locator(".t3-n h3").textContent(); await klik(p, '[data-cabang="1"]'); cek("dua solusi berbeda", s1 !== await p.locator(".t3-n h3").textContent());
+      await klik(p, '[data-md="2"]'); cek("peta mengikuti keadaan", await p.locator(".t3-p .t3-t.l3").count() >= 3 && await p.locator(".t3-p .t3-e.on.imbang").count() === 1); cek("peta punya nama titik", (await p.locator(".t3-p g[data-pilih]").first().getAttribute("aria-label")).includes("Pesanan daring"));
+      await p.locator('.t3-p g[data-pilih="barista"]').focus(); await p.keyboard.press("Enter"); cek("keyboard di peta", await p.locator('.t3-o li.on [data-pilih="barista"]').count() === 1);
+      await klik(p, '[data-tab="2"]'); for (let i = 0; i < 4; i++) { await klik(p, `[data-lapis="${i}"]`); cek("lapis " + i, (await p.locator(".t3-x h3").textContent()) === await p.locator(`[data-lapis="${i}"] b`).textContent()) }
+      const r = await rata(p); cek("tata letak kafe", r.lebar <= 0 && !r.luar.length && !r.kecil.length, JSON.stringify(r)); cek("tanpa galat", !err.length, err.join(" | ")); await c.close();
+    },
+    async rapat() {
+      const { c, p, err } = await buka("1-0"); await lihat(p); cek("empat orang", await p.locator(".t3-lb").count() === 4); let r = await rata(p); cek("tata letak rapat", r.lebar <= 0 && !r.luar.length && !r.kecil.length, JSON.stringify(r));
+      await klik(p, '[data-tab="2"]'); for (let i = 0; i < 3; i++) { await klik(p, ".t3-q button"); cek("umpan balik " + i, (await p.locator(".t3-u p").textContent()).length > 10); cek("jawaban terkunci", await p.locator(".t3-q button:not(:disabled)").count() === 0); await klik(p, '[data-f="soal"]') }
+      cek("ringkasan soal", /dari 3/.test(await p.locator(".t3-n h3").textContent())); await klik(p, '[data-f="ulang"]'); cek("ulang soal", (await p.locator(".t3-n .mono").textContent()).includes("Situasi 1")); cek("tanpa galat rapat", !err.length, err.join(" | ")); await c.close();
+    },
+    async percakapan() {
+      const { c, p, err } = await buka("1-4"); await lihat(p); const sebelum = await p.evaluate(() => JSON.stringify(localStorage));
+      const main = async pilih => { let j = 0; while (await p.locator("[data-ucap]").count()) { await klik(p, `[data-ucap="${pilih}"]`); cek("ada balasan", await p.locator(".t3-k p").count() === 2 && await p.locator(".t3-u b").count() === 1); await klik(p, '[data-f="cerita"]'); if (++j > 8) break } return [j, await p.locator(".t3-n h3").textContent()] };
+      const [n1, t1] = await main("a"); cek("akhir baik", /hangat/.test(t1) && n1 === 4, [n1, t1]); let r = await rata(p); cek("tata letak percakapan", r.lebar <= 0 && !r.luar.length && !r.kecil.length, JSON.stringify(r));
+      await klik(p, '[data-f="ulang"]'); const [, t2] = await main("b"); cek("akhir berbeda", t1 !== t2, t2); cek("tidak mengubah data belajar", sebelum === await p.evaluate(() => JSON.stringify(localStorage))); cek("tanpa galat percakapan", !err.length, err.join(" | ")); await c.close();
+    },
+    async gagalUnduh() {
+      let putus = true; const { c, p } = await buka("2-0", { rute: p => p.route(/js\/3d\/mesin/, r => putus ? r.abort() : r.continue()) });
+      await p.evaluate(() => document.querySelector(".t3").scrollIntoView()); await p.waitForSelector('.t3 [data-f="coba"]'); cek("pindah ke 2D", await p.locator(".t3-p svg").isVisible()); cek("halaman tidak ikut gagal", await p.locator(".gl-putus,#gl-putus").count() === 0); cek("materi tetap bisa dipakai", await p.locator("#mark").count() === 1);
+      await klik(p, '[data-tab="1"]'); cek("simulasi jalan di 2D", (await p.locator(".t3-n .mono").textContent()).includes("Tahap 1")); putus = false; await klik(p, '[data-f="coba"]'); await p.waitForSelector(".t3-r.siap", { timeout: 12000 }); cek("coba lagi berhasil", !!(await info(p)));
+      await p.evaluate(() => document.querySelector(".t3-kv").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext()); await p.waitForSelector('.t3 [data-f="coba"]'); cek("konteks hilang ke 2D", await p.locator(".t3-p svg").isVisible()); await klik(p, '[data-f="coba"]'); await p.waitForSelector(".t3-r.siap"); cek("pulih dari konteks hilang", !!(await info(p))); await c.close();
+    },
+    /* temuan tinjauan: pesan pemuatan, hemat data, pulih lewat tombol tampilan, pengumuman, dan akhir percakapan */
+    async tinjauan() {
+      let tahan, lanjut = new Promise(r => tahan = r); const { c, p } = await buka("2-0", { rute: p => p.route(/js\/3d\/mesin/, async r => { await lanjut; r.continue() }) });
+      await p.evaluate(() => document.querySelector(".t3").scrollIntoView()); await p.waitForSelector(".t3-m progress"); await klik(p, '[data-md="2"]'); cek("pesan pemuatan tidak menutupi peta", !(await p.locator(".t3-m").textContent())); tahan(); await p.waitForTimeout(800); cek("peta tetap bersih setelah unduhan selesai", !(await p.locator(".t3-m").textContent()) && await p.locator(".t3-p svg").isVisible());
+      await klik(p, '[data-md="3"]'); await p.waitForSelector(".t3-r.siap"); await p.evaluate(() => document.querySelector(".t3-b")._t3.putus("uji")); await klik(p, '[data-md="3"]'); await p.waitForSelector(".t3-r.siap");
+      await p.evaluate(() => { location.hash = "#/course" }); await p.waitForFunction(() => !document.querySelector(".t3-kv")); await p.goBack(); await p.waitForTimeout(700); await lihat(p); cek("tampil lagi setelah pernah gagal", !!(await info(p)));
+      await klik(p, '[data-tab="2"]'); await klik(p, '[data-lapis="1"]'); cek("lapisan diumumkan", (await p.locator(".t3-siar").textContent()).startsWith("Pattern")); await c.close();
+      const h = await buka("1-4", { rute: p => p.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } })) }); const g = () => h.p.evaluate(() => document.querySelector(".t3").scrollIntoView());
+      await g(); await h.p.waitForSelector('.t3 [data-f="coba"]'); await h.p.evaluate(() => scrollTo(0, 0)); await h.p.waitForTimeout(500); await g(); await h.p.waitForTimeout(500); cek("hemat data: tidak mengunduh tanpa izin", !h.req.length, h.req.length);
+      await h.p.focus('.t3 [data-f="coba"]'); await h.p.keyboard.press("Enter"); await h.p.waitForSelector(".t3-r.siap"); cek("fokus pindah ke ruang 3D", await h.p.evaluate(() => document.activeElement.classList.contains("t3-r")));
+      const akhir = await h.p.evaluate(() => { const C = GL3D_DATA["1-4"].kasus, E = GLS.eng, o = []; const j = (st, t) => { const n = E.node(C, st); if (!n) { o.push([t, E.ending(C, st).id]); return } n.c.forEach(c => j(E.choose(C, st, c.id).st, t + c.id)) }; j(E.start(C), ""); return o });
+      cek("semua jalur punya akhir", akhir.length >= 81, akhir.length); cek("lima akhir tercapai", new Set(akhir.map(a => a[1])).size === 5, JSON.stringify([...new Set(akhir.map(a => a[1]))])); cek("akhir sesuai kesepakatan", akhir.every(([t, e]) => t.endsWith("a") === ["baik", "cukup", "terbagi"].includes(e)), JSON.stringify(akhir.filter(([t, e]) => t.endsWith("a") !== ["baik", "cukup", "terbagi"].includes(e)).slice(0, 5))); await h.c.close();
+    },
+    async tanpaWebGL() { const { c, p } = await buka("1-4", { tanpaGL: true }); await p.evaluate(() => document.querySelector(".t3").scrollIntoView()); await p.waitForSelector('.t3 [data-f="coba"]'); cek("tanpa WebGL ke 2D", await p.locator(".t3-p svg").isVisible()); await klik(p, '[data-ucap="a"]'); cek("percakapan jalan tanpa WebGL", await p.locator(".t3-u b").count() === 1); await c.close() },
+    async gerakKurang() { const { c, p, err } = await buka("2-0", { reduce: true }); await lihat(p); const a = (await info(p)).az; await klik(p, '[data-km="kanan"]'); cek("langsung tanpa animasi", (await info(p)).az > a + .1); cek("tanpa galat reduce", !err.length); await c.close() },
+    async memori() {
+      const { c, p, err, req } = await buka("2-0"); await lihat(p); await p.evaluate(() => { const f = GL3DM.buat; GL3DM.buat = (...a) => { const m = f(...a), l = m.lepas; window.__hidup = (window.__hidup || 0) + 1; m.lepas = () => { window.__hidup--; l() }; return m } });
+      for (let i = 0; i < 6; i++) { await p.evaluate(() => { location.hash = "#/lesson/0-0" }); await p.waitForFunction(() => !document.querySelector(".t3-kv") && document.querySelector("#lart").dataset.k === "0-0"); const k = ["1-0", "1-4", "2-0"][i % 3]; await p.evaluate(k => { location.hash = "#/lesson/" + k }, k); await p.waitForFunction(k => document.querySelector("#lart").dataset.k === k && document.querySelector(".t3"), k); await p.waitForTimeout(500); await lihat(p) }
+      cek("hanya satu ruang 3D hidup", await p.evaluate(() => window.__hidup) === 1, await p.evaluate(() => window.__hidup)); cek("satu kanvas", await p.locator(".t3-kv").count() === 1);
+      await p.evaluate(() => { location.hash = "#/beranda" }); await p.waitForFunction(() => window.__hidup === 0, null, { timeout: 5000 }).catch(() => 0); cek("dilepas di halaman lain", await p.evaluate(() => window.__hidup) === 0); await p.goBack(); await p.waitForTimeout(700); await lihat(p); cek("kembali tampil", await p.locator(".t3-kv").count() === 1); cek("skrip tidak diunduh ulang", req.length === 4, req.length); cek("tanpa galat memori", !err.length, err.join(" | ")); await c.close();
+    },
+    async lain() { const { c, p, err, req } = await buka("0-0"); for (let i = 0; i < 3; i++) for (let j = 0; j < 5; j++) { const k = i + "-" + j; await p.evaluate(k => { location.hash = "#/lesson/" + k }, k); await p.waitForFunction(k => document.querySelector("#lart").dataset.k === k, k); const n = await p.locator(".t3").count(); cek("hanya tiga pelajaran punya 3D: " + k, n === (["2-0", "1-0", "1-4"].includes(k) ? 1 : 0), n) } cek("tanpa galat 15 pelajaran", !err.length, err.join(" | ")); await c.close() }
+  };
+  const nama = process.argv[5] ? process.argv[5].split(",") : Object.keys(uji); for (let i = 0; i < nama.length; i += 3) await Promise.all(nama.slice(i, i + 3).map(n => uji[n]().catch(e => { gagal++; console.log("GAGAL", n, e.message.split("\n").slice(0, 3).join(" ")) })));
+  console.log(`t-tiga ${B} ${W}: ${ok} lolos, ${gagal} gagal`); await b.close(); process.exit(gagal ? 1 : 0);
+})();

@@ -19,6 +19,7 @@ Butuh Node.js. Untuk tes browser, pasang Playwright sekali: `npm i playwright@1.
 | `node tests/t-data.js chrome 1280 800` | Data dan cadangan: unduh dan pulihkan file sungguhan, 14 jenis file yang harus ditolak, format lama, gagal tulis lalu rollback, batalkan pemulihan, data rusak, penyimpanan ditolak, reset, hapus semua |
 | `node tests/t-layanan.js chrome 1280 800` | Pusat bantuan (semua tautan), pencarian, halaman gagal digambar, skrip gagal diunduh, dan kabar offline |
 | `node tests/t-tinjau.js chrome` | Regresi hasil tinjauan kode: dua tab, cadangan saat penyimpanan ditolak, kabar saat kuis, pencarian, capaian, pengumuman halaman |
+| `node tests/t-tiga.js chrome 1440 900` | Kegiatan 3D di tiga pelajaran: pemuatan tertunda, titik, tahap, lapisan, soal, percakapan, kamera, peta 2D, keyboard, gagal unduh lalu coba lagi, tanpa WebGL, konteks hilang, memori setelah bolak-balik halaman, gerakan dikurangi, dan tata letak |
 | `node tests/t-touch.js` | Gestur sentuh drag-and-drop |
 | `node tests/t-pwa.js chrome` | PWA: membangun situs ke folder sementara, cek manifest + ikon, service worker menyimpan file, pembaruan versi yang menunggu persetujuan pengguna, lalu server dimatikan dan situs tetap jalan (juga `webkit`) |
 
