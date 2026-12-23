@@ -140,7 +140,7 @@ window.GLTUR = (() => {
     }
     y = batas(y, 0, document.documentElement.scrollHeight - innerHeight);
     if (Math.abs(y - scrollY) < 6) return false;
-    try { window.__lenis ? __lenis.scrollTo(y, { duration: .65, immediate: diam(), force: true }) : scrollTo({ top: y, behavior: diam() ? "auto" : "smooth" }) } catch (e) { scrollTo(0, y) }
+    GLGERAK.gulir(y)
     return true;
   }
 
@@ -172,8 +172,8 @@ window.GLTUR = (() => {
       await janji(() => ruteSendiri === null, 1500); if (usang()) return;
       ruteSendiri = null;
     }
-    /* tunggu tirai transisi terbuka dan Lenis aktif lagi (js/17-motion.js menghentikannya 650 ms saat pindah halaman) */
-    await janji(() => !(window.GLTR && GLTR.aktif && GLTR.aktif()) && !(window.__lenis && __lenis.isStopped), 3000); if (usang()) return;
+    /* tunggu transisi halaman selesai (js/32-transisi.js) */
+    await janji(() => !(window.GLTR && GLTR.aktif && GLTR.aktif()), 3000); if (usang()) return;
     let h = null; await janji(() => h = cari(x), T_CARI); if (usang()) return;
 
     const dari = kotak; tween = null; sisi = ""; pasang(h); tulis(x);
@@ -195,12 +195,12 @@ window.GLTUR = (() => {
 
   const maju = () => { if (fase !== "jalan" || sibuk) return; ke >= L.length - 1 ? tamat() : langkah(ke + 1) };
   const mundur = () => { if (fase === "jalan" && !sibuk && ke > 0) langkah(ke - 1) };
-  function lewati() { simpan("lewati", (L[ke] || {}).id); tutup(); kabari("Panduan ditutup. Buka lagi lewat Pengaturan atau halaman Petunjuk.") }
+  function lewati() { simpan("lewati", (L[ke] || {}).id); tutup(); kabari("Panduan ditutup. Buka lagi lewat Pengaturan atau Pusat bantuan.") }
 
   /* ---------- kerangka ---------- */
   function bangun() {
     if (akar) return;
-    akar = document.createElement("div"); akar.className = "tur"; akar.setAttribute("data-lenis-prevent-touch", "");
+    akar = document.createElement("div"); akar.className = "tur";
     akar.innerHTML = `<div class="tur-gelap"></div><div class="tur-cincin" aria-hidden="true"></div>
       <section class="tur-kartu" role="dialog" aria-modal="true" aria-labelledby="tur-j" aria-describedby="tur-i">
         <i class="tur-ujung" aria-hidden="true"></i>
@@ -270,7 +270,7 @@ window.GLTUR = (() => {
   }
 
   /* ---------- masukan pengguna ---------- */
-  const AKSI = { lanjut: maju, balik: mundur, lewati, mulai: () => mulai(0), lanjutkan: () => mulai(Math.max(0, terakhir())), tutup, belajar: () => { pemicu = null; tutup(); location.hash = "#/course" } };
+  const AKSI = { lanjut: maju, balik: mundur, lewati, mulai: () => mulai(0), lanjutkan: () => mulai(Math.max(0, terakhir())), tutup, belajar: () => { pemicu = null; tutup(); location.hash = "#/tujuan" } };
   function klik(e) {
     const b = e.target.closest("[data-t]"); if (b) { AKSI[b.dataset.t](); return }
     /* klik di luar kartu: kartu bergoyang sedikit supaya pengguna tahu harus melihat ke mana */
@@ -299,7 +299,7 @@ window.GLTUR = (() => {
     const i = langkahDi(hash());
     if (i >= 0) { langkah(i); return }
     /* halaman di luar panduan: jeda, langkah terakhir tetap tersimpan */
-    tutup(); kabari("Panduan dijeda. Lanjutkan lewat Pengaturan atau halaman Petunjuk.");
+    tutup(); kabari("Panduan dijeda. Lanjutkan lewat Pengaturan atau Pusat bantuan.");
   }
 
   /* ---------- pembukaan otomatis ---------- */

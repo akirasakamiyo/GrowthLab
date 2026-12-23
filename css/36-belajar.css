@@ -1,0 +1,89 @@
+/* Alur belajar (2026-12-24): penunjuk tahap, halaman Tujuan, halaman Progres, dan daftar "perlu dipelajari lagi".
+   Skrip: js/49-belajar.js dan js/38-capaian.js */
+.gl-siar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.thp ol{display:flex;flex-wrap:wrap;gap:4px 2px;list-style:none;margin:0;padding:0}
+.thp li{display:flex;align-items:center}
+.thp li+li::before{content:"";width:8px;height:2px;margin-right:2px;background:#0a1a6b;opacity:.3}
+.thp a{display:flex;align-items:center;gap:7px;min-height:36px;padding:4px 8px 4px 4px;border-radius:99px;color:#0a1a6b;white-space:nowrap;font:600 .84rem/1 var(--sans);text-decoration:none;transition:background-color var(--g-hover)}
+.thp a:hover{background:rgba(10,26,107,.08)}
+.thp i{display:grid;place-items:center;width:26px;height:26px;border:2px solid #0a1a6b;border-radius:50%;font:700 .8rem/1 var(--sans);font-style:normal}
+.thp .on a{background:#0a1a6b;color:#fff}
+.thp .on i{background:#ffc83d;border-color:#ffc83d;color:#0a1a6b}
+.thp-e{margin:26px 0 0!important}
+.thp-e+h1{margin-top:8px!important}
+.thn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:52px;padding-top:26px;border-top:2px solid rgba(10,26,107,.14)}
+.thn svg{flex:none}
+@media(max-width:1180px){.thp li+li::before{display:none}.thp li:not(.on) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.thp a{min-height:44px;padding:4px 8px}.thp .on a{padding-right:14px}
+  .thn .btn{flex:1 1 auto;justify-content:center}}
+
+/* tujuan per bab */
+.tjk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;list-style:none;margin:18px 0 0;padding:0}
+.tjk>li{display:flex;flex-direction:column;gap:14px;padding:24px;border:2px solid #0a1a6b;border-radius:22px;background:#fff;color:#0a1a6b}
+.tjk-n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffc83d;color:#0a1a6b;font:400 1.5rem/1 var(--serif)}
+.tjk h3{margin:0 0 8px;font-size:1.5rem}
+.tjk p{margin:0;line-height:1.6}
+.tjk summary,.cp-b summary{list-style:none}.tjk summary::-webkit-details-marker,.cp-b summary::-webkit-details-marker{display:none}
+.tjk summary::after,.cp-b summary::after{content:"";flex:none;width:9px;height:9px;margin-left:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform var(--g-hover)}
+.tjk details[open] summary::after,.cp-b[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.tjk summary{display:flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer}
+.tjk details ol{display:grid;gap:12px;margin:4px 0 0;padding-left:1.2em;line-height:1.55}
+.tjk details a{display:inline-block;color:inherit;font-weight:700;text-underline-offset:3px}
+@media(max-width:1000px){.tjk{grid-template-columns:1fr}.tjk>li{flex-direction:row}.tjk-n{flex:none}}
+
+/* ringkasan progres */
+.pg-r{display:flex;align-items:center;gap:26px;padding:28px;border:2px solid #0a1a6b;border-radius:22px;background:#fff;color:#0a1a6b}
+.pg-r .ring{flex:none}
+.pg-r dl{flex:1;display:grid;gap:2px;margin:0}
+.pg-r dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(10,26,107,.14)}
+.pg-r dl div:last-child{border:0}
+.pg-r dt,.pg-r dd{margin:0}.pg-r dd{font-weight:700;text-align:right}
+@media(max-width:520px),(min-width:761px) and (max-width:1180px){.pg-r{flex-direction:column;align-items:stretch;padding:20px}.pg-r .ring{align-self:center}}
+.pg-n{padding:26px 28px;border-radius:22px;background:#0a1a6b;color:#fff}
+.pg-n h2{margin:8px 0;color:#fff}.pgs .pg-n p,#pg .pg-n p{margin:0;max-width:70ch;line-height:1.6;color:#fff}.pg-n .mono{color:#ffc83d}
+
+/* status tujuan: selalu ikon + tulisan, warna hanya penguat */
+.cp-i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cp-k{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:18px 0 26px;padding:0}
+.cp-k li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 8px;padding:14px;border-radius:16px;background:#fff;color:#0a1a6b;font-size:.9rem;line-height:1.35}
+.cp-k b{grid-column:1/-1;font:400 1.9rem/1 var(--serif)}
+.cp-k span{align-self:start}.cp-k .cp-i{align-self:start}
+@media(max-width:1000px){.cp-k{grid-template-columns:1fr}.cp-k li{grid-template-columns:auto 1fr auto;padding:10px 14px}.cp-k b{grid-column:auto;font-size:1.4rem}.cp-k :is(span,.cp-i){align-self:center}}
+.cp-s{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 8px;border-radius:99px;background:#eceffa;color:#0a1a6b;font:700 .84rem/1.3 var(--sans)}
+.cp-s.cp-tercapai{background:var(--st-ok-bg,#dcf5e6);color:var(--st-ok-tx,#0b5c33)}
+.cp-s.cp-dinilai{background:#fff0c9;color:#5c3d00}
+.cp-b{margin-top:14px;border:2px solid #0a1a6b;border-radius:22px;background:#fff;color:#0a1a6b;overflow:hidden}
+.cp-b summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;min-height:56px;padding:14px 22px;cursor:pointer}
+.cp-b summary h3{flex:1;min-width:0;margin:0;font-size:1.25rem}.cp-b summary span{font-weight:600;font-size:.94rem}
+.cp-b summary:focus-visible{outline-offset:-4px}
+.cp-b>ol{list-style:none;margin:0;padding:0 22px 8px}
+.cp-b>ol>li{display:grid;grid-template-columns:1.1fr 1fr;gap:8px 28px;padding:18px 0;border-top:1px solid rgba(10,26,107,.14)}
+.cp-t p{margin:10px 0 0;font-weight:600;line-height:1.55}
+.cp-e{font-size:.95rem;line-height:1.6}.cp-e ul{margin:0;padding-left:1.1em}.cp-e p{margin:8px 0 0}.cp-e a{color:inherit;font-weight:700;text-underline-offset:3px}
+@media(max-width:800px){.cp-b>ol>li{grid-template-columns:1fr}}
+
+/* perlu dipelajari lagi (halaman Progres dan hasil kuis) */
+.ul-l{display:grid;gap:12px;list-style:none;margin:18px 0 0;padding:0}
+.ul-l>li{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 20px;border-radius:18px;background:#fff;color:#0a1a6b}
+.ul-l b{display:block;font-size:1.08rem}.ul-l div>span{font-size:.92rem}.ul-l p{margin:6px 0 0;font-size:.94rem;line-height:1.5}
+.ul-l .btn{flex:none;background:#fff;color:#0a1a6b;border:2px solid #0a1a6b}
+.ul-a{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.ul{margin:26px 0;text-align:left}.ul>p{max-width:70ch}.ul-h{margin:0 0 6px;font-size:1.5rem}
+@media(max-width:700px){.ul-l>li{flex-direction:column;align-items:stretch}.ul-l .btn{justify-content:center}.ul-a .btn{flex:1}}
+
+.pg-h{overflow-x:auto;border-radius:18px;background:#fff;color:#0a1a6b}
+.pg-h table{width:100%;border-collapse:collapse;font-size:.95rem}
+.pg-h :is(th,td){padding:12px 18px;text-align:left;border-bottom:1px solid rgba(10,26,107,.12);vertical-align:top}
+.pg-h thead th{background:#0a1a6b;color:#fff;white-space:nowrap}.pg-h tbody tr:last-child>*{border:0}.pg-h tbody th{font-weight:600}
+@media(max-width:640px){.pg-h thead{display:none}.pg-h tr{display:block;padding:12px 18px;border-bottom:1px solid rgba(10,26,107,.12)}.pg-h :is(tbody th,td){display:block;padding:2px 0;border:0}.pg-h tbody th{font-weight:700}}
+.pg-x{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.pg-x>div{padding:22px 24px;border:2px solid rgba(10,26,107,.2);border-radius:22px;color:#0a1a6b}
+.pg-x h3{margin:0 0 6px;font-size:1.25rem}.pg-x p{margin:0 0 16px;line-height:1.6}
+@media(max-width:700px){.pg-x{grid-template-columns:1fr}}
+
+/* rel ikon muat sembilan menu di laptop pendek */
+@media(max-height:940px){body.sbn-rail :is(.sbn-nav>a,.sbn-nav>button,.sbn-gh){min-height:54px;gap:3px;padding:4px 0}body.sbn-rail :is(.sbn-nav>a,.sbn-nav>button,.sbn-gh) .sbn-ic{width:32px;height:32px;border-radius:11px}body.sbn-rail :is(.sbn-nav>a,.sbn-nav>button,.sbn-gh) .sbn-ic svg{width:21px;height:21px}
+  body.sbn-rail .sbn-nav{gap:2px}body.sbn-rail .sbn-sep{margin:4px 16px}body.sbn-rail .sbn-brand .logo{width:44px;height:44px}body.sbn-rail .sbn-top{padding-bottom:8px;gap:6px}body.sbn-rail .sbn-tg{height:34px}body.sbn-rail .sbn-gh::after{top:18px}}
+
+body.sbn-rail .sbn-nav>a[data-sk="peta"] .sbn-t{letter-spacing:-.02em;padding:0;overflow:visible}
+.pg-r dd{white-space:nowrap}

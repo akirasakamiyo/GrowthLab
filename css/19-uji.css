@@ -6,7 +6,7 @@
 .uj-q{margin:0;font:600 1.02rem/1.55 "DM Sans",system-ui,sans-serif;color:#0a1a6b}
 .uj-q2{margin:4px 0 0;font:700 .95rem/1.4 "DM Sans",system-ui,sans-serif;color:#0a1a6b}
 .uj-opts{display:grid;gap:8px}.uj-opts.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.uj-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:2px solid #c9d1e6;border-radius:12px;background:#f7f9ff;color:#0a1a6b;font:500 .95rem/1.45 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.uj-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:2px solid #c9d1e6;border-radius:12px;background:#f7f9ff;color:#0a1a6b;font:500 .95rem/1.45 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:border-color var(--g-mikro),background var(--g-mikro),transform var(--g-mikro)}
 .uj-opt b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0a1a6b;color:#fff;font-size:.8rem}
 .uj-opt:not(:disabled):hover{border-color:#0a1a6b;background:#fff;transform:translateX(2px)}
 .uj-opt:disabled{cursor:default}

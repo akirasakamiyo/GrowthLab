@@ -7,14 +7,11 @@ const st=$("#stats");
 /* manifesto "Belajar yang hebat dimulai dari langkah kecil" dihapus atas permintaan pengguna (2026-10-20) */
 const ft=$("footer");if(ft&&!$(".wm"))ft.insertAdjacentHTML("beforeend",`<div class="wm" aria-hidden="true">${[..."GROWTH LAB"].map((c,i)=>`<b style="--k:${i}">${c===" "?"&nbsp;":c}</b>`).join("")}</div>`);
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("sin","in");sio.unobserve(e.target)}}),{threshold:.2}),
-cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in2");setTimeout(()=>e.target.classList.add("done"),1600);cio.unobserve(e.target)}}),{threshold:.1}),
-nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,m=el.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m||rm||document.hidden||+m[2]===0)return;const n=+m[2],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,4)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in2");setTimeout(()=>e.target.classList.add("done"),450);cio.unobserve(e.target)}})),
+nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,m=el.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m||rm||document.hidden||+m[2]===0)return;const n=+m[2],t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/600),v=Math.round(n*(1-Math.pow(1-k,4)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
 function split(){
  $$("article>*,.chead>*,.side>*").forEach(e=>{if(e.dataset.st&&!e.dataset.rt){e.dataset.rt=1}});if(window.__v!==document.body.dataset.view){window.__v=document.body.dataset.view;$$("article>*,.chead>*,.side>*,#chaps .chap").forEach(e=>{e.classList.remove("in2","done");delete e.dataset.st})}
- $$("h1,h2,.qt").forEach(h=>{if(h.closest(".modal,.chat")||h.querySelector(".sw,.w")||!h.textContent.trim())return;let k=0;h.classList.remove("sin");
-  const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement("span"),b=document.createElement("b");s.className="sw";b.textContent=w;b.style.setProperty("--k",k++);s.append(b);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)});
-  walk(h);sio.observe(h)});
- $$(".grid>.card,.usp>.us,.mg>.mc,.stg>.stp,.s3>*,.pol>*,.fq>details,.ba>div,.chap,.step,article>:not(h1),.chead>*,.side>*").forEach((e,i)=>{if(e.dataset.st)return;e.dataset.st=1;e.classList.add("st");e.style.setProperty("--n",i%6);cio.observe(e)});
+ $$(".grid>.card,.usp>.us,.mg>.mc,.stg>.stp,.s3>*,.pol>*,.fq>details,.ba>div,.chap,.step,article>:not(h1),.chead>*,.side>*").forEach((e,i)=>{if(e.dataset.st)return;e.dataset.st=1;e.classList.add("st");e.style.setProperty("--n",i%6);GLGERAK.perluMuncul(e)?cio.observe(e):e.classList.add("in2","done")});
  $$(".us strong").forEach(e=>{if(!e.dataset.nc){e.dataset.nc=1;nio.observe(e)}});
  $$(".wm").forEach(e=>sio.observe(e));
 }
@@ -38,7 +35,7 @@ let mb=null,mt={x:0,y:0},mc={x:0,y:0},mraf=0;const mclr=b=>{b.style.translate=""
 const mstep=()=>{mraf=0;mc.x+=(mt.x-mc.x)*.22;mc.y+=(mt.y-mc.y)*.22;const done=Math.abs(mt.x-mc.x)<.05&&Math.abs(mt.y-mc.y)<.05;if(done){mc.x=mt.x;mc.y=mt.y}
  const b=mb||mstep.last;if(b){if(!mb&&done&&!mt.x&&!mt.y){mclr(b);mstep.last=null;return}b.style.translate=mc.x.toFixed(2)+"px "+mc.y.toFixed(2)+"px";b.__mg=mc}if(!done)mraf=requestAnimationFrame(mstep)};
 const mgo=()=>{if(!mraf)mraf=requestAnimationFrame(mstep)};
-document.addEventListener("pointermove",e=>{if(rm||e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".btn,.lb");
+document.addEventListener("pointermove",e=>{if(!GLGERAK.penuh()||e.pointerType==="touch")return;const b=e.target.closest&&e.target.closest(".btn,.lb");
  if(mb&&mb!==b){mstep.last=mb;mb=null;mt={x:0,y:0};if(b){mclr(mstep.last);mstep.last=null;mc={x:0,y:0}}}
  if(b){mb=b;const r=b.getBoundingClientRect(),g=b.__mg||{x:0,y:0},cx=r.left+r.width/2-g.x,cy=r.top+r.height/2-g.y;
   mt={x:Math.max(-10,Math.min(10,(e.clientX-cx)*.2)),y:Math.max(-8,Math.min(8,(e.clientY-cy)*.3))}}
@@ -56,7 +53,7 @@ const ON=MB+'<path d="M18.4 9.4c.9.8 1.3 1.6 1.3 2.6s-.4 1.8-1.3 2.6M20.6 7c1.5 
 /* ikon layar penuh: empat sudut bingkai (masuk) / sudut menghadap ke dalam (keluar), gaya doodle yang sama */
 const FS_IN='<path class="f" d="M7 7h10v10H7z" opacity=".35"/><path d="M3.6 9V5.2c0-.9.7-1.6 1.6-1.6H9M15 3.6h3.8c.9 0 1.6.7 1.6 1.6V9M20.4 15v3.8c0 .9-.7 1.6-1.6 1.6H15M9 20.4H5.2c-.9 0-1.6-.7-1.6-1.6V15"/>',FS_OUT='<path d="M9 3.6V7.4c0 .9-.7 1.6-1.6 1.6H3.6M20.4 9h-3.8c-.9 0-1.6-.7-1.6-1.6V3.6M15 20.4v-3.8c0-.9.7-1.6 1.6-1.6h3.8M3.6 15h3.8c.9 0 1.6.7 1.6 1.6v3.8"/>';
 /* 2026-11-23: putar otomatis mengikuti Pengaturan (GLP.autoplay); video yang sudah dinyalakan suaranya oleh pengguna tetap boleh diputar */
-const canAuto=v=>v.dataset.user||!window.GLP||GLP.autoplay();
+const canAuto=v=>!v.dataset.jeda&&(v.dataset.user||!window.GLP||GLP.autoplay());
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&canAuto(v)){const p=v.play();p&&p.catch(()=>{})}else v.pause()}),{threshold:.15});
 addEventListener("gl-pref",()=>document.querySelectorAll(".promo video[data-pb]").forEach(v=>{if(!v.muted)v.volume=GLP.vol();io.unobserve(v);io.observe(v)}));
 const bind=()=>document.querySelectorAll(".promo video:not([data-pb])").forEach(v=>{v.dataset.pb=1;v.muted=true;if(!canAuto(v)){v.removeAttribute("autoplay");v.pause()}io.observe(v);
@@ -80,14 +77,14 @@ const bind=()=>document.querySelectorAll(".promo video:not([data-pb])").forEach(
   const fsc=()=>{if(!fsEl()&&close)close()};
   close=()=>{close=null;removeEventListener("keydown",k,true);document.removeEventListener("fullscreenchange",fsc);document.removeEventListener("webkitfullscreenchange",fsc);
    if(fsEl())try{const r=(document.exitFullscreen||document.webkitExitFullscreen).call(document);r&&r.catch&&r.catch(()=>{})}catch(_){}
-   ph.replaceWith(v);ov.remove();document.documentElement.classList.remove("vfs-lock");const q=v.play();q&&q.catch(()=>{});f.focus()};
+   ph.replaceWith(v);ov.remove();document.documentElement.classList.remove("vfs-lock");if(!v.dataset.jeda){const q=v.play();q&&q.catch(()=>{})};f.focus()};
   /* 2026-12-16: pindah halaman (misalnya tombol Back browser) selalu menutup layar penuh, supaya lapisan video tidak tertinggal menutupi halaman lain */
   const hc=()=>{removeEventListener("hashchange",hc);close&&close()};addEventListener("hashchange",hc);
   addEventListener("keydown",k,true);ov.querySelector(".vfs-x").onclick=()=>close&&close();ov.querySelector(".vfs-x").focus();
   try{const r=ov.requestFullscreen?ov.requestFullscreen():ov.webkitRequestFullscreen?ov.webkitRequestFullscreen():null;r&&r.catch&&r.catch(()=>{})}catch(_){}
   document.addEventListener("fullscreenchange",fsc);document.addEventListener("webkitfullscreenchange",fsc)};
  /* tombol layar penuh hanya untuk video promo beranda (permintaan pengguna 2026-11-21); video lain cukup tombol suara */
- const home=!!v.closest("#hero-art");bar.append(b);if(home){bar.append(f);drawF()}(v.closest("#cart")||v.parentNode).after(bar);
+ const home=!!v.closest("#hero-art");bar.append(b);if(home){bar.append(f);drawF()}(v.closest("#cart")||v.parentNode).after(bar);GLVID.pasang(v,bar,b);
  const draw=()=>{const m=v.muted;b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m?OFF:ON}</svg>`;b.setAttribute("aria-label",m?"Nyalakan suara video":"Matikan suara video");b.title=m?"Nyalakan suara":"Matikan suara";b.setAttribute("aria-pressed",String(!m))};
- b.onclick=()=>{if(v.muted&&window.GLP&&GLP.vol()===0){try{toast("Suara sedang dibisukan. Atur volume di Pengaturan.")}catch(_){}return}v.muted=!v.muted;if(!v.muted){v.dataset.user=1;v.volume=window.GLP?GLP.vol():1;const p=v.play();p&&p.catch(()=>{})}draw()};draw()});
+ b.onclick=()=>{if(v.muted&&window.GLP&&GLP.vol()===0){try{toast("Suara sedang dibisukan. Atur volume di Pengaturan.")}catch(_){}return}v.muted=!v.muted;if(!v.muted){v.dataset.user=1;delete v.dataset.jeda;v.volume=window.GLP?GLP.vol():1;const p=v.play();p&&p.catch(()=>{})}draw()};draw()});
 bind();new MutationObserver(bind).observe(document.body,{childList:true,subtree:true})})();

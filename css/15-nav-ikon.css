@@ -1,13 +1,13 @@
 /* ===== navbar ikon (2026-11-06): ikon bulat, tulisan memanjang saat hover/fokus — hanya desktop (>760px) ===== */
 @media(min-width:761px){
   .links{gap:4px}
-  .links a.ni{display:inline-flex;align-items:center;gap:0;padding:9px;border-radius:99px;transition:color .2s,background .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+  .links a.ni{display:inline-flex;align-items:center;gap:0;padding:9px;border-radius:99px;transition:color var(--g-hover),background var(--g-hover),padding var(--g-isi) var(--e)}
   .ni-ic{position:relative;display:grid;place-items:center;width:24px;height:24px;flex:none}
-  .ni-ic svg{width:22px;height:22px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-  .nav-t{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .25s,margin .4s cubic-bezier(.2,.8,.2,1)}
+  .ni-ic svg{width:22px;height:22px;transition:transform var(--g-isi) var(--e)}
+  .nav-t{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width var(--g-isi) var(--e),opacity var(--g-hover),margin var(--g-isi) var(--e)}
   .links a.ni:hover,.links a.ni:focus-visible{padding-right:16px}
   .links a.ni:hover .nav-t,.links a.ni:focus-visible .nav-t{max-width:160px;opacity:1;margin-left:8px}
-  .links a.ni:hover .ni-ic svg,.links a.ni:focus-visible .ni-ic svg{transform:rotate(-8deg) scale(1.08)}
+  .links a.ni:hover .ni-ic svg,.links a.ni:focus-visible .ni-ic svg{transform:rotate(-4deg) scale(1.03)}
   /* "Progres kamu": ikon piala bercincin progres, garis progres lama disembunyikan */
   .links a.pill.ni{padding:7px;gap:0}
   .links a.pill.ni:hover,.links a.pill.ni:focus-visible{padding-right:16px}
@@ -17,9 +17,9 @@
   .links a.pill .ni-ic svg{width:18px;height:18px}
   .links a.pill:is(:hover,.cur,:focus-visible) .ni-ic::before{background:conic-gradient(#ff5a3c calc(var(--p,0)*360deg),rgba(10,26,107,.15) 0)}
   /* chip level gamifikasi: cukup bintang + level; XP muncul saat hover */
-  .gx-chip{gap:0;padding:8px 12px;transition:padding .35s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+  .gx-chip{gap:0;padding:8px 12px;transition:padding var(--g-isi) var(--e),background var(--g-hover),color var(--g-hover)}
   .gx-chip b{margin-left:6px}
-  .gx-chip span{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .25s,margin .4s}
+  .gx-chip span{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width var(--g-isi) var(--e),opacity var(--g-hover),margin var(--g-isi)}
   .gx-chip:hover span,.gx-chip:focus-visible span{max-width:90px;opacity:1;margin-left:6px}
 }
 @media(max-width:760px){.ni-ic{display:none}.links a.ni .nav-t{display:inline}}
@@ -121,7 +121,7 @@
 .links .ndd-m a:hover,.links .ndd-m a:focus-visible,.links .ndd-m a.cur{background:#ffd23f;color:#0a1a6b}
 .links .ndd-m a.ndd-tm{margin-top:4px;border-top:1.5px dashed rgba(10,26,107,.25);border-radius:0 0 10px 10px;padding-top:12px}
 @media(min-width:761px){
-  .ndd-m{position:absolute;top:calc(100% + 12px);left:50%;z-index:30;min-width:240px;display:grid;gap:2px;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s}
+  .ndd-m{position:absolute;top:calc(100% + 12px);left:50%;z-index:30;min-width:240px;display:grid;gap:2px;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity var(--g-hover),transform var(--g-hover) var(--e),visibility var(--g-hover)}
   .ndd-m::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
   .ndd:hover .ndd-m,.ndd:focus-within .ndd-m{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .ndd.ndd-x .ndd-m{opacity:0;visibility:hidden;transform:translate(-50%,-6px)}

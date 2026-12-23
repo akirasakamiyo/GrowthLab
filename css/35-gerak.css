@@ -1,0 +1,49 @@
+/* ==================================================================
+   SISTEM GERAK (2026-12-24): token dan aturan bersama. Penjelasan mode ada di js/00-gerak.js.
+   Semua transition di css/ memakai token ini. Pengecualian yang disengaja: tokoh dan panggung simulasi (07, 08),
+   ilustrasi (09, 18), dan panduan interaktif (33), karena geraknya bagian dari isi dan diatur bersama skripnya.
+   ================================================================== */
+:root{
+  --g-mikro:120ms;     /* tekan tombol, sakelar */
+  --g-hover:160ms;     /* hover, tooltip, menu aktif */
+  --g-isi:220ms;       /* isi masuk, buka-tutup */
+  --g-modal:230ms;     /* jendela dan panel */
+  --g-keluar:110ms;    /* halaman lama memudar */
+  --g-halaman:250ms;   /* halaman baru masuk */
+  --g-umpan:360ms;     /* umpan balik belajar */
+  --g-progres:450ms;   /* bilah dan cincin progres */
+  --g-hadiah:560ms;    /* XP, lencana, naik level */
+  --g-masuk-e:cubic-bezier(.2,.7,.2,1);
+  --g-keluar-e:cubic-bezier(.4,0,1,1);
+  --g-pindah-e:cubic-bezier(.4,0,.2,1);
+  --g-hadiah-e:cubic-bezier(.3,1.2,.5,1);   /* sedikit lentur, hanya untuk hadiah */
+  --e:var(--g-masuk-e);
+  scroll-padding-top:96px}
+html.gl-kunci{overflow:hidden}
+
+/* ---------- isi masuk: judul, keterangan, isi utama, pendukung ---------- */
+.rv,.st{opacity:0;transform:translateY(8px);transition:opacity var(--g-isi) var(--e),transform var(--g-isi) var(--e);transition-delay:calc(var(--d,0s)*.4);animation:gAman 1ms 2.5s forwards}
+.rv[data-in]{transform:translateY(8px);transition-delay:90ms}
+.st{transition-delay:calc(var(--n,0)*25ms)}
+.rv.in,.st.in2,.rv.in[data-in]{opacity:1;transform:none}
+.st.done{transition-delay:0s!important}
+/* pengaman: bila skrip pemicu gagal, isi tetap tampil */
+@keyframes gAman{to{opacity:1;transform:none}}
+.st.done,.rv.in{animation:none}
+html[data-gerak=dikurangi] :is(.rv,.st){opacity:1;transform:none;animation:none}
+
+/* ---------- umpan balik tombol ---------- */
+.btn:active,.hero .btn:active{transform:scale(.98)!important}
+
+/* ---------- mode seimbang: hiasan tidak berulang tanpa henti ---------- */
+html[data-gerak=seimbang] :is(.dot,.art,.brand i,.fl,.dd .dd-blob,.dd .dd-eye,.dd .dd-arm,.dd .dd-spark,.dd .dd-ray,.dd .dd-prop,.chalk *,.gx-flip.got .gx3-hex,.gx3-days .on svg,.hd-fl,.hd-tw,.hd-wb,.hd-pu,.hd-dr2,.wave,.fab),
+html[data-gerak=seimbang] :is(.dot,.art,.brand i,.gx-flip.got .gx3-hex)::after,
+html[data-gerak=seimbang] .art::before{animation-iteration-count:2!important}
+html[data-gerak=seimbang] :is(.hbg-bl,.hd-sp){animation:none!important}
+html[data-gerak=seimbang] .hbg-cl{animation-play-state:paused!important}
+html[data-gerak=seimbang] [data-par]{transform:none}
+html[data-gerak=seimbang] .card:hover{transform:translateY(-2px)}
+/* saat membaca pelajaran, Labi diam kecuali sedang bereaksi */
+html[data-gerak=seimbang] body[data-view=lesson] .labi.idle{animation-play-state:paused}
+/* animasi hiasan Labi dimatikan lewat Pengaturan: tetap tampil dan tetap memberi pesan, hanya tidak bergerak */
+html.gl-labi-diam .labi{animation:none!important}

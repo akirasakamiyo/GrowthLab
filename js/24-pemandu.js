@@ -28,7 +28,7 @@
   const BULB_LAMA = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="gph-glow" d="M12 1v2M4.5 4.5 6 6M19.5 4.5 18 6M2 12h2M20 12h2"/><path d="M8.5 15.5A6 6 0 1 1 15.5 15.5V18h-7z"/><path d="M9.5 21h5"/></g></svg>`;
   function jump(el) {
     if (!el) return; const y = el.getBoundingClientRect().top + scrollY - innerHeight * .35;
-    try { window.__lenis ? __lenis.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: "smooth" }) } catch (e) { scrollTo(0, y) }
+    GLGERAK.gulir(y)
   }
   function paint() {
     const S = steps(), k = S.findIndex(s => !s.ok);

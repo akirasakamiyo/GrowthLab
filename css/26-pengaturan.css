@@ -1,11 +1,9 @@
 /* ===== Pengaturan & preferensi (2026-11-23) =====
-   1. Kelas preferensi di <html> (dipasang js/00-pref.js): gl-noanim, gl-rm, gl-big, gl-hc, data-theme.
+   1. Kelas preferensi di <html> (dipasang js/00-pref.js): gl-rm, gl-big, gl-hc, data-theme.
    2. Penyesuaian manual tema gelap di atas hasil otomatis css/27-tema-gelap.css.
    3. Tampilan halaman #/pengaturan (gaya LMS: krem, judul Anton biru tua, nomor oranye, garis pembatas, bukan tumpukan kartu). */
 
 /* ---------- 1. preferensi ---------- */
-/* animasi antarmuka mati: animasi dekoratif langsung ke keadaan akhir; transisi umpan balik (hover, tombol) tetap */
-html.gl-noanim *,html.gl-noanim *::before,html.gl-noanim *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
 /* kurangi gerakan: juga mempersingkat transisi; parallax dan gulir halus dimatikan lewat skrip (GLP mengikuti prefers-reduced-motion) */
 html.gl-rm *,html.gl-rm *::before,html.gl-rm *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.08s!important;transition-delay:0s!important;scroll-behavior:auto!important}
 html.gl-big{font-size:112.5%}
@@ -44,7 +42,7 @@ html.gl-hc[data-theme=dark] .gst{--s-ln:rgba(255,255,255,.5)}
 /* navigasi bagian */
 /* tidak sticky: body memakai overflow-x:hidden sehingga position:sticky tidak menempel di situs ini */
 .gst-nav{display:grid;gap:2px}
-.gst-nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--s-mu);font:600 .95rem/1.2 "DM Sans",var(--sans);text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.gst-nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--s-mu);font:600 .95rem/1.2 "DM Sans",var(--sans);text-align:left;cursor:pointer;transition:background var(--g-mikro),color var(--g-mikro)}
 .gst-nav button span{font:700 .72rem/1 "Space Mono",monospace;color:var(--s-or);opacity:.75}
 .gst-nav button:hover{background:rgba(20,24,94,.05);color:var(--s-ink)}
 html[data-theme=dark] .gst-nav button:hover{background:rgba(255,255,255,.06)}
@@ -69,8 +67,8 @@ html[data-theme=dark] .gst-nav button:hover{background:rgba(255,255,255,.06)}
 .gst-l em{font-style:normal;font-weight:700;color:var(--s-ink)}
 
 /* sakelar */
-.gst-sw{position:relative;flex:none;width:52px;height:30px;padding:0;border:2px solid var(--s-ink);border-radius:99px;background:var(--s-sf);cursor:pointer;transition:background .2s}
-.gst-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--s-ink);transition:transform .22s cubic-bezier(.34,1.4,.64,1),background .2s}
+.gst-sw{position:relative;flex:none;width:52px;height:30px;padding:0;border:2px solid var(--s-ink);border-radius:99px;background:var(--s-sf);cursor:pointer;transition:background var(--g-hover)}
+.gst-sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--s-ink);transition:transform var(--g-hover) var(--e),background var(--g-hover)}
 .gst-sw[aria-checked=true]{background:var(--s-sun)}
 .gst-sw[aria-checked=true] i{transform:translateX(22px);background:#14185e}
 .gst-sw:hover{box-shadow:0 0 0 4px rgba(255,200,61,.3)}
@@ -78,7 +76,7 @@ html[data-theme=dark] .gst-nav button:hover{background:rgba(255,255,255,.06)}
 
 /* pilihan bersegmen */
 .gst-seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:4px;border:2px solid var(--s-ink);border-radius:14px;background:var(--s-sf);justify-self:start}
-.gst-seg button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:0;border-radius:10px;background:none;color:var(--s-ink);font:600 .92rem/1 "DM Sans",var(--sans);cursor:pointer;transition:background .15s}
+.gst-seg button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:0;border-radius:10px;background:none;color:var(--s-ink);font:600 .92rem/1 "DM Sans",var(--sans);cursor:pointer;transition:background var(--g-mikro)}
 .gst-seg button svg{width:18px;height:18px}
 .gst-seg button:hover{background:rgba(20,24,94,.06)}
 html[data-theme=dark] .gst-seg button:hover{background:rgba(255,255,255,.08)}
@@ -96,7 +94,7 @@ html[data-theme=dark] .gst-seg button:hover{background:rgba(255,255,255,.08)}
 .gst-vol input::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--s-ink) var(--v),var(--s-ln) var(--v))}
 .gst-vol input::-moz-range-track{height:8px;border-radius:99px;background:var(--s-ln)}
 .gst-vol input::-moz-range-progress{height:8px;border-radius:99px;background:var(--s-ink)}
-.gst-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--s-sun);border:2px solid #14185e;transition:transform .15s}
+.gst-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--s-sun);border:2px solid #14185e;transition:transform var(--g-mikro)}
 .gst-vol input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--s-sun);border:2px solid #14185e}
 .gst-vol input:hover::-webkit-slider-thumb{transform:scale(1.12)}
 .gst-vol input:focus-visible{outline:3px solid var(--s-or);outline-offset:4px;border-radius:8px}
@@ -142,9 +140,9 @@ html[data-theme=dark] .gst-btn-d:hover:not(:disabled){background:var(--st-no,#c0
 .gst-more{margin:16px 0 0}.gst-more a{color:var(--s-ink);font-weight:700}
 
 /* modal konfirmasi */
-.gst-modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.55);opacity:0;transition:opacity .2s}
+.gst-modal{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.55);opacity:0;transition:opacity var(--g-hover)}
 .gst-modal.on{opacity:1}
-.gst-mbox{width:min(100%,500px);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 26px 22px;border:2px solid #14185e;border-radius:22px;background:#fff;color:#14185e;box-shadow:8px 8px 0 #14185e;transform:translateY(12px) scale(.98);transition:transform .25s cubic-bezier(.34,1.3,.64,1)}
+.gst-mbox{width:min(100%,500px);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 26px 22px;border:2px solid #14185e;border-radius:22px;background:#fff;color:#14185e;box-shadow:8px 8px 0 #14185e;transform:translateY(12px) scale(.98);transition:transform var(--g-hover) var(--e)}
 .gst-modal.on .gst-mbox{transform:none}
 html[data-theme=dark] .gst-mbox{background:#181c42;color:#eef0ff;border-color:#eef0ff;box-shadow:8px 8px 0 #000}
 .gst-mbox h2{margin:0 0 10px;font:800 1.4rem/1.2 "DM Sans",var(--sans);color:inherit}

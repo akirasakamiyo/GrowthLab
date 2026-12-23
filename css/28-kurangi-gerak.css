@@ -10,16 +10,14 @@
 :where(html.gl-reduce) .mq{animation:none!important}
 :where(html.gl-reduce) .sc,:where(html.gl-reduce) .pp{transition-duration:.01ms!important}
 :where(html.gl-reduce) .wave,:where(html.gl-reduce) .ava,:where(html.gl-reduce) .cf{animation:none!important}
-:where(html.gl-reduce) .curtain{display:none}
 :where(html.gl-reduce) .fab,:where(html.gl-reduce) #pg .card{animation:none!important}
 :where(html.gl-reduce) .logo .sp,:where(html.gl-reduce) .logo .bb{animation:none}
 /* css/02-oblo.css */
-:where(html.gl-reduce) .sw>b,:where(html.gl-reduce) .wm b{transform:none!important}
+:where(html.gl-reduce) .wm b{transform:none!important}
 :where(html.gl-reduce) .st{opacity:1;transform:none}
 :where(html.gl-reduce) .band,:where(html.gl-reduce) #cue i{animation:none}
 /* css/03-motion.css */
 :where(html.gl-reduce) #zpre{display:none}
-:where(html.gl-reduce) .zcue .zrg i{animation:none}
 /* css/04-materi.css */
 :where(html.gl-reduce) .opt,:where(html.gl-reduce) .sbtn,:where(html.gl-reduce) .ditem,:where(html.gl-reduce) .lx-mode,:where(html.gl-reduce) .lx-tabs [role=tab]{transition:none}
 :where(html.gl-reduce) .opt:hover,:where(html.gl-reduce) .sbtn:hover,:where(html.gl-reduce) .ditem:hover,:where(html.gl-reduce) .lx-mode:hover,:where(html.gl-reduce) .lx-tabs [role=tab]:hover{transform:none}
@@ -56,8 +54,6 @@
 /* css/13-gamifikasi.css */
 :where(html.gl-reduce) .gx-chip.bump,:where(html.gl-reduce) .gx-toast.lvl.in{animation:none}
 :where(html.gl-reduce) .gx-toast,:where(html.gl-reduce) .gx-bar i,:where(html.gl-reduce) .gx-sw i,:where(html.gl-reduce) .gx-sw i::after{transition:none}
-/* css/14-transisi.css */
-:where(html.gl-reduce) .curtain{display:none!important}
 /* css/15-nav-ikon.css */
 :where(html.gl-reduce) .nav-t,:where(html.gl-reduce) .links a.ni,:where(html.gl-reduce) .ni-ic svg,:where(html.gl-reduce) .gx-chip,:where(html.gl-reduce) .gx-chip span{transition:none!important}
 :where(html.gl-reduce) .hero-dd *{animation:none!important}
@@ -89,7 +85,7 @@
 :where(html.gl-reduce) .lp-float{opacity:0}
 /* css/22-labi.css */
 :where(html.gl-reduce) .labi,:where(html.gl-reduce) .hero-labi:hover .labi{animation:none!important}
-:where(html.gl-reduce) .labi-cheer{transition:opacity .2s}
+:where(html.gl-reduce) .labi-cheer{transition:opacity var(--g-hover)}
 /* css/23-sidebar.css */
 :where(html.gl-reduce) .sbn-me,:where(html.gl-reduce) .sbn-me *{animation:none!important}
 :where(html.gl-reduce) body:not(.sbn-rail) .sbn-me{transform:none!important}

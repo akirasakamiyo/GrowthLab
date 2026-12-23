@@ -333,7 +333,7 @@ function note(box,i,j){const k=i+"-"+j;box.textContent="";const ta=h("textarea",
  box.append(h("span",{class:"mono",html:ico("note","ico isg")+" Catatan pribadiku"}),ta,st)}
 function toc(art){const nav=q(".toc",art);if(!nav)return;nav.textContent="";const hs=qa("h2[id], .lab[id], .uji[id], .cek[id]",art);
  nav.append(h("span",{class:"mono"},"Di pelajaran ini"),h("div",{class:"toc-l"},hs.map(x=>{const lab=x.tagName==="H2"?x.textContent.trim():(x.classList.contains("cek")?"✓ Cek cepat":x.classList.contains("uji")?"◆ Uji pemahaman":"★ "+(x.dataset.title||"Coba sendiri"));
-  const b=h("button",{type:"button",class:"chip"+(x.tagName==="H2"?"":" t2")},lab);b.onclick=()=>{const y=Math.max(0,x.getBoundingClientRect().top+scrollY-110);try{if(window.__lenis){window.__lenis.scrollTo(y,{force:true,immediate:reduce(),onComplete:()=>{const d=x.getBoundingClientRect().top-110;if(Math.abs(d)>14)window.__lenis.scrollTo(scrollY+d,{force:true,duration:.5})}});return}}catch(e){}scrollTo({top:y,behavior:reduce()?"auto":"smooth"})};return b})))}
+  const b=h("button",{type:"button",class:"chip"+(x.tagName==="H2"?"":" t2")},lab);b.onclick=()=>{const y=Math.max(0,x.getBoundingClientRect().top+scrollY-110);GLGERAK.gulir(y)};return b})))}
 function meta(art,i,j){const m=q(".lmeta",art);if(!m)return;const w=(art.textContent||"").split(/\s+/).filter(Boolean).length,min=Math.max(3,Math.round(w/180)),nl=(LABS[i+"-"+j]||[]).length,nc=GLD.CEK.filter(c=>c.b===i&&c.l===j).length;
  const nu=window.GLUJI?GLUJI.count(i,j):0;m.textContent=`Sekitar ${min} menit baca${nl?`, ada ${nl} aktivitas buat dicoba`:""}${nu?`, ${nu} soal uji pemahaman`:""}${nc?` dan ${nc} soal cek cepat`:""}.`}
 function lesson(art,i,j){meta(art,i,j);
@@ -347,7 +347,7 @@ function lesson(art,i,j){meta(art,i,j);
    ================================================================== */
 function home(){pdn();lanjut();diag();latih();kilat()}
 function pdn(){const b=q("#pdn");if(!b||b.dataset.ok)return;b.dataset.ok=1;
- b.innerHTML=[["#/petunjuk","guide","Petunjuk penggunaan","Cara pakai situs, arti tiap ikon, dan cara progresmu tersimpan."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
+ b.innerHTML=[["#/petunjuk","guide","Pusat bantuan","Cara pakai situs, arti tiap ikon, dan yang bisa dicoba kalau ada masalah."],["#/peta","map","Peta konsep","Semua isi GrowthLab dalam satu gambar. Klik bagian mana saja buat langsung ke sana."]]
   .map(([hf,ic,t,d],i)=>`<a class="stp pdc" href="${hf}"><span class="pd-top"><b>${pad(i+1)}</b>${ico(ic,"ico ibg")}</span><h3>${t}</h3><p>${d}</p><span class="go">Buka →</span></a>`).join("")}
 function lanjut(){const b=q("#lanjut");if(!b)return;let n=0,tot=0;try{n=done.size;tot=total}catch(e){}const all=tot&&n>=tot;let ni=0,nj=0;try{[ni,nj]=nextUp()}catch(e){}
  const d=GLX.load(),H=GLX.hitung(d),simN=GLD.SIM.filter(s=>d.sim[s.id]&&d.sim[s.id].best).length,ch=CH()[ni],L=ch.l[nj];

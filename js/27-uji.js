@@ -41,7 +41,7 @@ window.GLUJI = (() => {
       try { window.GLG && GLG.emit && GLG.emit("uji", { k: key, pct }) } catch (e) {}
     }
   }
-  function go(el) { const y = Math.max(0, el.getBoundingClientRect().top + scrollY - 110); try { if (window.__lenis) { window.__lenis.scrollTo(y, { force: true }); return } } catch (e) {} scrollTo({ top: y, behavior: "smooth" }) }
+  function go(el) { const y = Math.max(0, el.getBoundingClientRect().top + scrollY - 110); GLGERAK.gulir(y) }
 
   function item(it, n, cb) {
     const wrap = h("div", { class: "uj-i uj-" + it.t }, h("span", { class: "uj-k" }, `Soal ${n + 1} · ${TYPE[it.t]}`.replace(" · ", ", ")), h("p", { class: "uj-q" }, it.s));
