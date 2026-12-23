@@ -94,5 +94,6 @@
   .t3-c{flex-wrap:nowrap;padding:10px 12px;gap:4px}.t3-b:not(.dua) .t3-s span{display:none}.t3 .t3-b:not(.dua) .t3-s{padding:0}
   .t3-n{padding:18px 16px 20px}.t3-n h3{font-size:1.32rem}.t3-o dl{padding-left:0}
   .t3 button.t3-lb{padding:4px}.t3 button.t3-lb :is(b,em){display:none}.t3 span.t3-lb{min-height:24px;padding:2px 9px;font-size:.78rem}
-  .t3-g .btn{padding:10px 16px}.t3-p{padding:6px 4px}}
+  .t3-g{gap:8px}.t3-g .btn{flex:none;padding:10px 13px}.t3-d{gap:4px}.t3-p{padding:6px 4px}}
+@media(max-width:385px){.t3-d{display:none}.t3-b{grid-template-columns:minmax(0,1fr)}.t3-a{min-width:0}.t3-tab,.t3-md{grid-auto-columns:minmax(0,1fr)}.t3 :is(.t3-tab,.t3-md) button{padding:4px;font-size:.86rem}#lart .t3-ju{text-align:center}.t3 .t3-b:not(.dua) .t3-c button{flex:1 1 0;min-width:0}}   /* nomor tahap tetap tertulis di atas judul */
 @media print{.t3-l,.t3-a{display:none}.t3-b{display:block}}
