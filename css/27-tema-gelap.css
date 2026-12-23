@@ -1404,6 +1404,48 @@
 :where(html.gl-hc[data-theme=dark]) .cr-h li span{color:#fff}
 :where(html[data-theme=dark]) .cr-0 h2{color:#eef0ff}
 :where(html.gl-hc[data-theme=dark]) .cr-0 h2{color:#fff}
+/* css/38-tiga-dimensi.css */
+:where(html[data-theme=dark]) .t3-b{background:#141838}
+:where(html[data-theme=dark]) .t3-a{border-bottom:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) .t3-a{border-bottom:1px solid rgba(14,26,58,0.36400000000000005)}
+:where(html[data-theme=dark]) .t3 .t3-md button[aria-pressed=true]{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
+:where(html[data-theme=dark]) .t3-v{background:#141838;color:#eef0ff}
+:where(html[data-theme=dark]) .t3-lb i{background:#1a1f47;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .t3-lb i{color:#fff}
+:where(html[data-theme=dark]) .t3 .t3-lb.on,:where(html[data-theme=dark]) .t3 .t3-lb.l1{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
+:where(html[data-theme=dark]) .t3-m{background:#1a1f47;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .t3-m{color:#fff}
+:where(html[data-theme=dark]) .t3-c{border-top:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) .t3-c{border-top:1px solid rgba(14,26,58,0.36400000000000005)}
+:where(html[data-theme=dark]) .t3-n{border-left:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) .t3-n{border-left:1px solid rgba(14,26,58,0.36400000000000005)}
+:where(html[data-theme=dark]) #lart .t3-n p{color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) #lart .t3-n p{color:#fff}
+:where(html[data-theme=dark]) .t3-o li+li{border-top:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) .t3-o li+li{border-top:1px solid rgba(14,26,58,0.36400000000000005)}
+:where(html[data-theme=dark]) .t3-o .on i{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
+:where(html[data-theme=dark]) .t3-o dl{color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .t3-o dl{color:#fff}
+:where(html[data-theme=dark]) .t3 .t3-q button{background:#1a1f47;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .t3 .t3-q button{color:#fff}
+:where(html[data-theme=dark]) .t3 .t3-q button:is(.ya,.tdk)::before{color:#549785}
+:where(html[data-theme=dark]) .t3 .t3-q button.tdk::before{color:#cb7f6f}
+:where(html[data-theme=dark]) #lart .t3-z li{border-top:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) #lart .t3-z li{border-top:1px solid rgba(14,26,58,0.36400000000000005)}
+:where(html[data-theme=dark]) .t3-z .l2 b{color:#cb7f6f}
+:where(html[data-theme=dark]) .t3-z .l3 b{color:#549785}
+:where(html[data-theme=dark]) .t3-d i{background:rgba(233,235,255,0.3)}
+:where(html[data-theme=dark]) .t3-j li::before{color:#549785}
+:where(html[data-theme=dark]) .t3-j li.tdk::before{color:#cb7f6f}
+:where(html[data-theme=dark]) .t3 .t3-gn button:nth-child(1){background:#1a1f47;color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) .t3 .t3-gn button:nth-child(1){color:#fff}
+:where(html[data-theme=dark]) .t3 .t3-gn button[data-lapis][aria-pressed=true]{color:#14185e;--ink:#14185e;--fg:#14185e;--mut:#3d3862;--acc-t:#b23a12}
+:where(html[data-theme=dark]) #lart .t3-lg li{color:#eef0ff}
+:where(html.gl-hc[data-theme=dark]) #lart .t3-lg li{color:#fff}
+@media(max-width:1080px){
+:where(html[data-theme=dark]) .t3-n{border-top:1px solid rgba(233,235,255,0.2)}
+:where(html.gl-hc[data-theme=light]) .t3-n{border-top:1px solid rgba(14,26,58,0.36400000000000005)}
+}
 /* css/31-rapi-penuh.css */
 :where(html[data-theme=dark]) [data-v="course"] .chead>.panel>#gx-card{border-left:1px dashed rgba(233,235,255,0.26))}
 :where(html.gl-hc[data-theme=light]) [data-v="course"] .chead>.panel>#gx-card{border-left:1px dashed rgba(14,26,58,0.52))}

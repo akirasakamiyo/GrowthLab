@@ -72,7 +72,7 @@ function lessonHTML(i,j,L){const ch=C.chapters[i],last=i===C.chapters.length-1&&
   L.vis&&L.vis.at===k?`<figure class="vis dg">${GLD.DIAG[L.vis.d]()}<figcaption><span class="mono">Diagram</span>${L.vis.cap}</figcaption></figure>`:"",
   L.contoh&&L.contoh.at===k?`<div class="ex"><span class="mono">Contoh</span><div style="margin-top:8px">${L.contoh.isi}</div></div>`:""].join("");
  const key=i+"-"+j,flat=C.chapters.flatMap((c,a)=>c.l.map((x,b)=>[a,b])),pos=flat.findIndex(([a,b])=>a===i&&b===j),pv=flat[pos-1],nx=flat[pos+1];
- const ext=k=>extra(k)+GLU.labsAt(key,k);
+ const ext=k=>extra(k)+GL3D.html(key,k)+GLU.labsAt(key,k);
  return `<span class="lk2" id="lk">Bab ${i+1}, ${esc(ch.t)} &rarr; pelajaran ${j+1}</span><h1 id="lt">${esc(L.t)}</h1>
  ${L.draft?'<span class="draft" title="Uraian ini ditulis tim pengembang karena belum ada di jabaran materi">Draf, perlu ditinjau tim</span>':""}
  <p class="ljud">${L.judul}</p><p class="lmeta"></p><p class="intro">${L.intro}</p>
@@ -89,7 +89,7 @@ function lessonHTML(i,j,L){const ch=C.chapters[i],last=i===C.chapters.length-1&&
 function renderLesson(i,j){
  cur=[i,j];const ch=C.chapters[i],L=ch&&ch.l[j];if(!L){location.hash="#/course";return}setActive(i);
  const art=$("#lart"),k=i+"-"+j;
- if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);$("#mark").onclick=markL;$("#nextl").onclick=nextL;window.observe&&window.observe()}
+ if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);GL3D.pasang(art,k);$("#mark").onclick=markL;$("#nextl").onclick=nextL;window.observe&&window.observe()}
  document.title=L.t+" · GrowthLab";GLCAP.catat(k);
  /* 2026-11-14: nomor dan judul dibungkus terpisah supaya di desktop daftar ini bisa tampil sebagai bar ringkas (lihat css/23-sidebar.css) */
  $("#slist").innerHTML=ch.l.map((l,k)=>`<button class="${k===j?"act":""}${locked(i,k)?" lock":""}${done.has(i+"-"+k)?" dn":""}" data-k="${i}-${k}" title="${esc(l.t)}"${k===j?' aria-current="page"':""}><span class="ln">${p2(k+1)}</span> <span class="lt">${esc(l.t)}</span>${done.has(i+"-"+k)?" ✓":locked(i,k)?' <i class="lk" aria-label="terkunci"></i>':""}</button>`).join("");

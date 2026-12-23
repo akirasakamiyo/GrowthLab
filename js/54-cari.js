@@ -15,6 +15,7 @@
       c.l.forEach((l, j) => { const h = `#/lesson/${i}-${j}`, k = `Bab ${i + 1}, ${polos(c.t)}`;
         tambah("materi", l.t, polos(l.judul) + ". " + l.intro, k, [h], i, l.kw.join(" "), [i, j]);
         l.bagian.forEach((g, n) => tambah("sub", g.h, g.isi, `Bab ${i + 1}, ${l.t}`, [h, "s-" + n], i, "", [i, j]));
+        const g3 = window.GL3D_DATA && GL3D_DATA[i + "-" + j]; if (g3) tambah("sub", g3.h, g3.intro, `Kegiatan 3D di ${l.t}`, [h, "s-3d"], i, "3d interaktif " + Object.values(g3.titik).map(t => t.t).join(" "), [i, j]);
         tambah("tujuan", l.abcd.b.charAt(0).toUpperCase() + l.abcd.b.slice(1), "", `Tujuan pelajaran ${l.t}`, ["#/tujuan", null, i], i) }) });
     GLD.GLOS.forEach(g => tambah("istilah", g.t, g.a, `Istilah Bab ${g.b + 1}`, ["#/glosarium", null, null, g.t], g.b));
     [["all", "Kuis Gabungan", null], ...GLD.COURSE.chapters.map((c, i) => ["b" + i, `Kuis Bab ${i + 1}: ${c.t}`, i])].forEach(([m, t, b]) => tambah("latihan", t, "Pilihan ganda dengan pembahasan", "Kuis", ["#/latihan/kuis/" + m], b, "kuis soal pilihan ganda"));
