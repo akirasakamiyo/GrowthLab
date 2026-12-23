@@ -4,7 +4,8 @@
  J={"mer-done":Array.isArray,"gl-badge":Array.isArray,"gl-latihan":obj,"gl-uji":obj,"gl-capai":obj,"gl-ui":obj,"gl-gami":x=>obj(x)&&Array.isArray(x.ledger),"gl-log":x=>obj(x)&&Array.isArray(x.events)},d={};
  for(const k in J){const v=LS.getItem(k);if(v==null)continue;let ok=false;try{ok=J[k](JSON.parse(v))}catch(e){}if(!ok)d[k]=v}
  let r=null;try{r=JSON.parse(LS.getItem("gl-rusak"))}catch(e){}
- if(Object.keys(d).length){LS.setItem("gl-rusak",JSON.stringify({t:Date.now(),d:Object.assign({},r&&r.d,d)}));for(const k in d)LS.removeItem(k);window.GLRUSAK=true}
+ /* yang asli dihapus dulu karena penyimpanan penuh tidak muat dua salinan; kalau tetap gagal, dikembalikan */
+ if(Object.keys(d).length){window.GLRUSAK=true;for(const k in d)LS.removeItem(k);try{LS.setItem("gl-rusak",JSON.stringify({t:Date.now(),d:Object.assign({},r&&r.d,d)}))}catch(e){for(const k in d)try{LS.setItem(k,d[k])}catch(_){}}}
 }catch(e){}})();
 /* 2026-10-20: urutan Bab 2 mengikuti Jabaran Materi (Communicate with Empathy pindah ke urutan terakhir).
    Kunci progres lama "1-x" (pelajaran selesai, catatan, cek cepat) dipetakan ulang satu kali. */
