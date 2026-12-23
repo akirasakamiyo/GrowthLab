@@ -16,7 +16,7 @@
 .rfr-u code{font:500 .8rem/1.4 "Space Mono",monospace;background:#eef1ff;border-radius:6px;padding:4px 8px;word-break:break-all;user-select:all}
 .rfr-cp{font:700 .75rem var(--sans);border:2px solid var(--ink);border-radius:999px;background:#ffd23f;padding:4px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .rfr-cp:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-.rfr-cp.ok{background:#14b8a6;color:#fff}
+.rfr-cp.ok{background:var(--st-ok,#14b8a6);color:#fff}
 .rfr-m{margin:10px 0 0;font-size:.85rem;opacity:.85}
 .rfr-m a{font-weight:700}
 .rfr-doc{margin-top:16px}

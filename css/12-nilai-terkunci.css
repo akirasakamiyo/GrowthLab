@@ -7,5 +7,5 @@
 .nl-req li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:#f4f6ff;font-weight:700}
 .nl-req li small{margin-left:auto;color:#5a6390;font-weight:600}.nl-req li .chip{margin-left:6px}
 .nl-ck{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #b9c2e8;display:grid;place-items:center;font-size:.85rem;color:#fff}
-.nl-req li.ok{background:#e9f8ef}.nl-req li.ok .nl-ck{background:#1fa463;border-color:#1fa463}
+.nl-req li.ok{background:var(--st-ok-bg,#e9f8ef)}.nl-req li.ok .nl-ck{background:var(--st-ok,#1fa463);border-color:var(--st-ok,#1fa463)}
 @media(max-width:600px){.nl-lock{grid-template-columns:1fr}.nl-req li{flex-wrap:wrap}.nl-req li small{margin-left:auto}}

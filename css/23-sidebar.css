@@ -100,7 +100,7 @@ body:not(.sbn-rail) .sbn-me::after{content:"";position:absolute;top:7px;left:50%
 .sbn-foil{position:absolute;z-index:2;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;
   background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9),transparent 42%),
     linear-gradient(115deg,transparent 15%,#ff8a5c 35%,#6d4cff 52%,#2ec27e 68%,transparent 85%) var(--mx) var(--my)/220% 220%}
-.sbn-plus{position:absolute;z-index:3;right:12px;top:-8px;padding:3px 7px;border-radius:99px;background:#2ec27e;color:#fff;
+.sbn-plus{position:absolute;z-index:3;right:12px;top:-8px;padding:3px 7px;border-radius:99px;background:var(--st-ok,#2ec27e);color:#fff;
   font:700 .62rem/1 var(--mono,monospace);opacity:0;pointer-events:none}
 body:not(.sbn-rail) .sbn-me:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 34px -14px rgba(0,0,0,.7)}
 body:not(.sbn-rail) .sbn-me:hover .sbn-foil{opacity:1}

@@ -1,0 +1,77 @@
+/* ==================================================================
+   MODE WARNA (2026-12-24): Pengaturan > Aksesibilitas Warna. Atribut html[data-warna] dipasang js/00-pref.js.
+   - Tanpa atribut (Default) tidak ada satu pun aturan palet di sini yang berlaku: warna asli GrowthLab tidak berubah.
+   - Status di seluruh CSS ditulis var(--st-...,warna asli). Mode hanya mengisi token itu, jadi identitas visual
+     (biru tua, kuning, oranye, krem, Labi) tetap sama dan yang berganti hanya warna yang membawa arti.
+   Token: ok = benar/selesai, no = salah/gagal, to = waktu habis; -bg latar muda, -tx teks di atas latar muda,
+          -tx-d teks di tema gelap. ok dan no memenuhi 4,5:1 untuk teks putih dan 3:1 terhadap kartu gelap #1a1f47.
+   Diperiksa otomatis (kontras dan jarak warna setelah simulasi buta warna) oleh tests/t-warna.js.
+   ================================================================== */
+/* merah-hijau: benar = biru, salah = jingga tua */
+html:is([data-warna=protanopia],[data-warna=deuteranopia]){
+  --st-ok:#1f74d6;--st-ok-bg:#dfecff;--st-ok-tx:#0b3f80;--st-ok-tx-d:#9cc8ff;
+  --st-no:#c05500;--st-no-bg:#ffe8d4;--st-no-tx:#7a3300;--st-no-tx-d:#ffbe8a;
+  --st-to:#5b6190;--q3:#6a6f86}
+/* protanopia melihat merah dan jingga lebih gelap: jingganya dibuat lebih terang ke arah kuning */
+html[data-warna=protanopia]{--st-no:#b35c00;--st-no-bg:#ffecd1;--st-no-tx:#6e3a00;--st-no-tx-d:#ffc98a}
+/* biru-kuning: benar = hijau kebiruan, salah = merah tua keunguan */
+html[data-warna=tritanopia]{
+  --st-ok:#00807a;--st-ok-bg:#d6f5f2;--st-ok-tx:#004d49;--st-ok-tx-d:#7fe0d8;
+  --st-no:#d0264f;--st-no-bg:#ffe0e8;--st-no-tx:#8a0f30;--st-no-tx-d:#ff9db4;
+  --st-to:#5b6190;--q3:#6a6f86}
+html[data-warna]:not([data-warna=kontras]) .badge.no{background:var(--st-no);color:#fff}
+
+/* kontras tinggi: warna status lebih pekat, garis tepi tegas, teks abu menjadi pekat (bagian lain di css/26 dan css/27, kelas gl-hc) */
+html[data-warna=kontras][data-theme=light]{
+  --st-ok:#00573a;--st-ok-bg:#d9f7e8;--st-ok-tx:#003d28;
+  --st-no:#a11212;--st-no-bg:#ffe3da;--st-no-tx:#6b0a0a;--st-to:#7a3d00}
+html[data-warna=kontras][data-theme=dark]{--st-ok:#0c8055;--st-no:#d63a32;--st-ok-tx-d:#a9ffd8;--st-no-tx-d:#ffd0c2}
+html[data-warna=kontras] .btn{box-shadow:inset 0 0 0 2px currentColor}
+html[data-warna=kontras] .badge.no{background:#a11212;color:#fff}
+html[data-warna=kontras] :is(.opt,.lab-opt,.uj-opt,.ditem):is(.ok,.no){outline:2px solid currentColor;outline-offset:-2px}
+
+/* ---------- arti tidak hanya lewat warna: tanda centang dan silang di semua mode ---------- */
+:is(.opt,.lab-opt,.uj-opt,.ditem):is(.ok,.no)::after{flex:none;display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-left:auto;border-radius:50%;color:#fff;font:800 .85rem/1 var(--sans)}
+:is(.opt,.lab-opt,.uj-opt,.ditem).ok::after{content:"✓";background:var(--st-ok,#0f8a5f)}
+:is(.opt,.lab-opt,.uj-opt,.ditem).no::after{content:"✕";background:var(--st-no,#b63c14)}
+.lab-seg button.ok::after{content:" ✓"}.lab-seg button.no::after{content:" ✕"}
+
+/* pergantian mode halus; kelas gl-ganti hanya terpasang sesaat dan tidak dipasang saat gerakan dikurangi */
+html.gl-ganti *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+
+/* ---------- pemilih mode di Pengaturan ---------- */
+.gsw{margin:14px 0 0;padding:0;border:0;min-width:0}
+.gsw legend{padding:0;font-weight:700;color:var(--s-ink)}
+.gsw-now{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 14px;color:var(--s-mu);font-size:.95rem}
+.gsw-now b{color:var(--s-ink)}
+.gsw-l{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.gsw-c{position:relative;display:grid;align-content:start;gap:6px;padding:16px 16px 14px;border:2px solid var(--s-ln);border-radius:16px;background:var(--s-sf);color:var(--s-ink);cursor:pointer;transition:border-color .15s}
+.gsw-c:hover{border-color:var(--s-mu)}
+.gsw-c input{position:absolute;top:16px;right:14px;width:22px;height:22px;margin:0;accent-color:#14185e;cursor:pointer}
+html[data-theme=dark] .gsw-c input{accent-color:#ffc83d}
+.gsw-c:has(input:checked){border-color:var(--s-ink)}
+.gsw-c:has(input:focus-visible){outline:3px solid var(--s-or);outline-offset:3px}
+.gsw-c b{padding-right:32px;font-size:1.02rem}
+.gsw-c p{margin:0;font-size:.9rem;line-height:1.5;color:var(--s-mu)}
+.gsw-p{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.gsw-p i{display:grid;place-items:center;width:30px;height:24px;border-radius:7px;background:var(--x);color:#fff;font:800 .8rem/1 var(--sans)}
+.gsw-t{display:inline-block;padding:4px 9px;border-radius:99px;background:var(--s-sun);color:#14185e;font:700 .75rem/1.2 var(--sans)}
+/* contoh komponen: berubah langsung saat mode dipilih */
+.gsw-x{margin-top:16px;padding:18px;border:2px dashed var(--s-ln);border-radius:16px}
+.gsw-x>b{display:block;margin-bottom:12px;color:var(--s-ink)}
+.gsw-xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.gsw-s{display:flex;align-items:center;gap:10px;padding:11px 13px;border:2px solid var(--k);border-radius:12px;background:var(--kb);color:var(--kt);font-weight:600;font-size:.93rem}
+.gsw-s i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--k);color:#fff;font:800 .82rem/1 var(--sans)}
+.gsw-s.ok{--k:var(--st-ok,#0f8a5f);--kb:var(--st-ok-bg,#d9f7e8);--kt:var(--st-ok-tx,#0b5a3e)}
+.gsw-s.no{--k:var(--st-no,#c8323a);--kb:var(--st-no-bg,#ffe3da);--kt:var(--st-no-tx,#8a2a10)}
+.gsw-s.wa{--k:#8a5a00;--kb:#fff3cf;--kt:#6b4a00}
+.gsw-s.in{--k:#2b55ff;--kb:#eef1ff;--kt:#0a1a6b}
+html[data-theme=dark] .gsw-s{--kb:#1a1f47}
+html[data-theme=dark] .gsw-s.ok{--kt:var(--st-ok-tx-d,#7fe3b8)}html[data-theme=dark] .gsw-s.no{--kt:var(--st-no-tx-d,#ffb39d)}
+html[data-theme=dark] .gsw-s.wa{--kt:#ffd98a}html[data-theme=dark] .gsw-s.in{--kt:#c3cdff}
+.gsw-pr{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.9rem;color:var(--s-ink)}
+.gsw-pr span{flex:1;height:12px;border-radius:99px;background:var(--s-ln);overflow:hidden}
+.gsw-pr span i{display:block;width:60%;height:100%;border-radius:99px;background:var(--st-ok,#0f8a5f)}
+.gst .gsw-a{justify-content:flex-start;margin-top:16px}
+@media(max-width:560px){.gsw-a .btn{flex:1 1 100%;justify-content:center}}
+.gst-sh h2 small{display:inline;font:500 .95rem/1.2 var(--sans);letter-spacing:0;color:var(--s-mu)}
