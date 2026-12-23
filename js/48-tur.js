@@ -270,7 +270,7 @@ window.GLTUR = (() => {
   }
 
   /* ---------- masukan pengguna ---------- */
-  const AKSI = { lanjut: maju, balik: mundur, lewati, mulai: () => mulai(0), lanjutkan: () => mulai(Math.max(0, terakhir())), tutup, belajar: () => { pemicu = null; tutup(); location.hash = "#/course" } };
+  const AKSI = { lanjut: maju, balik: mundur, lewati, mulai: () => mulai(0), lanjutkan: () => mulai(Math.max(0, terakhir())), tutup, belajar: () => { pemicu = null; tutup(); location.hash = "#/tujuan" } };
   function klik(e) {
     const b = e.target.closest("[data-t]"); if (b) { AKSI[b.dataset.t](); return }
     /* klik di luar kartu: kartu bergoyang sedikit supaya pengguna tahu harus melihat ke mana */

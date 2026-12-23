@@ -14,9 +14,11 @@
    ================================================================== */
 window.GLTUR_LANGKAH = [
   { id: "menu", rute: "#/", posisi: "kanan", puncak: true, target: [[".sbn-nav"], ["#burger"]],
-    judul: "Ini menu utamamu", isi: "Semua halaman GrowthLab dibuka dari sini: materi, latihan, nilai akhir, sampai pengaturan." },
-  { id: "materi", rute: "#/", posisi: "kanan", puncak: true, target: [['.sbn-nav [data-sk="course"]', "Klik menu Materi"], [".hero .btn.p", "Ketuk Mulai belajar"], ["#burger"]],
-    judul: "Mulai dari Materi", isi: "Ada 15 pelajaran singkat dalam 3 bab. Kerjakan berurutan, karena pelajaran berikutnya terbuka setelah yang sebelumnya selesai." },
+    judul: "Ini menu utamamu", isi: "Semua halaman GrowthLab dibuka dari sini: tujuan, peta konsep, materi, latihan, progres, sampai pengaturan." },
+  { id: "tujuan", rute: "#/", posisi: "kanan", puncak: true, target: [['.sbn-nav [data-sk="tujuan"]', "Klik menu Tujuan"], [".hero .btn.p", "Ketuk tombol ini"], ["#burger"]],
+    judul: "Mulai dari tujuan", isi: "Lihat dulu kemampuan yang akan kamu kuasai, supaya belajarmu punya arah." },
+  { id: "materi", rute: "#/tujuan", posisi: "kanan", puncak: true, target: [['.sbn-nav [data-sk="course"]', "Klik menu Materi"], [".thp", "Ketuk angka 3, Materi"], ["#burger"]],
+    judul: "Lanjut ke Materi", isi: "Ada 15 pelajaran singkat dalam 3 bab. Kerjakan berurutan, karena pelajaran berikutnya terbuka setelah yang sebelumnya selesai." },
   { id: "progres", rute: "#/course", di: /^#\/course(\/|$)/, posisi: "atas", target: [["[data-v=course] .panel .pr"]],
     judul: "Pantau progresmu", isi: "Lingkaran ini terisi setiap kali satu pelajaran selesai. Progres tersimpan otomatis di browser ini, tanpa perlu akun." },
   { id: "karier", rute: "#/course", di: /^#\/course(\/|$)/, posisi: "kanan", target: [[".sbn-me"], ["#gx-card"]],

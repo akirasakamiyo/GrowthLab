@@ -151,11 +151,14 @@ function quizHome(){const d=load(),P=GLD.PASS_MCQ,pb=d.kuis.ptsBest||{};
  <p class="qz-kbd" style="margin-top:18px">Tips: saat bermain, tekan 1–4 atau A–D untuk menjawab, Enter untuk lanjut, dan Esc untuk keluar.</p>`}
 function reviewHTML(){return `<div class="gq-rv">${QZ.list.map((it,i)=>{const a=QZ.ans[i],good=a>=0&&it.o[a].ok,kk=it.o.findIndex(o=>o.ok),st=good?"ok":a<0?"to":"no";
  return `<details class="${st}"><summary><span class="gq-rn">${pad(i+1)}</span><span class="gq-rs">${good?IC.check:a<0?IC.clock:IC.cross}</span><span class="gq-rq">${esc(it.x.q)}</span></summary><div class="gq-rb"><p><b>Jawabanmu:</b> ${a<0?"tidak menjawab (waktu habis)":`${LT[a]}. ${esc(it.o[a].t)}`}</p>${good?"":`<p><b>Kunci:</b> ${LT[kk]}. ${esc(it.o[kk].t)}</p>`}<p><b>Penjelasan:</b> ${esc(it.x.e)}</p><p class="lx-src">Materi: ${lesA(it.x.b,it.x.l)}</p></div></details>`}).join("")}</div>`}
+/* soal yang belum tepat (termasuk waktu habis) sebagai [bab, pelajaran] */
+const salahQ=()=>QZ.list.map((it,i)=>QZ.ans[i]>=0&&it.o[QZ.ans[i]].ok?null:[it.x.b,it.x.l]).filter(Boolean);
 const qScore=()=>{const n=QZ.list.length,ben=QZ.ans.filter((a,i)=>a>=0&&QZ.list[i].o[a].ok).length;return{n,ben,sc:ben/n*100}};
+const ulas=()=>GLCAP.ulasHTML(salahQ(),QZ.list.length);
 function quizRes(){const{n,ben,sc}=qScore(),P=GLD.PASS_MCQ,ok=sc>=P;
  return `<div class="qres gq-pres"><div><span class="mono">${esc(modeName(QZ.m))}, hasil terakhir</span><div class="lx-big" data-cu="${sc}">${fmt(sc)}</div><span class="badge ${ok?"ok":"no"}">${ok?"Lulus":"Belum lulus"}</span><p>Benar ${ben} dari ${n} soal, jadi nilainya ${fmt(sc)} (batas lulus ${P}). Kamu dapat ${nf(QZ.pts)} poin dalam ${dur((QZ.t1||Date.now())-QZ.t0)}, paling banyak benar ${QZ.maxS} kali berturut-turut.</p>
  <div class="row"><button class="btn p" data-qz="open" data-m="${QZ.m}">Main lagi</button><button class="btn" data-qz="home">Pilih mode lain</button></div></div></div>
- <h3 class="lx-h">Pembahasan</h3>${reviewHTML()}`}
+ ${ulas()}<h3 class="lx-h">Pembahasan</h3>${reviewHTML()}`}
 function drawQuiz(fx){const p=q("#ltp");if(!p||cur!=="kuis")return;p.innerHTML=QZ&&QZ.done?quizRes():quizHome();obs();
  const b=q(".lx-big[data-cu]",p);if(b&&fx)countUp(b,+b.dataset.cu,{d:1100});if(fx)enter(p)}
 function quizClick(e){const b=e.target.closest("[data-qz]");if(!b)return;const a=b.dataset.qz;
@@ -275,7 +278,7 @@ function usePU(k){if(!QZ||QZ.phase!=="q"||!(QZ.inv[k]>0))return;QZ.inv[k]--;SND.
 function qFinish(){qTimerStop();SND.music(null);const{n,ben,sc}=qScore(),d=load(),b=d.kuis.best[QZ.m];
  QZ.t1=Date.now();const rec={score:r1(sc),benar:ben,n,t:Date.now(),dur:QZ.t1-QZ.t0,poin:QZ.pts,streak:QZ.maxS};
  d.kuis.ptsBest=d.kuis.ptsBest||{};QZ.prevPts=d.kuis.ptsBest[QZ.m]||0;if(QZ.pts>QZ.prevPts)d.kuis.ptsBest[QZ.m]=QZ.pts;
- if(!b||rec.score>=b.score)d.kuis.best[QZ.m]=rec;d.kuis.hist.push(Object.assign({m:QZ.m},rec));cap(d.kuis.hist);save(d);window.GLG&&GLG.emit("quiz",{m:QZ.m,score:rec.score,benar:ben,n,wrong:QZ.list.map((it,i)=>QZ.ans[i]>=0&&it.o[QZ.ans[i]].ok?null:[it.x.b,it.x.l]).filter(Boolean)});QZ.done=true;QZ.phase="res";
+ if(!b||rec.score>=b.score)d.kuis.best[QZ.m]=rec;d.kuis.hist.push(Object.assign({m:QZ.m},rec));cap(d.kuis.hist);save(d);window.GLG&&GLG.emit("quiz",{m:QZ.m,score:rec.score,benar:ben,n,wrong:salahQ()});QZ.done=true;QZ.phase="res";
  paintRes(true);if(QZ.m==="all")nilai(true);drawQuiz()}
 function resHTML(){const{n,ben,sc}=qScore(),P=GLD.PASS_MCQ,ok=sc>=P,to=QZ.ans.filter(a=>a<0).length,avg=QZ.times.reduce((a,b)=>a+(b||0),0)/n;
  const bd=[[ben===n,"Sempurna","Semua jawaban benar"],[QZ.maxS>=5,"Beruntun "+QZ.maxS,"Lima jawaban benar berturut-turut atau lebih"],[avg<10000&&ok,"Kilat","Rata-rata kurang dari 10 detik per soal"],[ok,"Lulus","Nilai mencapai batas lulus "+P],[QZ.prevPts>0&&QZ.pts>QZ.prevPts,"Rekor poin baru","Melewati rekor poinmu sebelumnya"]].filter(x=>x[0]);
@@ -286,7 +289,7 @@ function resHTML(){const{n,ben,sc}=qScore(),P=GLD.PASS_MCQ,ok=sc>=P,to=QZ.ans.fi
   <div class="gq-stats">${[["Benar",ben,"ok"],["Salah",n-ben-to,"no"],["Waktu habis",to,"to"],["Poin",nf(QZ.pts),"pt"],["Beruntun terbaik",QZ.maxS,"st"],["Waktu",dur(QZ.t1-QZ.t0),"tm"]].map(([a,b,c],i)=>`<div class="s-${c}" style="--i:${i}"><b>${b}</b><small>${a}</small></div>`).join("")}</div>
   ${bd.length?`<div class="gq-badges">${bd.map((x,i)=>`<span title="${esc(x[2])}" style="--i:${i}">${IC.star}${esc(x[1])}</span>`).join("")}</div>`:""}
   <div class="gq-rbtn"><button type="button" class="gq-start sm" data-qz="again">${IC.redo}<span>Main lagi</span></button><button type="button" class="gq-gh" data-qz="review">Lihat pembahasan</button><button type="button" class="gq-gh" data-qz="close">Tutup</button></div>
- </div><h3 class="gq-rh" id="gqrv">Pembahasan</h3>${reviewHTML()}</div>`}
+ </div>${ulas()}<h3 class="gq-rh" id="gqrv">Pembahasan</h3>${reviewHTML()}</div>`}
 function paintRes(fx){const box=q("#gqin");if(!box)return;box.innerHTML=resHTML();OV.scrollTop=0;const{sc}=qScore(),ok=sc>=GLD.PASS_MCQ;
  A(q(".gq-rcard"),[{opacity:0,transform:"translateY(40px) scale(.94)"},{opacity:1,transform:"none"}],{duration:600,easing:SPR});
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=q(".gq-ring");r&&r.classList.add("go")}));countUp(q("#gqsc"),sc,{d:1400});

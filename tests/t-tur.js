@@ -34,20 +34,20 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
   for (let i = 0; i < N; i++) {
     await siap(i).catch(async () => { ok(false, "langkah " + i + " tidak muncul"); });
     await cek(i);
-    if (i === 3) { await p.click('[data-t="balik"]'); await siap(2); await cek(2); await key("ArrowRight"); await siap(3) }        // Kembali, lalu panah kanan
-    if (i === 5) { await p.reload(); await fase("jalan"); await siap(5); await cek(5) }                                         // muat ulang melanjutkan langkah yang sama
-    if (i === 7) {                                                                                                              // gulir: sorotan tetap menempel
+    if (i === 4) { await p.click('[data-t="balik"]'); await siap(3); await cek(3); await key("ArrowRight"); await siap(4) }        // Kembali, lalu panah kanan
+    if (i === 6) { await p.reload(); await fase("jalan"); await siap(6); await cek(6) }                                         // muat ulang melanjutkan langkah yang sama
+    if (i === 8) {                                                                                                              // gulir: sorotan tetap menempel
       await p.evaluate(() => scrollBy(0, 60)); await p.waitForTimeout(250);
       const d = await p.evaluate(() => Math.abs(document.querySelector(".tur-cincin").getBoundingClientRect().top + 8 - document.querySelector(".lx-tabs2").getBoundingClientRect().top)); ok(d < 1.5, "sorotan mengikuti gulir, selisih " + d);
-      await p.goBack(); await siap(6); await p.goForward(); await siap(7);                                                       // tombol Kembali browser
+      await p.goBack(); await siap(7); await p.goForward(); await siap(8);                                                       // tombol Kembali browser
     }
-    if (i === 8) { await p.setViewportSize({ width: W < 700 ? 820 : 390, height: 780 }); await p.waitForTimeout(500); const v = await p.evaluate(() => { const k = document.querySelector(".tur-kartu").getBoundingClientRect(); return k.left >= 0 && k.top >= 0 && k.right <= innerWidth && k.bottom <= innerHeight }); ok(v, "ubah ukuran: kartu di dalam layar"); await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(400) }
+    if (i === 9) { await p.setViewportSize({ width: W < 700 ? 820 : 390, height: 780 }); await p.waitForTimeout(500); const v = await p.evaluate(() => { const k = document.querySelector(".tur-kartu").getBoundingClientRect(); return k.left >= 0 && k.top >= 0 && k.right <= innerWidth && k.bottom <= innerHeight }); ok(v, "ubah ukuran: kartu di dalam layar"); await p.setViewportSize({ width: W, height: H }); await p.waitForTimeout(400) }
     const ketuk = await p.$(".tur.ketuk");
     if (ketuk) { const c = await p.evaluate(() => { const r = document.querySelector(".tur-cincin").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2] }); await p.mouse.click(...c) }
     else await p.click('[data-t="lanjut"]');
   }
   await fase("selesai"); await p.waitForTimeout(500); if (SHOT) await p.screenshot({ path: `${SHOT}-99.png` });
-  await p.click('[data-t="belajar"]'); await p.waitForFunction(() => location.hash === "#/course" && !document.querySelector(".tur")); ok(true, "");
+  await p.click('[data-t="belajar"]'); await p.waitForFunction(() => location.hash === "#/tujuan" && !document.querySelector(".tur")); ok(true, "");
   ok(await p.evaluate(() => localStorage.getItem("mer-done")) === done0, "progres belajar tidak berubah");
   /* selesai: tidak muncul lagi, bisa dibuka dari Pengaturan dan Petunjuk */
   await p.goto(BASE + "?u=1#/"); await p.waitForFunction(() => !document.getElementById("zpre")); await p.waitForTimeout(700); ok(await p.evaluate(() => GLTUR.fase) === "mati", "tidak muncul lagi setelah selesai");

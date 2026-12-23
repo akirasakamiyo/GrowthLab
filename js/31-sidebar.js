@@ -20,7 +20,7 @@
     katalog: `<svg ${S}><rect class="f" x="4.4" y="4.8" width="7" height="7" rx="2" transform="rotate(-6 7.9 8.3)"/><rect class="f" x="4.6" y="14.6" width="6.8" height="6.8" rx="2"/><rect x="3.2" y="3.4" width="7.2" height="7.2" rx="2.2" transform="rotate(-6 6.8 7)"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2" transform="rotate(4 17.2 6.8)"/><rect x="3.4" y="13.6" width="7.2" height="7.2" rx="2.2" transform="rotate(3 7 17.2)"/><path class="f" d="M17.6 13.4c.3 2.3 1.3 3.3 3.6 3.6-2.3.3-3.3 1.3-3.6 3.6-.3-2.3-1.3-3.3-3.6-3.6 2.3-.3 3.3-1.3 3.6-3.6z"/><path d="M17.2 13.2c.3 2.3 1.3 3.3 3.6 3.6-2.3.3-3.3 1.3-3.6 3.6-.3-2.3-1.3-3.3-3.6-3.6 2.3-.3 3.3-1.3 3.6-3.6z"/></svg>`,
     course: `<svg ${S}><path class="f" d="M12.8 7.4c2.2-1.6 4.7-2.1 7.6-1.7v12.4c-2.9-.3-5.3.2-7.6 1.6z"/><path d="M12 6.6C9.8 5 7.1 4.5 3.8 4.9v12.8c3.2-.4 5.9.1 8.2 1.8 2.3-1.7 5-2.2 8.2-1.8V4.9c-3.3-.4-6 .1-8.2 1.7zM12 6.6v12.8"/><path d="M6.4 8.6c1.2-.1 2.3.1 3.3.6M6.4 11.8c1.2-.1 2.3.1 3.3.6"/></svg>`,
     latihan: `<svg ${S}><rect class="f" x="6.2" y="6" width="13.4" height="15.2" rx="2.4"/><rect x="4.6" y="4.4" width="13.8" height="16.2" rx="2.6" transform="rotate(-2 11.5 12.5)"/><path d="M9 5.6V4.6c0-1.2.9-1.9 2.5-1.9s2.5.7 2.5 1.9v1z"/><path d="M8.2 13.2l2.4 2.6 4.8-5.8"/></svg>`,
-    nilai: `<svg ${S}><path class="f" d="M11 8.4h4v12h-4z"/><path class="f" d="M19.6 3.6l.6 1.5 1.6.2-1.2 1 .4 1.6-1.4-.8-1.4.8.4-1.6-1.2-1 1.6-.2z"/><path d="M3.6 20.4c5.6-.3 11.2-.3 16.8.1"/><path d="M5.6 20.2v-6.6h3.6v6.6M10.2 20.2V8.8h3.6v11.4M14.8 20.3v-9h3.6v9"/><path d="M19 3.2l.6 1.5 1.6.2-1.2 1 .4 1.6-1.4-.8-1.4.8.4-1.6-1.2-1 1.6-.2z"/></svg>`,
+    progres: `<svg ${S}><path class="f" d="M11 8.4h4v12h-4z"/><path class="f" d="M19.6 3.6l.6 1.5 1.6.2-1.2 1 .4 1.6-1.4-.8-1.4.8.4-1.6-1.2-1 1.6-.2z"/><path d="M3.6 20.4c5.6-.3 11.2-.3 16.8.1"/><path d="M5.6 20.2v-6.6h3.6v6.6M10.2 20.2V8.8h3.6v11.4M14.8 20.3v-9h3.6v9"/><path d="M19 3.2l.6 1.5 1.6.2-1.2 1 .4 1.6-1.4-.8-1.4.8.4-1.6-1.2-1 1.6-.2z"/></svg>`,
     panduan: `<svg ${S}><path class="f" d="M12.8 5.4h7l2 2.3-2 2.3h-7z"/><path class="f" d="M11.6 11.8H5.4l-1.8 2.2 1.8 2.2h6.2z"/><path d="M12 2.8v18.6M8.6 21.4h6.8"/><path d="M12 4.6h7l2.2 2.4-2.2 2.4h-7"/><path d="M12 11h-6.6l-2 2.3 2 2.4H12"/></svg>`,
     lain: `<svg ${S}><circle class="f" cx="6.8" cy="12.9" r="2.1"/><circle class="f" cx="12.8" cy="12.9" r="2.1"/><circle class="f" cx="18.8" cy="12.9" r="2.1"/><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/></svg>`,
     petunjuk: `<svg ${S}><path class="f" d="M13 4.6a6 6 0 0 1 4.2 10.4c-.8.8-1.2 1.6-1.2 2.6h-5.4c0-1-.4-1.9-1.2-2.6A6 6 0 0 1 13 4.6z"/><path d="M12 3.4a6.1 6.1 0 0 0-4 10.7c.8.7 1.2 1.6 1.2 2.6h5.6c0-1 .4-1.9 1.2-2.6A6.1 6.1 0 0 0 12 3.4z"/><path d="M9.6 19.2h4.8M10.4 21.4h3.2"/><path d="M10.2 9.4c.4-1 1.1-1.6 2-1.8"/><path d="M2.6 9.4h1.2M20.2 9.4h1.2M4.4 3.8l.9.9M19.6 3.8l-.9.9"/></svg>`,
@@ -38,9 +38,9 @@
     chev: `<svg ${S}><path d="M9.2 6.2c2.1 1.9 4 3.8 5.8 5.8-1.8 2-3.7 3.9-5.8 5.8"/></svg>`
   };
   /* [kunci, label, alamat, warna] */
-  const UTAMA = [["home", "Beranda", "#/", "#ff7a3d"], ["katalog", "Katalog", "#/e-learning", "#7c5cff"], ["course", "Materi", "#/course", "#2b55ff"], ["latihan", "Latihan", "#/latihan", "#14b8a6"], ["nilai", "Nilai akhir", "#/latihan", "#f5a524"]];
+  const UTAMA = [["home", "Beranda", "#/", "#ff7a3d"], ["tujuan", "Tujuan", "#/tujuan", "#e0459b"], ["peta", "Peta konsep", "#/peta", "#7c5cff"], ["course", "Materi", "#/course", "#2b55ff"], ["latihan", "Latihan", "#/latihan", "#14b8a6"], ["progres", "Progres", "#/progres", "#f5a524"]];
   const GRUP = [
-    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["peta", "Peta konsep", "", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
+    ["panduan", "Panduan", "#ff5a3c", [["petunjuk", "Petunjuk", "", "#ff5a3c"], ["katalog", "Katalog", "#/e-learning", "#2b55ff"], ["glosarium", "Glosarium", "", "#f5a524"], ["referensi", "Referensi", "", "#ff7a3d"], ["faq", "FAQ", "", "#e0459b"], ["tentang", "Identitas tim", "", "#14b8a6", "Identitas tim pengembang"]]],
     /* 2026-11-17: identitas pengembang dipindah ke grup Panduan (masukan dosen: panduan memuat identitas pengembang) */
     /* 2026-12-16: grup Lainnya dihapus; Pengaturan jadi ikon langsung (lihat AKHIR) */
   ];
@@ -137,15 +137,6 @@
   GRUP.forEach(([g]) => setGrup(g, !!buka[g], false));
   tandai();
   addEventListener("hashchange", () => { tandai(); tutupFly(); setOpen(false, true) });
-
-  /* ---------- Nilai akhir: buka Latihan lalu gulir ke bagian nilai ---------- */
-  side.addEventListener("click", e => {
-    const a = e.target.closest('[data-sk="nilai"]'); if (!a) return;
-    e.preventDefault(); e.stopPropagation(); setOpen(false, true);
-    const go = () => { const n = $("#nilai-sec"); if (n && !n.closest("[hidden]")) n.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" }) };
-    if (/^#\/latihan\/?$/.test(location.hash)) { go(); return }
-    location.hash = "#/latihan"; setTimeout(go, 500);   /* setelah transisi halaman selesai */
-  }, true);
 
   /* ---------- angka progres Materi + kartu profil ---------- */
   const sprog = $("#sprog"), chip = $("#gx-chip"), lv = $("#sbn-lv"), lvb = $("#sbn-lvb"), nn = $("#sbn-n");
