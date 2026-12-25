@@ -23,22 +23,22 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
   }
 
   /* ---------- 2. kontrol video ---------- */
-  await ke("#/tujuan"); const v = f => p.evaluate(f), S = 'document.querySelector("#pg .promo-v")'; await p.waitForFunction(() => document.querySelector("#pg .promo-v").readyState > 1);
+  await ke("#/tujuan"); await p.locator("#pg details.rb-vid summary").first().click(); const keVideo = () => p.evaluate(() => document.querySelector("#pg .promo-v").scrollIntoView({ block: "center" })); await keVideo(); await p.waitForTimeout(900); /* video dilipat di "Tonton video tentang halaman ini" */ const v = f => p.evaluate(f), S = 'document.querySelector("#pg .promo-v")'; await p.waitForFunction(() => document.querySelector("#pg .promo-v").readyState > 1);
   ok(await v(`GLVID.TEKS.tujuan.every(([t])=>t<${S}.duration)`), "waktu versi teks di dalam durasi");
   const main = p.locator("#pg .vctl .vbt").first(), laju = p.locator("#pg .vlj"), tk = p.locator("#pg .vtk");
   if (await v(S + ".paused")) await main.click(); await p.waitForFunction(() => !document.querySelector("#pg .promo-v").paused); await main.focus(); await p.keyboard.press("Enter"); ok(await v(S + ".paused"), "jeda lewat keyboard");
-  await p.evaluate(() => scrollTo(0, 2000)); await p.waitForTimeout(300); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400); ok(await v(S + ".paused"), "jeda bertahan setelah digulir"); ok(/Putar/.test(await main.getAttribute("aria-label")), "label ikut berubah");
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300); await keVideo(); await p.waitForTimeout(400); ok(await v(S + ".paused"), "jeda bertahan setelah digulir"); ok(/Putar/.test(await main.getAttribute("aria-label")), "label ikut berubah");
   await laju.click(); ok(await v(S + ".playbackRate") === 1.25 && /1,25x/.test(await laju.innerText()), "kecepatan 1,25");
   const t0 = await v(S + ".currentTime"); await laju.focus(); await p.keyboard.press("ArrowRight"); await p.waitForTimeout(150); ok(Math.abs(await v(S + ".currentTime") - t0 - 5) < .6, "panah kanan maju 5 detik");
-  ok(!await p.locator("#pg .vvol").isVisible(), "volume disembunyikan saat bisu"); await p.locator("#pg .promo-snd[aria-pressed]").click(); ok(await p.locator("#pg .vvol").isVisible(), "volume tampil saat bersuara");
+  ok(!await p.locator("#pg .vvol").isVisible(), "volume disembunyikan saat bisu"); await p.locator("#pg .promo-snd[aria-pressed]").click(); await p.waitForTimeout(300); ok(await p.locator("#pg .vvol").isVisible(), "volume tampil saat bersuara");
   await p.locator("#pg .vvol").fill("30"); ok(Math.abs(await v(S + ".volume") - .3) < .01 && await v("GLP.get().volume") === 30, "volume 30 tersimpan");
   ok(await tk.getAttribute("aria-expanded") === "false" && !await p.locator("#pg .vteks").isVisible(), "versi teks tertutup di awal"); await tk.click(); ok(await p.locator("#pg .vteks").isVisible(), "versi teks terbuka"); ok(/tidak punya narasi/.test(await p.locator("#pg .vteks").innerText()), "keterangan tanpa narasi");
   await p.locator("#pg .vteks [data-t]").nth(2).click(); await p.waitForTimeout(200); ok(await v(S + ".currentTime") >= 11.9, "lompat ke waktu"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "tidak luber");
 
   /* ---------- 3. video gagal dimuat, lalu pulih ---------- */
-  await c.route("**/peta.mp4", r => r.abort()); await ke("#/peta"); await p.waitForSelector("#pg .vgagal"); ok(/belum bisa dimuat/.test(await p.locator(".vgagal").innerText()), "pesan gagal"); await c.unroute("**/peta.mp4");
+  await c.route("**/peta.mp4", r => r.abort()); await ke("#/peta"); const bukaVideo = () => p.evaluate(() => document.querySelectorAll("#pg details.rb-vid").forEach(d => d.open = true)); await bukaVideo(); await p.waitForSelector("#pg .vgagal"); ok(/belum bisa dimuat/.test(await p.locator(".vgagal").innerText()), "pesan gagal"); await c.unroute("**/peta.mp4");
   await p.click("#pg .vgagal button"); await p.waitForFunction(() => !document.querySelector("#pg .vgagal") && document.querySelector("#pg .promo-v").readyState > 0); ok(true, "");
   /* pengaturan "Buka versi teks video" */
-  await p.evaluate(() => GLP.set({ transcript: true })); await ke("#/petunjuk"); ok(await p.locator("#pg .vteks:visible").count() === 2, "pengaturan membuka versi teks");
+  await p.evaluate(() => GLP.set({ transcript: true })); await ke("#/petunjuk"); await bukaVideo(); await p.waitForTimeout(400); ok(await p.locator("#pg .vteks:visible").count() === 2, "pengaturan membuka versi teks");
   const e2 = err.filter(e => !/interrupted|aborted/i.test(e)); ok(!e2.length, "error: " + e2.join(" | ")); console.log(bad ? `${bad} GAGAL dari ${n}` : `SEMUA LOLOS (${n})`); await b.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.log("GAGAL berhenti:", e.message.slice(0, 400)); process.exit(1) });

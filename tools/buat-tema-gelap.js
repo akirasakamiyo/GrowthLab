@@ -4,7 +4,7 @@
    Pengecualian dan penyesuaian manual ada di css/26-pengaturan.css (dimuat sesudahnya).
    Jalankan ulang setiap kali CSS berubah:  node tools/buat-tema-gelap.js */
 const fs = require("fs"), path = require("path");
-const ROOT = path.join(__dirname, ".."), OUT = "css/27-tema-gelap.css", SKIP = new Set([OUT, "css/26-pengaturan.css", "css/28-kurangi-gerak.css", "css/34-warna.css"]);
+const ROOT = path.join(__dirname, ".."), OUT = "css/27-tema-gelap.css", SKIP = new Set([OUT, "css/26-pengaturan.css", "css/28-kurangi-gerak.css", "css/34-warna.css", "css/40-dunia-pixel.css"]);
 const SIDEBAR = /\.sbn|#sbn/;   // sidebar sudah gelap di kedua tema: aturannya tidak dipetakan
 const files = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8").matchAll(/<link rel="stylesheet" href="(css\/[^"]+)"/g)].map(m => m[1]).filter(f => !SKIP.has(f));
 

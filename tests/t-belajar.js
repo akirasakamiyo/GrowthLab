@@ -20,7 +20,7 @@ let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log("GA
   ok(peta.length === 15 && peta.every(x => x.b && x.soal >= 3), "15 tujuan, semuanya punya soal kuis"); ok(peta.reduce((a, x) => a + x.soal, 0) === await p.evaluate(() => GLD.QUIZ.length), "semua soal kuis terhubung ke tujuan");
   ok(peta.filter(x => x.dnd).length === 7 && peta.some(x => x.sim), "drag & drop dan simulasi terhubung");
   ok(await st(p) === "0".repeat(15), "pengguna baru: semua belum dipelajari");
-  await p.click('.hero .btn.p'); await p.waitForTimeout(500); ok(p.url().endsWith("#/tujuan"), "Mulai belajar membuka Tujuan");
+  await p.click('.rb-cta'); await p.waitForTimeout(500); ok(p.url().endsWith("#/tujuan"), "Mulai belajar membuka Tujuan");
   ok(await p.locator("#pg h1").innerText().then(t => /tujuan pembelajaran/i.test(t.replace(/\s+/g, " "))), "judul Tujuan"); ok(await p.locator(".tjk>li").count() === 3, "3 kartu bab");
   await p.locator(".tjk summary").first().click(); ok(await p.locator(".tjk>li").first().locator("details li").count() === 5, "5 tujuan pelajaran terbuka");
 

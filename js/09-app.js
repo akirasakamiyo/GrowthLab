@@ -73,9 +73,9 @@ function lessonHTML(i,j,L){const ch=C.chapters[i],last=i===C.chapters.length-1&&
   L.contoh&&L.contoh.at===k?`<div class="ex"><span class="mono">Contoh</span><div style="margin-top:8px">${L.contoh.isi}</div></div>`:""].join("");
  const key=i+"-"+j,flat=C.chapters.flatMap((c,a)=>c.l.map((x,b)=>[a,b])),pos=flat.findIndex(([a,b])=>a===i&&b===j),pv=flat[pos-1],nx=flat[pos+1];
  const ext=k=>extra(k)+GL3D.html(key,k)+GLU.labsAt(key,k);
- return `<span class="lk2" id="lk">Bab ${i+1}, ${esc(ch.t)} &rarr; pelajaran ${j+1}</span><h1 id="lt">${esc(L.t)}</h1>
+ return `<header class="rb-lh" data-bab="${i}"><div class="rb-lh-t"><a class="rb-balik" href="#/course/${i+1}">Kembali ke Bab ${i+1}</a><h1 id="lt">${esc(L.t)}</h1>
  ${L.draft?'<span class="draft" title="Uraian ini ditulis tim pengembang karena belum ada di jabaran materi">Draf, perlu ditinjau tim</span>':""}
- <p class="ljud">${L.judul}</p><p class="lmeta"></p><p class="intro">${L.intro}</p>
+ <p class="ljud">${L.judul}</p><p class="lmeta"></p></div></header><p class="intro">${L.intro}</p>
  <div class="ind"><span class="mono">Indikator pelajaran ini</span><ul class="chk">${L.ind.map(x=>`<li>${x}</li>`).join("")}</ul></div>
  <nav class="toc" aria-label="Daftar isi pelajaran"></nav>
  ${ext(-1)}${L.bagian.map((b,k)=>`<h2 id="s-${k}">${b.h}</h2>${b.isi}${ext(k)}`).join("")}
@@ -89,7 +89,7 @@ function lessonHTML(i,j,L){const ch=C.chapters[i],last=i===C.chapters.length-1&&
 function renderLesson(i,j){
  cur=[i,j];const ch=C.chapters[i],L=ch&&ch.l[j];if(!L){location.hash="#/course";return}setActive(i);
  const art=$("#lart"),k=i+"-"+j;
- if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);GL3D.pasang(art,k);$("#mark").onclick=markL;$("#nextl").onclick=nextL;window.observe&&window.observe()}
+ if(art.dataset.k!==k){art.dataset.k=k;art.innerHTML=lessonHTML(i,j,L);GLU.lesson(art,i,j);GL3D.pasang(art,k);$("#mark").onclick=markL;$("#nextl").onclick=nextL;window.RB&&RB.pelajaran(art);window.observe&&window.observe()}
  document.title=L.t+" · GrowthLab";GLCAP.catat(k);
  /* 2026-11-14: nomor dan judul dibungkus terpisah supaya di desktop daftar ini bisa tampil sebagai bar ringkas (lihat css/23-sidebar.css) */
  $("#slist").innerHTML=ch.l.map((l,k)=>`<button class="${k===j?"act":""}${locked(i,k)?" lock":""}${done.has(i+"-"+k)?" dn":""}" data-k="${i}-${k}" title="${esc(l.t)}"${k===j?' aria-current="page"':""}><span class="ln">${p2(k+1)}</span> <span class="lt">${esc(l.t)}</span>${done.has(i+"-"+k)?" ✓":locked(i,k)?' <i class="lk" aria-label="terkunci"></i>':""}</button>`).join("");
@@ -129,7 +129,7 @@ function gambar(){
   if(C.chapters[a]&&C.chapters[a].l[b]&&locked(a,b)){const[ni,nj]=nextUp();toast(`Selesaikan dulu “${C.chapters[ni].l[nj].t}” sebelum lanjut.`);history.replaceState(null,"","#/lesson/"+ni+"-"+nj);a=ni;b=nj}
   renderLesson(a,b)}
  if(v==="home"){renderPath();renderDiscover();GLU.home();setTimeout(()=>{const el=h&&document.getElementById(h);if(el)toTop(el.getBoundingClientRect().top+scrollY-96)},30)}else toTop();
- updateProgress();observe();phase();par();navOn(h);setMenu(false);if(document.querySelector('.links a[data-k="course"].cur'))$(".nav").classList.remove("hide");
+ window.RB&&RB.halaman(v,h);updateProgress();observe();phase();par();navOn(h);setMenu(false);if(document.querySelector('.links a[data-k="course"].cur'))$(".nav").classList.remove("hide");
 }
 function toTop(y=0){scrollTo({top:y,left:0,behavior:"instant"});}
 addEventListener("hashchange",()=>{const k=keyOf();if(k===lastK||RM){const p=k!==lastK;lastK=k;route();p&&GLTR.umumkan();return}lastK=k;GLTR.go(route)});/* js/32-transisi.js */
@@ -526,7 +526,7 @@ function teamDoodle(i){const S='stroke="#0a1a6b" stroke-width="3.2" stroke-linec
 
 const A_=(h,t,c="")=>`<a class="btn ${c}" href="${h}">${t}</a>`;
 const crumb=a=>`<nav class="crumb2 mono" aria-label="Breadcrumb"><a href="#/">Beranda</a>${a.map(([t,h])=>` / ${h?`<a href="${h}">${t}</a>`:`<span>${t}</span>`}`).join("")}</nav>`;
-const hero=(bg,cr,kick,title,lead,btns,art)=>`<section class="blk phr" style="--b:${bg};--prev:transparent"><div class="wrap phg"><div>${typeof cr==="string"?cr:crumb(cr)}<h1 class="rv" style="margin-top:22px">${title}</h1><p class="lead rv" style="--d:.1s">${lead}</p><div class="row rv" style="--d:.18s">${btns}</div></div>${art}</div></section>`;
+const hero=(bg,cr,kick,title,lead,btns,art)=>`<section class="blk phr" style="--b:${bg};--prev:transparent"><div class="wrap phg"><div>${typeof cr==="string"?cr:crumb(cr)}<h1 class="rv" style="margin-top:22px">${title}</h1><p class="lead rv" style="--d:.1s">${lead}</p><div class="row rv" style="--d:.18s">${btns}</div></div>${art||""}</div></section>`;
 const sec=(bg,prev,inner,x="")=>`<section class="blk sc2" style="--b:${bg};--prev:${prev};${x}"><div class="wrap">${inner}</div></section>`;
 const cta=(prev,t,b)=>sec("#ff5a3c",prev,`<div class="ctab"><h2 class="rv">${t}</h2><div class="rv">${b}</div></div>`,"--fg:#fff");
 /* 2026-11-13: bingkai berisi video promo (bisa dinyalakan suaranya), dipakai di halaman Latihan;

@@ -78,12 +78,12 @@
   /* kelas sbn-rail = sidebar sedang tampil sebagai rel ikon (tablet, atau desktop yang diciutkan); semua gaya rel di css/23 membaca kelas ini */
   const syncRail = () => body.classList.toggle("sbn-rail", rel());
   const setMin = m => {
-    body.classList.toggle("sbn-min", m); st.set("gl-sb-min2", m ? "1" : "0"); syncRail();
+    body.classList.toggle("sbn-min", m); st.set("gl-sb-lebar", m ? "1" : "0"); syncRail();
     tg.setAttribute("aria-pressed", m); const t = m ? "Bentangkan sidebar" : "Ciutkan sidebar"; tg.setAttribute("aria-label", t); tg.dataset.tip = t;
     tip.classList.remove("on"); tutupFly(); dispatchEvent(new Event("resize"));
   };
   tg.addEventListener("click", () => setMin(!body.classList.contains("sbn-min")));
-  setMin(st.get("gl-sb-min2") !== "0");   /* 2026-11-21: rel ikon jadi tampilan awal; pilihan lama (gl-sb-min) diabaikan */
+  setMin(st.get("gl-sb-lebar") === "1");   /* 2026-11-21: rel ikon jadi tampilan awal; pilihan lama (gl-sb-min) diabaikan */
   addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "\\" && DESK.matches) { e.preventDefault(); setMin(!body.classList.contains("sbn-min")) } });
 
   /* ---------- grup lipat (mode lebar) / menu melayang (mode rel) ---------- */
@@ -176,7 +176,7 @@
 
   /* ---------- HP: tombol Menu membuka sidebar sebagai laci ---------- */
   const burger = $("#burger");
-  const latar = () => [...body.children].filter(el => el !== side && el !== dim && !el.matches("header.nav, script, style, .sbn-tip, .sbn-fly"));
+  const latar = () => [...body.children].filter(el => el !== side && el !== dim && !el.matches("header.nav, script, style, .sbn-tip, .sbn-fly, .rb-bawah"));
   const kunciLaci = () => { side.inert = HP.matches && !body.classList.contains("sbn-open") };
   function setOpen(o, dariNavigasi) {
     const was = body.classList.contains("sbn-open"); if (!o && !was) { kunciLaci(); return }

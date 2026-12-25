@@ -72,7 +72,7 @@ window.GLPTJ = (() => {
   const salahSatu = (...q) => () => { const a = q.map($).filter(Boolean); return a.find(tampak) || a[0] || null };
   const baru = () => done.size < 3;
   const HINT = {
-    home: () => !done.size && { el: () => $(".hero .btn.p"), t: "Mulai dari sini", s: "Tekan tombol kuning ini.", pil: "Mulai belajar" },
+    home: () => !done.size && { el: () => $(".rb-cta"), t: "Mulai dari sini", s: "Tekan tombol kuning ini.", pil: "Mulai belajar" },
     tujuan: () => ({ el: salahSatu(".phr .btn.p", ".thn .btn.p"), t: "Sudah dibaca? Tekan ini", s: "Berikutnya langkah 2 dari 5: Peta konsep.", pil: "Peta konsep" }),
     peta: () => ({ el: salahSatu(".phr .btn.p", ".thn .btn.p"), t: "Lanjut lewat sini", s: "Berikutnya langkah 3 dari 5: Materi.", pil: "Materi" }),
     course: () => baru() && { el: () => $("#cont"), t: done.size ? "Lanjutkan di sini" : "Mulai belajar di sini", s: "Tombol ini membuka pelajaran yang belum selesai.", pil: done.size ? "Lanjut belajar" : "Pelajaran 1" },
