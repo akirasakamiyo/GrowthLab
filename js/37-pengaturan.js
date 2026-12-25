@@ -116,6 +116,7 @@ window.GLSET = (() => {
           </dl>
           <div class="gst-row"><div class="gst-l"><b>Panduan interaktif</b><p>Tur singkat yang menunjukkan fungsi tiap bagian GrowthLab langkah demi langkah. Progres belajarmu tidak berubah.</p></div>
             <button type="button" class="btn" data-tur>Buka panduan</button></div>
+          ${sw("petunjuk", GLPTJ.nyala(), "Petunjuk langkah berikutnya", "Pop up singkat saat pertama kali membuka tiap tahap, dan panah ke tombol yang perlu ditekan. Mematikan lalu menyalakannya lagi mengulang semua petunjuk dari awal.")}
           <div class="gst-row"><div class="gst-l"><b>Dipakai tanpa internet</b><p id="st-off" aria-live="polite">Memeriksa…</p></div></div>
           <div class="gst-row" id="st-pwa"><div class="gst-l"><b>Pasang sebagai aplikasi</b><p id="st-pwa-d"></p></div>
             <button type="button" class="btn" id="st-pwa-b" hidden>Pasang</button></div>
@@ -178,6 +179,7 @@ window.GLSET = (() => {
     function pick(r) { $$('[role="radio"]', r.parentNode).forEach(b => { const on = b === r; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1 }); setPref(r.dataset.p, r.dataset.val) }
     function setPref(k, v) {
       if (k === "sfx" || k === "music") { try { GLX.ui.SND.set(k, v) } catch (_) {} return say(v ? "Dinyalakan." : "Dimatikan.") }
+      if (k === "petunjuk") { GLPTJ.atur(v); return say(v ? "Petunjuk dinyalakan dari awal." : "Petunjuk dimatikan.") }
       const lama = GLP.reduced();
       GLP.set({ [k]: v });
       /* sebagian modul membaca preferensi gerakan sekali saat dimuat, jadi masuk atau keluar dari mode Dikurangi memuat ulang halaman */

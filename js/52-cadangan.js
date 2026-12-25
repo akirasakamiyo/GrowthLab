@@ -24,9 +24,11 @@ window.GLDATA = (() => {
     ["gl-ord", "Versi urutan bab", "Penanda teknis urutan pelajaran", "profil"],
     ["gl-pref", "Pengaturan", "Tema, warna, ukuran teks, gerakan, dan suara", "tampilan"],
     ["gl-sfx", "Suara latihan", "Efek suara dan musik latihan", "tampilan"],
-    ["gl-sb-min2", "Lebar sidebar", "Sidebar lebar atau ringkas", "tampilan"],
+    ["gl-sb-lebar", "Lebar sidebar", "Sidebar lebar atau ringkas", "tampilan"],
+    ["gl-sb-min2", "Lebar sidebar (versi lama)", "Pilihan sidebar sebelum tampilan Dunia Pixel", "tampilan"],
     ["gl-sb-grup", "Menu yang dibuka", "Grup menu yang terakhir dibuka", "tampilan"],
     ["gl-tur", "Status panduan", "Panduan interaktif sudah dilihat atau belum", "sistem"],
+    ["gl-petunjuk", "Status petunjuk", "Petunjuk langkah yang sudah dilihat atau dimatikan", "sistem"],
     ["gl-cadang", "Tanggal cadangan", "Kapan terakhir kali kamu mengunduh cadangan", "sistem"],
     ["gl-pulih", "Data sebelum pemulihan", "Disimpan 7 hari supaya pemulihan bisa dibatalkan", "sistem"],
     ["gl-rusak", "Data yang disisihkan", "Data yang tidak bisa dibaca, menunggu keputusanmu", "sistem"]];
